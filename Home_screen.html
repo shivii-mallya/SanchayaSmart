@@ -1,0 +1,604 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sanchaya Smart — Financial Knowledge for Every Rural Household</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#176B50',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#00513B',
+        'primary-container': '#DDEBDD',
+        'on-primary-container': '#173A32',
+        'deep-forest': '#173A32',
+        'on-deep-forest': '#FFFFFF',
+        'warm-cream': '#F7F6EF',
+        'on-warm-cream': '#173A32',
+        'soft-sage': '#DDEBDD',
+        'on-soft-sage': '#173A32',
+        'light-sage': '#E8EFE8',
+        'on-light-sage': '#173A32',
+        'surface': '#F7F6EF',
+        'on-surface': '#173A32',
+        'on-surface-variant': '#3F4944',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#E8EFE8',
+        'surface-container': '#DDEBDD',
+        'outline': '#486457',
+        'outline-variant': '#BEC9C2',
+        'success': '#176B50',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '72px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Sans+Kannada:wght@400;500;600;700&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-warm-cream text-deep-forest font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Skip to main content for keyboard & screen-reader accessibility -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 text-deep-forest focus:bg-primary focus:text-on-primary px-gutter-md py-2 rounded-full font-label text-label-md">
+      Skip to main content
+    </a>
+
+    <!-- Navigation -->
+    <header class="sticky top-0 z-40 bg-warm-cream border-b border-outline-variant">
+      <nav aria-label="Primary Navigation" class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-gutter-sm min-h-[44px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-sm">
+          <span class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3C8.5 3 6 5.5 6 8.5C6 10.2 6.8 11.7 8 12.6V14C8 15.1 8.9 16 10 16H14C15.1 16 16 15.1 16 14V12.6C17.2 11.7 18 10.2 18 8.5C18 5.5 15.5 3 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M9 19H15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+              <path d="M12 7V11M10 9H14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            </svg>
+          </span>
+          <span class="font-headline text-title-lg text-deep-forest tracking-tight">Sanchaya Smart</span>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <div class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="#home" class="font-label text-label-lg text-deep-forest hover:text-primary transition-colors duration-state-change py-2" data-i18n="nav_home">Home</a>
+          <a href="#features" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-2" data-i18n="nav_features">Our Features</a>
+        </div>
+
+        <!-- Desktop Actions: Language Selector & Get Started -->
+        <div class="hidden md:flex items-center gap-gutter-md">
+          <div class="inline-flex items-center bg-light-sage p-1 rounded-full border border-outline-variant" role="group" aria-label="Language selector">
+            <button type="button" id="lang-en-desktop" onclick="setLanguage('en')" aria-pressed="true" class="min-h-[36px] px-gutter-md py-1.5 rounded-full font-label text-label-md bg-primary text-on-primary transition-colors duration-state-change">
+              English
+            </button>
+            <button type="button" id="lang-kn-desktop" onclick="setLanguage('kn')" aria-pressed="false" class="min-h-[36px] px-gutter-md py-1.5 rounded-full font-label text-label-md text-deep-forest hover:bg-soft-sage transition-colors duration-state-change">
+              ಕನ್ನಡ
+            </button>
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <a href="#features" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg" data-i18n="nav_cta">Get Started</span>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <div class="flex md:hidden items-center gap-gutter-sm">
+          <button type="button" id="lang-mobile-quick" onclick="toggleLanguage()" class="min-h-[44px] px-3 py-2 rounded-full bg-light-sage border border-outline-variant font-label text-label-md text-deep-forest" aria-label="Switch language between English and Kannada">
+            ಕನ್ನಡ
+          </button>
+          <!-- COMPONENT: button-icon -->
+          <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu-drawer" onclick="toggleMobileMenu()" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-lowest text-deep-forest border border-outline-variant hover:bg-soft-sage focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" id="mobile-menu-icon" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobile Drawer -->
+      <div id="mobile-menu-drawer" class="hidden md:hidden bg-surface-container-lowest border-t border-outline-variant px-page-margin py-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="#home" onclick="closeMobileMenu()" class="min-h-[44px] flex items-center px-gutter-md rounded-md font-label text-label-lg text-deep-forest hover:bg-light-sage" data-i18n="nav_home">Home</a>
+          <a href="#features" onclick="closeMobileMenu()" class="min-h-[44px] flex items-center px-gutter-md rounded-md font-label text-label-lg text-deep-forest hover:bg-light-sage" data-i18n="nav_features">Our Features</a>
+          <div class="pt-gutter-sm border-t border-outline-variant mt-gutter-xs">
+            <a href="#features" onclick="closeMobileMenu()" class="w-full inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-3 rounded-full bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-i18n="nav_cta">
+              Get Started
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="flex-1">
+
+      <!-- Hero Section -->
+      <section id="home" class="bg-warm-cream py-section-sm lg:py-section-lg">
+        <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <!-- Hero Copy -->
+            <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+              <div class="inline-flex items-center gap-gutter-sm self-start bg-soft-sage px-gutter-md py-1.5 rounded-full">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">verified</span>
+                <span class="font-label text-label-md text-deep-forest" data-i18n="hero_pill">Built for Rural Indian Households</span>
+              </div>
+
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-deep-forest text-balance" data-i18n="hero_title">
+                Your Money. Your Future. Your Sanchaya.
+              </h1>
+
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-i18n="hero_desc">
+                Making financial knowledge simple and accessible for every rural household.
+              </p>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-md pt-gutter-xs">
+                <!-- COMPONENT: button-primary -->
+                <a href="#features" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg" data-i18n="hero_btn_primary">Get Started</span>
+                </a>
+
+                <!-- COMPONENT: button-secondary -->
+                <a href="#features" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-2.5 rounded-full bg-surface-container-lowest text-deep-forest border border-outline-variant hover:bg-soft-sage focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg" data-i18n="hero_btn_secondary">Explore Features</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Hero Illustration -->
+            <div class="lg:col-span-6">
+              <div class="bg-light-sage p-gutter-md md:p-gutter-lg rounded-xl border border-outline-variant shadow-[0_4px_20px_rgba(23,58,50,0.06)]">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB3D0_U5x2zTelwZPTzQXtUl208XdgfO_QoBzvS17ru41l5qERNLfVFNiYzKIXEoka59jWrms1FEZ4BK57RNr4WUy-sMb-DzLZAymscALjwSLhkWv8WeovmzI-m7-H0aKwudJN_6IFxRLt02lDGAuV83KrVYKzvEKpvmHDKccewL1n81cjFbREek-coKcvq7iA0uGC-fUlByiRDCY4s--pXHiaURVTU-prLylEfDvXrwjIihOgkatiS4JPIomR9" alt="Warm illustration of an Indian rural household sitting together and using a smartphone for financial planning" class="w-full h-auto rounded-lg object-cover aspect-[4/3]">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      
+
+      <!-- Our Features Section (5 Consistent Cards) -->
+      <section id="features" class="bg-warm-cream py-section-sm lg:py-section-lg">
+        <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="max-w-2xl flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md text-primary" data-i18n="features_eyebrow">Our Features</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-deep-forest text-balance" data-i18n="features_title">
+              Practical Tools for Everyday Financial Confidence
+            </h2>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-i18n="features_subtitle">
+              Five focused tools designed to work smoothly on any smartphone, helping your family save, plan, and stay protected.
+            </p>
+          </div>
+
+          <!-- 6-column responsive grid so 5 cards leave zero empty trailing tracks on tablet & desktop -->
+          <div class="grid grid-cols-1 md:grid-cols-6 gap-gutter-lg items-stretch">
+
+            <!-- Feature 1: Government Scheme Finder -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="md:col-span-3 lg:col-span-2 bg-surface-container-lowest rounded-lg p-gutter-lg border border-outline-variant shadow-[0_4px_20px_rgba(23,58,50,0.06)] flex flex-col justify-between gap-gutter-lg h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-col gap-gutter-md">
+                  <div class="w-12 h-12 rounded-md bg-soft-sage text-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">account_balance</span>
+                  </div>
+                  <h3 class="font-title text-title-lg text-deep-forest" data-design-text-token="title-lg" data-i18n="feat1_title">Government Scheme Finder</h3>
+                </header>
+                <div>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md" data-i18n="feat1_desc">Discover schemes based on age, income and occupation.</p>
+                </div>
+              </div>
+              <footer class="pt-gutter-xs">
+                <a href="#scheme-finder" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-md py-2.5 rounded-full bg-soft-sage text-deep-forest hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg" data-i18n="btn_explore">Explore</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Feature 2: Spam & Fraud Detector -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="md:col-span-3 lg:col-span-2 bg-surface-container-lowest rounded-lg p-gutter-lg border border-outline-variant shadow-[0_4px_20px_rgba(23,58,50,0.06)] flex flex-col justify-between gap-gutter-lg h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-col gap-gutter-md">
+                  <div class="w-12 h-12 rounded-md bg-soft-sage text-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified_user</span>
+                  </div>
+                  <h3 class="font-title text-title-lg text-deep-forest" data-design-text-token="title-lg" data-i18n="feat2_title">Spam &amp; Fraud Detector</h3>
+                </header>
+                <div>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md" data-i18n="feat2_desc">Identify suspicious messages, links and potential digital scams.</p>
+                </div>
+              </div>
+              <footer class="pt-gutter-xs">
+                <a href="#fraud-detector" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-md py-2.5 rounded-full bg-soft-sage text-deep-forest hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg" data-i18n="btn_explore">Explore</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Feature 3: Goal Savings Jar -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="md:col-span-3 lg:col-span-2 bg-surface-container-lowest rounded-lg p-gutter-lg border border-outline-variant shadow-[0_4px_20px_rgba(23,58,50,0.06)] flex flex-col justify-between gap-gutter-lg h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-col gap-gutter-md">
+                  <div class="w-12 h-12 rounded-md bg-soft-sage text-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">savings</span>
+                  </div>
+                  <h3 class="font-title text-title-lg text-deep-forest" data-design-text-token="title-lg" data-i18n="feat3_title">Goal Savings Jar</h3>
+                </header>
+                <div>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md" data-i18n="feat3_desc">Set savings goals, record contributions and track progress.</p>
+                </div>
+              </div>
+              <footer class="pt-gutter-xs">
+                <a href="#savings-jar" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-md py-2.5 rounded-full bg-soft-sage text-deep-forest hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg" data-i18n="btn_explore">Explore</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Feature 4: What-if Emergency Simulator -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="md:col-span-3 lg:col-span-3 bg-surface-container-lowest rounded-lg p-gutter-lg border border-outline-variant shadow-[0_4px_20px_rgba(23,58,50,0.06)] flex flex-col justify-between gap-gutter-lg h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-col gap-gutter-md">
+                  <div class="w-12 h-12 rounded-md bg-soft-sage text-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">calculate</span>
+                  </div>
+                  <h3 class="font-title text-title-lg text-deep-forest" data-design-text-token="title-lg" data-i18n="feat4_title">What-if Emergency Simulator</h3>
+                </header>
+                <div>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md" data-i18n="feat4_desc">Understand how unexpected expenses or income changes affect household finances.</p>
+                </div>
+              </div>
+              <footer class="pt-gutter-xs">
+                <a href="#emergency-simulator" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-md py-2.5 rounded-full bg-soft-sage text-deep-forest hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg" data-i18n="btn_explore">Explore</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Feature 5: Finance Explained -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="md:col-span-6 lg:col-span-3 bg-surface-container-lowest rounded-lg p-gutter-lg border border-outline-variant shadow-[0_4px_20px_rgba(23,58,50,0.06)] flex flex-col justify-between gap-gutter-lg h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-col gap-gutter-md">
+                  <div class="w-12 h-12 rounded-md bg-soft-sage text-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu_book</span>
+                  </div>
+                  <h3 class="font-title text-title-lg text-deep-forest" data-design-text-token="title-lg" data-i18n="feat5_title">Finance Explained</h3>
+                </header>
+                <div>
+                  <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md" data-i18n="feat5_desc">Learn about savings, loans, interest, insurance and banking through simple explanations.</p>
+                </div>
+              </div>
+              <footer class="pt-gutter-xs">
+                <a href="#finance-explained" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-md py-2.5 rounded-full bg-soft-sage text-deep-forest hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg" data-i18n="btn_explore">Explore</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Why Sanchaya Smart? Section -->
+      
+
+      <!-- Final CTA Section -->
+      <section class="bg-warm-cream py-section-sm lg:py-section-lg">
+        <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl">
+          <div class="bg-soft-sage rounded-xl p-gutter-xl md:p-section-sm border border-outline-variant flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-lg">
+            <div class="max-w-2xl flex flex-col gap-gutter-sm">
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-deep-forest text-balance" data-i18n="cta_title">
+                Take Your First Step Towards Financial Confidence
+              </h2>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-i18n="cta_desc">
+                Start exploring schemes, protecting your family from digital scams, and building steady household savings today.
+              </p>
+            </div>
+
+            <!-- COMPONENT: button-primary -->
+            <a href="#features" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg" data-i18n="cta_btn">Get Started</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-deep-forest text-on-deep-forest py-section-sm border-t border-outline">
+      <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-outline">
+          <!-- Brand & Short Description -->
+          <div class="md:col-span-5 flex flex-col gap-gutter-md">
+            <a href="#home" class="flex items-center gap-gutter-sm self-start">
+              <span class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 3C8.5 3 6 5.5 6 8.5C6 10.2 6.8 11.7 8 12.6V14C8 15.1 8.9 16 10 16H14C15.1 16 16 15.1 16 14V12.6C17.2 11.7 18 10.2 18 8.5C18 5.5 15.5 3 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M9 19H15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+                </svg>
+              </span>
+              <span class="font-headline text-title-lg text-on-deep-forest">Sanchaya Smart</span>
+            </a>
+            <p class="font-body text-body-sm text-soft-sage max-w-sm" data-i18n="footer_desc">
+              A rural financial literacy platform helping Indian households discover schemes, avoid digital fraud, and plan their savings with confidence.
+            </p>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-on-deep-forest" data-i18n="footer_links_title">Quick Links</h3>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li><a href="#home" class="font-body text-body-sm text-soft-sage hover:text-on-deep-forest py-1 inline-block" data-i18n="nav_home">Home</a></li>
+              <li><a href="#features" class="font-body text-body-sm text-soft-sage hover:text-on-deep-forest py-1 inline-block" data-i18n="nav_features">Our Features</a></li>
+              <li><a href="#why-us" class="font-body text-body-sm text-soft-sage hover:text-on-deep-forest py-1 inline-block" data-i18n="why_title">Why Sanchaya Smart?</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact Information -->
+          <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-on-deep-forest" data-i18n="footer_contact_title">Contact Us</h3>
+            <ul class="flex flex-col gap-gutter-sm">
+              <li class="flex items-center gap-gutter-sm font-body text-body-sm text-soft-sage">
+                <span class="material-symbols-outlined text-title-md text-soft-sage" aria-hidden="true">mail</span>
+                <span>help@sanchayasmart.in</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm font-body text-body-sm text-soft-sage">
+                <span class="material-symbols-outlined text-title-md text-soft-sage" aria-hidden="true">call</span>
+                <span class="tabular-nums">+91 80 4123 7890</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm font-body text-body-sm text-soft-sage">
+                <span class="material-symbols-outlined text-title-md text-soft-sage" aria-hidden="true">location_on</span>
+                <span>Bengaluru, Karnataka, India</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+          <p class="font-body text-body-sm text-soft-sage">
+            © 2026 Sanchaya Smart. All rights reserved.
+          </p>
+          <p class="font-body text-body-sm text-soft-sage">
+            Designed for rural financial empowerment.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Vanilla JS for Mobile Navigation & English/Kannada Language Switcher -->
+  <script>
+    const translations = {
+      en: {
+        nav_home: "Home",
+        nav_features: "Our Features",
+        nav_cta: "Get Started",
+        hero_pill: "Built for Rural Indian Households",
+        hero_title: "Your Money. Your Future. Your Sanchaya.",
+        hero_desc: "Making financial knowledge simple and accessible for every rural household.",
+        hero_btn_primary: "Get Started",
+        hero_btn_secondary: "Explore Features",
+        about_title: "Financial Knowledge for Every Household",
+        about_p1: "Managing household money shouldn't require complex banking terms or long trips to town. Sanchaya Smart brings clear, everyday financial tools right to your family's phone.",
+        about_p2: "From finding eligible government welfare schemes and spotting fraudulent calls, to building steady savings goals and planning for crop or medical emergencies—we help every household make informed decisions with confidence.",
+        about_pillar1_title: "Household-First Guidance",
+        about_pillar1_desc: "Practical tools built around daily earnings, seasonal income, and family priorities.",
+        about_pillar2_title: "Safe & Jargon-Free",
+        about_pillar2_desc: "Plain-language explanations with zero hidden agendas or confusing financial terms.",
+        features_eyebrow: "Our Features",
+        features_title: "Practical Tools for Everyday Financial Confidence",
+        features_subtitle: "Five focused tools designed to work smoothly on any smartphone, helping your family save, plan, and stay protected.",
+        feat1_title: "Government Scheme Finder",
+        feat1_desc: "Discover schemes based on age, income and occupation.",
+        feat2_title: "Spam & Fraud Detector",
+        feat2_desc: "Identify suspicious messages, links and potential digital scams.",
+        feat3_title: "Goal Savings Jar",
+        feat3_desc: "Set savings goals, record contributions and track progress.",
+        feat4_title: "What-if Emergency Simulator",
+        feat4_desc: "Understand how unexpected expenses or income changes affect household finances.",
+        feat5_title: "Finance Explained",
+        feat5_desc: "Learn about savings, loans, interest, insurance and banking through simple explanations.",
+        btn_explore: "Explore",
+        why_eyebrow: "Built With Purpose",
+        why_title: "Why Sanchaya Smart?",
+        why_subtitle: "Designed around the real connectivity, language, and usability needs of rural families.",
+        why1_title: "Simple Financial Learning",
+        why1_desc: "Step-by-step lessons using everyday examples—no complex banking jargon or overwhelming numbers.",
+        why2_title: "Rural-Friendly Design",
+        why2_desc: "Large tap targets, clear high-contrast text, and uncluttered screens made for comfortable smartphone use.",
+        why3_title: "Local-Language Accessibility",
+        why3_desc: "Seamless English and Kannada support so everyone in the household can read and understand together.",
+        why4_title: "Offline-Friendly Access",
+        why4_desc: "Lightweight pages built to load fast on 2G/3G networks and keep essential tools accessible offline.",
+        cta_title: "Take Your First Step Towards Financial Confidence",
+        cta_desc: "Start exploring schemes, protecting your family from digital scams, and building steady household savings today.",
+        cta_btn: "Get Started",
+        footer_desc: "A rural financial literacy platform helping Indian households discover schemes, avoid digital fraud, and plan their savings with confidence.",
+        footer_links_title: "Quick Links",
+        footer_contact_title: "Contact Us"
+      },
+      kn: {
+        nav_home: "ಮುಖಪುಟ",
+        nav_about: "ನಮ್ಮ ಬಗ್ಗೆ",
+        nav_features: "ನಮ್ಮ ಸೇವೆಗಳು",
+        nav_cta: "ಪ್ರಾರಂಭಿಸಿ",
+        hero_pill: "ಗ್ರಾಮೀಣ ಭಾರತೀಯ ಕುಟುಂಬಗಳಿಗಾಗಿ",
+        hero_title: "ನಿಮ್ಮ ಹಣ. ನಿಮ್ಮ ಭವಿಷ್ಯ. ನಿಮ್ಮ ಸಂಚಯ.",
+        hero_desc: "ಪ್ರತಿ ಗ್ರಾಮೀಣ ಕುಟುಂಬಕ್ಕೂ ಹಣಕಾಸಿನ ಜ್ಞಾನವನ್ನು ಸರಳ ಮತ್ತು ಸುಲಭವಾಗಿ ತಲುಪಿಸುವುದು.",
+        hero_btn_primary: "ಪ್ರಾರಂಭಿಸಿ",
+        hero_btn_secondary: "ಸೇವೆಗಳನ್ನು ನೋಡಿ",
+        about_eyebrow: "ನಮ್ಮ ಬಗ್ಗೆ",
+        about_title: "ಪ್ರತಿ ಕುಟುಂಬಕ್ಕೂ ಹಣಕಾಸಿನ ಅರಿವು",
+        about_p1: "ಮನೆಯ ಹಣಕಾಸು ನಿರ್ವಹಣೆಗೆ ಕಠಿಣ ಬ್ಯಾಂಕಿಂಗ್ ಪದಗಳ ಅಗತ್ಯವಿಲ್ಲ. ಸಂಚಯ ಸ್ಮಾರ್ಟ್ ನಿಮ್ಮ ಕುಟುಂಬದ ಫೋನ್‌ಗೆ ಸರಳ ಮತ್ತು ಉಪಯುಕ್ತ ಹಣಕಾಸು ಸಾಧನಗಳನ್ನು ತರುತ್ತದೆ.",
+        about_p2: "ಸರ್ಕಾರಿ ಯೋಜನೆಗಳನ್ನು ಹುಡುಕುವುದರಿಂದ ಹಿಡಿದು ಮೋಸದ ಕರೆಗಳನ್ನು ಗುರುತಿಸುವುದು, ಉಳಿತಾಯ ಗುರಿಗಳನ್ನು ಇಟ್ಟುಕೊಳ್ಳುವುದು ಮತ್ತು ತುರ್ತು ಪರಿಸ್ಥಿತಿಗಳಿಗೆ ಸಿದ್ಧರಾಗುವವರೆಗೆ—ಪ್ರತಿ ನಿರ್ಧಾರವನ್ನೂ ಆತ್ಮವಿಶ್ವಾಸದಿಂದ ತೆಗೆದುಕೊಳ್ಳಲು ನಾವು ಸಹಾಯ ಮಾಡುತ್ತೇವೆ.",
+        about_pillar1_title: "ಕುಟುಂಬ ಕೇಂದ್ರಿತ ಮಾರ್ಗದರ್ಶನ",
+        about_pillar1_desc: "ದೈನಂದಿನ ಆದಾಯ ಮತ್ತು ಕುಟುಂಬದ ಆದ್ಯತೆಗಳಿಗೆ ತಕ್ಕಂತೆ ರೂಪಿಸಿದ ಸಾಧನಗಳು.",
+        about_pillar2_title: "ಸುರಕ್ಷಿತ ಮತ್ತು ಸರಳ",
+        about_pillar2_desc: "ಗೊಂದಲವಿಲ್ಲದ ಸರಳ ಭಾಷೆಯಲ್ಲಿ ಸ್ಪಷ್ಟ ಮಾಹಿತಿ.",
+        features_eyebrow: "ನಮ್ಮ ಸೇವೆಗಳು",
+        features_title: "ದೈನಂದಿನ ಹಣಕಾಸು ಆತ್ಮವಿಶ್ವಾಸಕ್ಕಾಗಿ ಸರಳ ಸಾಧನಗಳು",
+        features_subtitle: "ಯಾವುದೇ ಸ್ಮಾರ್ಟ್‌ಫೋನ್‌ನಲ್ಲಿ ಸುಲಭವಾಗಿ ಬಳಸಬಹುದಾದ ಐದು ಪ್ರಮುಖ ಸಾಧನಗಳು.",
+        feat1_title: "ಸರ್ಕಾರಿ ಯೋಜನೆ ಹುಡುಕಾಟ",
+        feat1_desc: "ವಯಸ್ಸು, ಆದಾಯ ಮತ್ತು ವೃತ್ತಿಗೆ ಅನುಗುಣವಾಗಿ ಸರ್ಕಾರಿ ಯೋಜನೆಗಳನ್ನು ತಿಳಿಯಿರಿ.",
+        feat2_title: "ಸ್ಪ್ಯಾಮ್ ಮತ್ತು ವಂಚನೆ ಪತ್ತೆ",
+        feat2_desc: "ಅನುಮಾನಾಸ್ಪದ ಸಂದೇಶಗಳು, ಲಿಂಕ್‌ಗಳು ಮತ್ತು ಡಿಜಿಟಲ್ ವಂಚನೆಗಳನ್ನು ಗುರುತಿಸಿ.",
+        feat3_title: "ಗುರಿ ಉಳಿತಾಯ ಜಾರ್",
+        feat3_desc: "ಉಳಿತಾಯದ ಗುರಿಗಳನ್ನು ನಿಗದಿಪಡಿಸಿ, ಹಣವನ್ನು ದಾಖಲಿಸಿ ಮತ್ತು ಪ್ರಗತಿಯನ್ನು ಗಮನಿಸಿ.",
+        feat4_title: "ತುರ್ತು ಪರಿಸ್ಥಿತಿ ಸಿಮ್ಯುಲೇಟರ್",
+        feat4_desc: "ಅನಿರೀಕ್ಷಿತ ಖರ್ಚುಗಳು ಅಥವಾ ಆದಾಯದ ಬದಲಾವಣೆಗಳು ಕುಟುಂಬದ ಬಜೆಟ್ ಮೇಲೆ ಹೇಗೆ ಪರಿಣಾಮ ಬೀರುತ್ತವೆ ಎಂಬುದನ್ನು ತಿಳಿಯಿರಿ.",
+        feat5_title: "ಹಣಕಾಸು ಸರಳ ವಿವರಣೆ",
+        feat5_desc: "ಉಳಿತಾಯ, ಸಾಲ, ಬಡ್ಡಿ, ವಿಮೆ ಮತ್ತು ಬ್ಯಾಂಕಿಂಗ್ ಬಗ್ಗೆ ಸರಳವಾಗಿ ಕಲಿಯಿರಿ.",
+        btn_explore: "ವೀಕ್ಷಿಸಿ",
+        why_eyebrow: "ನಮ್ಮ ವಿಶೇಷತೆ",
+        why_title: "ಸಂಚಯ ಸ್ಮಾರ್ಟ್ ಏಕೆ?",
+        why_subtitle: "ಗ್ರಾಮೀಣ ಕುಟುಂಬಗಳ ನೆಟ್‌ವರ್ಕ್, ಭಾಷೆ ಮತ್ತು ಬಳಕೆಯ ಅಗತ್ಯಗಳಿಗೆ ತಕ್ಕಂತೆ ವಿನ್ಯಾಸಗೊಳಿಸಲಾಗಿದೆ.",
+        why1_title: "ಸರಳ ಹಣಕಾಸು ಕಲಿಕೆ",
+        why1_desc: "ದೈನಂದಿನ ಉದಾಹರಣೆಗಳೊಂದಿಗೆ ಹಂತ-ಹಂತದ ಸರಳ ಪಾಠಗಳು.",
+        why2_title: "ಗ್ರಾಮೀಣ ಸ್ನೇಹಿ ವಿನ್ಯಾಸ",
+        why2_desc: "ಸ್ಮಾರ್ಟ್‌ಫೋನ್‌ನಲ್ಲಿ ಸುಲಭವಾಗಿ ಒತ್ತಲು ದೊಡ್ಡ ಬಟನ್‌ಗಳು ಮತ್ತು ಸ್ಪಷ್ಟ ಅಕ್ಷರಗಳು.",
+        why3_title: "ಸ್ಥಳೀಯ ಭಾಷೆಯ ಸೌಲಭ್ಯ",
+        why3_desc: "ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಕನ್ನಡ ಎರಡರಲ್ಲೂ ಸುಲಭವಾಗಿ ಓದುವ ಮತ್ತು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವ ಅವಕಾಶ.",
+        why4_title: "ಆಫ್‌ಲೈನ್ ಸ್ನೇಹಿ ಬಳಕೆ",
+        why4_desc: "ಕಡಿಮೆ ಇಂಟರ್ನೆಟ್ ವೇಗದಲ್ಲೂ ವೇಗವಾಗಿ ತೆರೆಯುವ ಹಗುರವಾದ ಪುಟಗಳು.",
+        cta_title: "ಆರ್ಥಿಕ ಆತ್ಮವಿಶ್ವಾಸದತ್ತ ನಿಮ್ಮ ಮೊದಲ ಹೆಜ್ಜೆ ಇಡಿ",
+        cta_desc: "ಇಂದೇ ಸರ್ಕಾರಿ ಯೋಜನೆಗಳನ್ನು ತಿಳಿಯಿರಿ, ವಂಚನೆಗಳಿಂದ ಸುರಕ್ಷಿತವಾಗಿರಿ ಮತ್ತು ಉಳಿತಾಯವನ್ನು ಪ್ರಾರಂಭಿಸಿ.",
+        cta_btn: "ಪ್ರಾರಂಭಿಸಿ",
+        footer_desc: "ಭಾರತೀಯ ಗ್ರಾಮೀಣ ಕುಟುಂಬಗಳಿಗೆ ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು, ವಂಚನೆ ತಡೆ ಮತ್ತು ಉಳಿತಾಯದ ಬಗ್ಗೆ ಸರಳ ಮಾರ್ಗದರ್ಶನ ನೀಡುವ ವೇದಿಕೆ.",
+        footer_links_title: "ತ್ವರಿತ ಲಿಂಕ್‌ಗಳು",
+        footer_contact_title: "ಸಂಪರ್ಕಿಸಿ"
+      }
+    };
+
+    let currentLang = 'en';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+
+      const enBtn = document.getElementById('lang-en-desktop');
+      const knBtn = document.getElementById('lang-kn-desktop');
+      const mobBtn = document.getElementById('lang-mobile-quick');
+
+      if (enBtn && knBtn) {
+        if (lang === 'en') {
+          enBtn.className = 'min-h-[36px] px-gutter-md py-1.5 rounded-full font-label text-label-md bg-primary text-on-primary transition-colors duration-state-change';
+          enBtn.setAttribute('aria-pressed', 'true');
+          knBtn.className = 'min-h-[36px] px-gutter-md py-1.5 rounded-full font-label text-label-md text-deep-forest hover:bg-soft-sage transition-colors duration-state-change';
+          knBtn.setAttribute('aria-pressed', 'false');
+        } else {
+          knBtn.className = 'min-h-[36px] px-gutter-md py-1.5 rounded-full font-label text-label-md bg-primary text-on-primary transition-colors duration-state-change';
+          knBtn.setAttribute('aria-pressed', 'true');
+          enBtn.className = 'min-h-[36px] px-gutter-md py-1.5 rounded-full font-label text-label-md text-deep-forest hover:bg-soft-sage transition-colors duration-state-change';
+          enBtn.setAttribute('aria-pressed', 'false');
+        }
+      }
+
+      if (mobBtn) {
+        mobBtn.textContent = lang === 'en' ? 'ಕನ್ನಡ' : 'English';
+      }
+    }
+
+    function toggleLanguage() {
+      setLanguage(currentLang === 'en' ? 'kn' : 'en');
+    }
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-menu-drawer');
+      const btn = document.getElementById('mobile-menu-btn');
+      const icon = document.getElementById('mobile-menu-icon');
+      const isHidden = drawer.classList.contains('hidden');
+
+      if (isHidden) {
+        drawer.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        icon.textContent = 'close';
+      } else {
+        drawer.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+        icon.textContent = 'menu';
+      }
+    }
+
+    function closeMobileMenu() {
+      const drawer = document.getElementById('mobile-menu-drawer');
+      const btn = document.getElementById('mobile-menu-btn');
+      const icon = document.getElementById('mobile-menu-icon');
+      drawer.classList.add('hidden');
+      btn.setAttribute('aria-expanded', 'false');
+      icon.textContent = 'menu';
+    }
+  </script>
+
+
+</body></html>
