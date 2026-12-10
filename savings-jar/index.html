@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Savings Jar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+    <a href="../Home_screen.html" class="brand">
+        Sanchaya Smart
+    </a>
+
+    <nav>
+        <a href="../Home_screen.html">Home</a>
+        <a href="../Home_screen.html#features">Our Features</a>
+    </nav>
+</header>
+
+    <div class="container">
+        <h1>💰 My Savings Jar</h1>
+        <p>Save little by little, achieve big dreams!</p>
+
+        <div class="jar">
+            <svg viewBox="0 0 140 160" width="130">
+                <path d="M48 15 L92 15 L96 35
+                C115 48 120 70 112 105
+                C105 135 90 145 70 145
+                C50 145 35 135 28 105
+                C20 70 25 48 44 35 Z"
+                fill="#B85C38" stroke="#85412D" stroke-width="3"/>
+
+                <path d="M45 15 L95 15 L95 27
+                L45 27 Z" fill="#D68B5B"
+                stroke="#85412D" stroke-width="2"/>
+                <path d="M31 75 Q70 90 109 75"
+                fill="none" stroke="#F3D6A5" stroke-width="4"/>
+                <path d="M29 100 Q70 115 111 100"
+                fill="none" stroke="#F3D6A5" stroke-width="4"/>
+                <path d="M45 48 Q70 60 95 48"
+                fill="none" stroke="#F3D6A5" stroke-width="3"/>
+            </svg>
+        </div>
+
+        <h2 id="total">₹0</h2>
+        <p>Total Savings</p>
+
+        <input type="number" id="goal" placeholder="Enter savings goal">
+        <button onclick="setGoal()">Set Goal</button>
+
+        <input type="number" id="amount" placeholder="Enter amount to save">
+        <button onclick="addMoney()">Add Money</button>
+
+        <div class="progress">
+            <div id="bar"></div>
+        </div>
+
+        <p id="status">Set a goal to start saving!</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

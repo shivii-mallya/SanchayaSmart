@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #F7F6EF;
+    color: #173A32;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+}
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: auto;
+    padding: 22px 35px;
+}
+
+.brand {
+    color: #176B50;
+    font-family: 'Poppins', sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.site-header nav {
+    display: flex;
+    gap: 30px;
+}
+
+.site-header nav a {
+    color: #173A32;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 40px 30px;
+    text-align: center;
+    background: #DDEBDD;
+    border: 1px solid #BEC9C2;
+    border-radius: 24px;
+    box-shadow: 0 8px 25px rgba(23, 58, 50, 0.08);
+}
+
+h1, h2 {
+    font-family: 'Poppins', sans-serif;
+    color: #173A32;
+}
+
+h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+h2 {
+    font-size: 34px;
+    margin: 15px 0;
+    color: #176B50;
+}
+
+p {
+    color: #3F4944;
+    margin: 15px 0;
+}
+
+.jar {
+    .jar {
+    margin: 25px 0;
+}
+
+.jar svg {
+    width: 130px;
+    height: 150px;
+}
+}
+
+input {
+    padding: 15px;
+    margin: 10px 5px;
+    width: 250px;
+    border: 1px solid #BEC9C2;
+    border-radius: 12px;
+    background: #F7F6EF;
+    font-size: 15px;
+}
+
+button {
+    background: #176B50;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+button:hover {
+    background: #00513B;
+}
+
+.progress {
+    background: #BEC9C2;
+    height: 18px;
+    border-radius: 20px;
+    margin: 30px 0 15px;
+    overflow: hidden;
+}
+
+#bar {
+    background: #176B50;
+    height: 100%;
+    width: 0%;
+    border-radius: 20px;
+    transition: width 0.4s;
+}
+
+#status {
+    color: #176B50;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 30px 15px;
+    }
+
+    .site-header {
+        padding: 18px;
+    }
+
+    .site-header nav {
+        gap: 12px;
+    }
+
+    input {
+        width: 100%;
+    }
+}
