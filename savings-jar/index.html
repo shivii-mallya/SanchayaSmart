@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Savings Jar</title>
+    <title>Savings Jar | Sanchaya Smart</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <header class="site-header">
+
+<header class="site-header">
     <a href="../Home_screen.html" class="brand">
         Sanchaya Smart
     </a>
@@ -16,47 +18,116 @@
     </nav>
 </header>
 
-    <div class="container">
-        <h1>💰 My Savings Jar</h1>
-        <p>Save little by little, achieve big dreams!</p>
+<div class="container">
 
-        <div class="jar">
-            <svg viewBox="0 0 140 160" width="130">
-                <path d="M48 15 L92 15 L96 35
-                C115 48 120 70 112 105
-                C105 135 90 145 70 145
-                C50 145 35 135 28 105
-                C20 70 25 48 44 35 Z"
-                fill="#B85C38" stroke="#85412D" stroke-width="3"/>
+    <h1>💰 My Savings Jar</h1>
+    <p>Save little by little, achieve big dreams!</p>
 
-                <path d="M45 15 L95 15 L95 27
-                L45 27 Z" fill="#D68B5B"
-                stroke="#85412D" stroke-width="2"/>
-                <path d="M31 75 Q70 90 109 75"
-                fill="none" stroke="#F3D6A5" stroke-width="4"/>
-                <path d="M29 100 Q70 115 111 100"
-                fill="none" stroke="#F3D6A5" stroke-width="4"/>
-                <path d="M45 48 Q70 60 95 48"
-                fill="none" stroke="#F3D6A5" stroke-width="3"/>
-            </svg>
-        </div>
+    <!-- Savings Jar -->
+    <div class="jar">
+        <svg viewBox="0 0 140 160" width="130">
+            <path d="M48 15 L92 15 L96 35
+            C115 48 120 70 112 105
+            C105 135 90 145 70 145
+            C50 145 35 135 28 105
+            C20 70 25 48 44 35 Z"
+            fill="#B85C38" stroke="#85412D" stroke-width="3"/>
 
-        <h2 id="total">₹0</h2>
-        <p>Total Savings</p>
+            <path d="M45 15 L95 15 L95 27
+            L45 27 Z" fill="#D68B5B"
+            stroke="#85412D" stroke-width="2"/>
 
-        <input type="number" id="goal" placeholder="Enter savings goal">
-        <button onclick="setGoal()">Set Goal</button>
+            <path d="M31 75 Q70 90 109 75"
+            fill="none" stroke="#F3D6A5" stroke-width="4"/>
 
-        <input type="number" id="amount" placeholder="Enter amount to save">
-        <button onclick="addMoney()">Add Money</button>
+            <path d="M29 100 Q70 115 111 100"
+            fill="none" stroke="#F3D6A5" stroke-width="4"/>
 
-        <div class="progress">
-            <div id="bar"></div>
-        </div>
-
-        <p id="status">Set a goal to start saving!</p>
+            <path d="M45 48 Q70 60 95 48"
+            fill="none" stroke="#F3D6A5" stroke-width="3"/>
+        </svg>
     </div>
 
-    <script src="script.js"></script>
+    <!-- Summary -->
+    <div class="summary">
+
+        <div class="card">
+            <h3>Total Savings</h3>
+            <h2 id="total">₹0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Goals</h3>
+            <h2 id="goalCount">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Completed Goals</h3>
+            <h2 id="completedGoals">0</h2>
+        </div>
+
+    </div>
+
+    <!-- Create Goal -->
+    <div class="section">
+
+        <h2>🎯 Create a Savings Goal</h2>
+
+        <input type="text" id="goalName"
+        placeholder="Enter goal name">
+
+        <input type="number" id="goal"
+        placeholder="Enter target amount">
+
+        <label>Target Date</label>
+
+        <input type="date" id="goalDate">
+
+        <button onclick="setGoal()">Create Goal</button>
+
+    </div>
+
+    <!-- My Goals -->
+    <div class="section">
+
+        <h2>My Savings Goals</h2>
+
+        <div id="goalsList">
+            <p>No savings goals yet. Create your first goal!</p>
+        </div>
+
+    </div>
+
+    <!-- Add Contribution -->
+    <div class="section">
+
+        <h2>💵 Add Savings</h2>
+
+        <select id="goalSelect">
+            <option value="">Select a savings goal</option>
+        </select>
+
+        <input type="number" id="amount"
+        placeholder="Enter amount to save">
+
+        <button onclick="addMoney()">Add Money</button>
+
+    </div>
+
+    <!-- Contribution History -->
+    <div class="section">
+
+        <h2>📜 Contribution History</h2>
+
+        <div id="history">
+            <p>No contributions yet.</p>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
 </body>
 </html>

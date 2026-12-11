@@ -1,5 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap');
-
+```css
 * {
     margin: 0;
     padding: 0;
@@ -10,97 +9,127 @@ body {
     background: #F7F6EF;
     color: #173A32;
     font-family: 'Inter', sans-serif;
-    min-height: 100vh;
 }
 
 .site-header {
+    background: #F7F6EF;
+    padding: 20px 40px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    max-width: 1200px;
-    margin: auto;
-    padding: 22px 35px;
+    border-bottom: 1px solid #BEC9C2;
 }
 
 .brand {
-    color: #176B50;
-    font-family: 'Poppins', sans-serif;
+    color: #173A32;
     font-size: 23px;
-    font-weight: 700;
+    font-weight: bold;
     text-decoration: none;
+    font-family: 'Poppins', sans-serif;
 }
 
-.site-header nav {
-    display: flex;
-    gap: 30px;
-}
-
-.site-header nav a {
+nav a {
     color: #173A32;
     text-decoration: none;
+    margin-left: 25px;
     font-weight: 600;
 }
 
-.container {
-    width: 90%;
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 40px 30px;
-    text-align: center;
-    background: #DDEBDD;
-    border: 1px solid #BEC9C2;
-    border-radius: 24px;
-    box-shadow: 0 8px 25px rgba(23, 58, 50, 0.08);
-}
-
-h1, h2 {
-    font-family: 'Poppins', sans-serif;
-    color: #173A32;
-}
-
-h1 {
-    font-size: 34px;
-    margin-bottom: 12px;
-}
-
-h2 {
-    font-size: 34px;
-    margin: 15px 0;
+nav a:hover {
     color: #176B50;
 }
 
-p {
+.container {
+    max-width: 950px;
+    margin: 35px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+h1 {
+    color: #173A32;
+    font-family: 'Poppins', sans-serif;
+    font-size: 34px;
+}
+
+.container > p {
     color: #3F4944;
-    margin: 15px 0;
+    margin: 12px 0;
 }
 
 .jar {
-    .jar {
     margin: 25px 0;
 }
 
-.jar svg {
-    width: 130px;
-    height: 150px;
-}
+.summary {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 25px 0;
 }
 
-input {
-    padding: 15px;
-    margin: 10px 5px;
-    width: 250px;
+.card {
+    background: #FFFFFF;
+    padding: 22px;
+    width: 220px;
+    border-radius: 16px;
     border: 1px solid #BEC9C2;
-    border-radius: 12px;
-    background: #F7F6EF;
+    box-shadow: 0 4px 15px rgba(23,58,50,0.06);
+}
+
+.card h3 {
+    color: #3F4944;
+    margin-bottom: 12px;
+}
+
+.card h2 {
+    color: #176B50;
+}
+
+.section {
+    background: #FFFFFF;
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 20px;
+    border: 1px solid #BEC9C2;
+    box-shadow: 0 4px 20px rgba(23,58,50,0.06);
+}
+
+.section h2 {
+    color: #173A32;
+    margin-bottom: 20px;
+    font-family: 'Poppins', sans-serif;
+}
+
+input, select {
+    width: 90%;
+    padding: 13px;
+    margin: 10px;
+    border: 1px solid #BEC9C2;
+    border-radius: 8px;
     font-size: 15px;
+    background: #FFFFFF;
+    color: #173A32;
+}
+
+input:focus, select:focus {
+    outline: 2px solid #176B50;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    color: #3F4944;
 }
 
 button {
     background: #176B50;
-    color: white;
+    color: #FFFFFF;
     border: none;
-    padding: 15px 25px;
-    border-radius: 30px;
+    padding: 12px 24px;
+    margin: 10px;
+    border-radius: 25px;
     cursor: pointer;
     font-size: 15px;
     font-weight: 600;
@@ -110,41 +139,69 @@ button:hover {
     background: #00513B;
 }
 
+.goal-card {
+    background: #E8EFE8;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 12px;
+    text-align: left;
+    border: 1px solid #BEC9C2;
+}
+
+.goal-card h3 {
+    color: #173A32;
+    margin-bottom: 10px;
+}
+
 .progress {
-    background: #BEC9C2;
-    height: 18px;
-    border-radius: 20px;
-    margin: 30px 0 15px;
+    background: #DDEBDD;
+    height: 14px;
+    border-radius: 10px;
+    margin: 15px 0;
     overflow: hidden;
 }
 
-#bar {
+.progress-bar {
     background: #176B50;
     height: 100%;
     width: 0%;
-    border-radius: 20px;
-    transition: width 0.4s;
+    border-radius: 10px;
 }
 
-#status {
-    color: #176B50;
-    font-weight: 600;
+.history-item {
+    background: #E8EFE8;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.delete-btn {
+    background: #BA1A1A;
+}
+
+.edit-btn {
+    background: #486457;
 }
 
 @media (max-width: 600px) {
-    .container {
-        padding: 30px 15px;
-    }
-
     .site-header {
-        padding: 18px;
+        padding: 15px;
+        flex-direction: column;
+        gap: 15px;
     }
 
-    .site-header nav {
-        gap: 12px;
+    .summary {
+        flex-direction: column;
+        align-items: center;
     }
 
-    input {
-        width: 100%;
+    .card {
+        width: 90%;
+    }
+
+    .container {
+        padding: 10px;
     }
 }
+```
