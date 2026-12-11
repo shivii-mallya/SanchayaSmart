@@ -256,7 +256,37 @@
     }
   }
 
+  // ---- Backend sync (Flask). Safe to keep: if the server is missing, the page still works with localStorage. ----
+  const API_STATE = '/api/planner/state';
+  let syncTimer = null;
+
+  function syncToServer() {
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(function () {
+      fetch(API_STATE, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ transactions: state.transactions, seasonalConfig: state.seasonalConfig })
+      }).catch(function () { /* offline or no backend: ignore */ });
+    }, 400);
+  }
+
+  function hydrateFromServer() {
+    fetch(API_STATE)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d) return;
+        if (!d.hasData) { syncToServer(); return; }   // first run: save the current data to the server
+        state.transactions = d.transactions;
+        if (d.seasonalConfig) state.seasonalConfig = d.seasonalConfig;
+        populatePeriodDropdown();
+        renderAll();
+      })
+      .catch(function () { /* no backend: keep localStorage data */ });
+  }
+
   function persistState() {
+    syncToServer();
     try {
       localStorage.setItem(STORAGE_TX_KEY, JSON.stringify(state.transactions));
       localStorage.setItem(STORAGE_CFG_KEY, JSON.stringify(state.seasonalConfig));
@@ -1042,6 +1072,7 @@
     populatePeriodDropdown();
     bindEvents();
     applyLanguage('en');
+    hydrateFromServer();
   }
 
   init();
