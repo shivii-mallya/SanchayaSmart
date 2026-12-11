@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seasonal Income &amp; Expense Planner | Sanchaya Smart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header matching Sanchaya Smart Home_screen.html -->
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="Primary Navigation">
+      <a href="../Home_screen.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 3C8.5 3 6 5.5 6 8.5C6 10.2 6.8 11.7 8 12.6V14C8 15.1 8.9 16 10 16H14C15.1 16 16 15.1 16 14V12.6C17.2 11.7 18 10.2 18 8.5C18 5.5 15.5 3 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M9 19H15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+            <path d="M12 7V11M10 9H14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <span class="brand-text">Sanchaya Smart</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="../Home_screen.html" data-i18n="nav_home">Home</a>
+        <a href="../Home_screen.html#features" data-i18n="nav_features">Our Features</a>
+        <a href="#seasonal-planner" class="nav-active" data-i18n="nav_planner">Seasonal Planner</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button type="button" id="lang-en" class="lang-btn active" aria-pressed="true">English</button>
+          <button type="button" id="lang-kn" class="lang-btn" aria-pressed="false">ಕನ್ನಡ</button>
+        </div>
+      </div>
+
+      <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </nav>
+
+    <div id="mobile-drawer" class="mobile-drawer hidden">
+      <a href="../Home_screen.html" data-i18n="nav_home">Home</a>
+      <a href="../Home_screen.html#features" data-i18n="nav_features">Our Features</a>
+      <a href="#seasonal-planner" data-i18n="nav_planner">Seasonal Planner</a>
+      <div class="mobile-lang-row">
+        <button type="button" id="lang-en-mobile" class="lang-btn active">English</button>
+        <button type="button" id="lang-kn-mobile" class="lang-btn">ಕನ್ನಡ</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-container">
+    <!-- Top Intro & Period Toolbar -->
+    <section class="hero-bar">
+      <div class="hero-text">
+        <span class="pill-badge" data-i18n="hero_badge">Household Cash-Flow &amp; Seasonal Planner</span>
+        <h1 data-i18n="page_title">Seasonal Income &amp; Expense Planner</h1>
+        <p data-i18n="page_subtitle">
+          Track household income and expenses, see where your money goes, and build a steady buffer from harvest peaks for lean months.
+        </p>
+      </div>
+
+      <div class="toolbar-controls card">
+        <div class="control-group">
+          <label for="periodFilter" data-i18n="label_view_period">Viewing Period</label>
+          <select id="periodFilter" aria-label="Select viewing period">
+            <option value="ALL">Full Year (All Recorded Months)</option>
+          </select>
+        </div>
+        <div class="toolbar-buttons">
+          <button type="button" id="loadSampleBtn" class="btn btn-secondary" data-i18n="btn_sample">Load Sample Data</button>
+          <button type="button" id="exportCsvBtn" class="btn btn-secondary" data-i18n="btn_export">Export CSV</button>
+          <button type="button" id="printSummaryBtn" class="btn btn-primary" data-i18n="btn_print">Print Summary</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Smart Financial Alerts -->
+    <section id="alertsContainer" class="alerts-stack" aria-live="polite"></section>
+
+    <!-- Summary KPI Cards -->
+    <section class="kpi-grid" aria-label="Monthly Financial Summary">
+      <article class="card kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-label" data-i18n="kpi_income">Total Income</span>
+          <span class="kpi-icon kpi-icon-green" aria-hidden="true">₹+</span>
+        </div>
+        <p id="kpiTotalIncome" class="kpi-value tabular-nums">₹0</p>
+        <p id="kpiIncomeMeta" class="kpi-sub">0 entries</p>
+      </article>
+
+      <article class="card kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-label" data-i18n="kpi_expense">Total Expenses</span>
+          <span class="kpi-icon kpi-icon-amber" aria-hidden="true">₹-</span>
+        </div>
+        <p id="kpiTotalExpense" class="kpi-value tabular-nums">₹0</p>
+        <p id="kpiExpenseMeta" class="kpi-sub">0 entries</p>
+      </article>
+
+      <article class="card kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-label" data-i18n="kpi_net">Surplus / Deficit</span>
+          <span id="kpiStatusBadge" class="status-pill status-balanced">Balanced</span>
+        </div>
+        <p id="kpiNetBalance" class="kpi-value tabular-nums">₹0</p>
+        <p id="kpiNetMeta" class="kpi-sub">Income minus expenses</p>
+      </article>
+
+      <article class="card kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-label" data-i18n="kpi_savings_rate">Savings Rate</span>
+          <span class="kpi-icon kpi-icon-sage" aria-hidden="true">%</span>
+        </div>
+        <p id="kpiSavingsRate" class="kpi-value tabular-nums">0%</p>
+        <p id="kpiSeasonalShare" class="kpi-sub">0% seasonal income</p>
+      </article>
+    </section>
+
+    <!-- Record Form + Expense Category Breakdown -->
+    <section class="two-col-grid">
+      <!-- Entry Form -->
+      <article class="card section-card">
+        <div class="section-head">
+          <h2 id="formHeading" data-i18n="form_title">Record Income or Expense</h2>
+          <span id="editingBadge" class="status-pill status-info hidden">Editing Entry</span>
+        </div>
+
+        <form id="entryForm" novalidate>
+          <input type="hidden" id="editingId" value="">
+
+          <div class="type-toggle" role="radiogroup" aria-label="Entry type">
+            <button type="button" id="typeIncomeBtn" class="type-btn active" data-type="income" data-i18n="type_income">+ Household Income</button>
+            <button type="button" id="typeExpenseBtn" class="type-btn" data-type="expense" data-i18n="type_expense">- Household Expense</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="field field-full">
+              <label for="entryTitle" data-i18n="label_desc">Description</label>
+              <input type="text" id="entryTitle" maxlength="80" placeholder="e.g., Kharif Paddy Harvest or Monthly Groceries" required>
+            </div>
+
+            <div class="field">
+              <label for="entryAmount" data-i18n="label_amount">Amount (₹)</label>
+              <input type="number" id="entryAmount" min="1" step="1" placeholder="e.g., 4500" required>
+            </div>
+
+            <div class="field">
+              <label for="entryDate" data-i18n="label_date">Date</label>
+              <input type="date" id="entryDate" required>
+            </div>
+
+            <div class="field">
+              <label for="entryCategory" data-i18n="label_category">Category</label>
+              <select id="entryCategory" required></select>
+            </div>
+
+            <div class="field">
+              <label for="entryFrequency" data-i18n="label_frequency">Income / Expense Pattern</label>
+              <select id="entryFrequency">
+                <option value="regular">Regular (Monthly)</option>
+                <option value="seasonal">Seasonal / Harvest</option>
+                <option value="one_time">One-time / Unexpected</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="formErrorBox" class="alert alert-danger hidden" role="alert"></div>
+
+          <div class="form-actions">
+            <button type="submit" id="submitEntryBtn" class="btn btn-primary" data-i18n="btn_save_entry">Save Entry</button>
+            <button type="button" id="cancelEditBtn" class="btn btn-secondary hidden" data-i18n="btn_cancel">Cancel</button>
+          </div>
+        </form>
+      </article>
+
+      <!-- Expense Categorisation & Donut Chart -->
+      <article class="card section-card">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="cat_title">Expense Categorisation</h2>
+            <p class="section-sub" data-i18n="cat_subtitle">Breakdown of household &amp; farming spending for the selected period</p>
+          </div>
+          <span id="topCategoryPill" class="status-pill status-sage">Top: —</span>
+        </div>
+
+        <div class="donut-layout">
+          <div class="donut-wrap">
+            <svg id="expenseDonutSvg" viewBox="0 0 220 220" class="donut-svg" role="img" aria-label="Expense category breakdown donut chart"></svg>
+            <div class="donut-center">
+              <span class="donut-center-label" data-i18n="donut_total">Total Spent</span>
+              <strong id="donutCenterValue" class="tabular-nums">₹0</strong>
+            </div>
+          </div>
+
+          <div id="categoryBreakdownList" class="category-list"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Annual 12-Month Trend Chart -->
+    <section class="card section-card">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="chart_annual_title">12-Month Seasonal Income vs Expense Trend</h2>
+          <p class="section-sub" data-i18n="chart_annual_subtitle">
+            Compare harvest peaks and lean months against steady household expenses. Hover or tap bars for monthly figures.
+          </p>
+        </div>
+        <div class="chart-legend">
+          <span class="legend-item"><i class="swatch swatch-income"></i><span data-i18n="legend_income">Income</span></span>
+          <span class="legend-item"><i class="swatch swatch-expense"></i><span data-i18n="legend_expense">Expense</span></span>
+          <span class="legend-item"><i class="swatch swatch-peak"></i><span data-i18n="legend_peak">Peak Month</span></span>
+          <span class="legend-item"><i class="swatch swatch-lean"></i><span data-i18n="legend_lean">Lean Month</span></span>
+        </div>
+      </div>
+
+      <div class="annual-chart-wrap">
+        <svg id="annualTrendSvg" viewBox="0 0 880 300" class="annual-svg" role="img" aria-label="12-month income versus expense chart"></svg>
+        <div id="chartTooltip" class="chart-tooltip hidden" role="status"></div>
+      </div>
+    </section>
+
+    <!-- Seasonal Income Variation Planner -->
+    <section id="seasonal-planner" class="card section-card seasonal-section">
+      <div class="section-head">
+        <div>
+          <span class="pill-badge" data-i18n="seasonal_badge">Seasonal Resilience Tool</span>
+          <h2 data-i18n="seasonal_title">Plan for Seasonal Income Variations</h2>
+          <p class="section-sub" data-i18n="seasonal_subtitle">
+            Calculate how much to save during harvest or peak months so your family covers lean months without borrowing.
+          </p>
+        </div>
+      </div>
+
+      <div class="seasonal-config-grid">
+        <div class="field">
+          <label for="seasonTemplateSelect" data-i18n="label_profile">Household Income Pattern</label>
+          <select id="seasonTemplateSelect">
+            <option value="kharif_rabi">Kharif &amp; Rabi Farming Household</option>
+            <option value="dairy_wage">Dairy + Seasonal Wage Earner</option>
+            <option value="monsoon_labour">Rain-Fed / Monsoon Dependent</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="baselineExpenseInput" data-i18n="label_baseline_expense">Essential Monthly Expense (₹)</label>
+          <input type="number" id="baselineExpenseInput" min="1000" step="500" value="11000">
+        </div>
+
+        <div class="field">
+          <label for="peakSaveSlider">
+            <span data-i18n="label_save_rate">Save from Peak Surplus:</span>
+            <strong id="peakSaveRateValue" class="tabular-nums">40%</strong>
+          </label>
+          <input type="range" id="peakSaveSlider" min="0" max="80" step="5" value="40">
+        </div>
+
+        <div class="field">
+          <label for="incomeAdjustSlider">
+            <span data-i18n="label_income_shift">What-If Income Change:</span>
+            <strong id="incomeAdjustValue" class="tabular-nums">0%</strong>
+          </label>
+          <input type="range" id="incomeAdjustSlider" min="-40" max="40" step="5" value="0">
+        </div>
+      </div>
+
+      <!-- Interactive 12-Month Season Tag Strip -->
+      <div class="season-strip-wrap">
+        <div class="season-strip-header">
+          <span class="field-hint" data-i18n="strip_hint">Tap any month below to cycle between Peak, Moderate, and Lean season:</span>
+        </div>
+        <div id="seasonMonthStrip" class="season-month-strip"></div>
+      </div>
+
+      <!-- Seasonal Planning KPI Summary & Buffer Meter -->
+      <div class="seasonal-results-grid">
+        <div class="mini-stat">
+          <span data-i18n="stat_peak_avg">Avg Peak Month Income</span>
+          <strong id="statPeakAvg" class="tabular-nums">₹0</strong>
+        </div>
+        <div class="mini-stat">
+          <span data-i18n="stat_lean_avg">Avg Lean Month Income</span>
+          <strong id="statLeanAvg" class="tabular-nums">₹0</strong>
+        </div>
+        <div class="mini-stat">
+          <span data-i18n="stat_lean_shortfall">Total Lean-Season Shortfall</span>
+          <strong id="statLeanShortfall" class="tabular-nums text-danger">₹0</strong>
+        </div>
+        <div class="mini-stat mini-stat-highlight">
+          <span data-i18n="stat_peak_target">Recommended Save / Peak Month</span>
+          <strong id="statPeakTarget" class="tabular-nums text-primary">₹0</strong>
+        </div>
+      </div>
+
+      <div class="buffer-meter-box">
+        <div class="buffer-meter-head">
+          <div>
+            <h3 data-i18n="meter_title">Lean-Season Buffer Coverage</h3>
+            <p id="meterSummaryText" class="section-sub"></p>
+          </div>
+          <strong id="meterPercentText" class="meter-percent tabular-nums">0%</strong>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bufferProgressTrack">
+          <div id="bufferProgressFill" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transaction History & Ledger -->
+    <section class="card section-card">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="ledger_title">Recorded Income &amp; Expenses</h2>
+          <p id="ledgerCountText" class="section-sub">0 entries shown</p>
+        </div>
+        <button type="button" id="clearAllBtn" class="btn btn-danger-outline" data-i18n="btn_clear_all">Clear All</button>
+      </div>
+
+      <div class="ledger-filters">
+        <input type="search" id="searchInput" placeholder="Search description..." aria-label="Search entries">
+        <select id="typeFilter" aria-label="Filter by type">
+          <option value="all">All Types</option>
+          <option value="income">Income Only</option>
+          <option value="expense">Expenses Only</option>
+        </select>
+        <select id="categoryFilter" aria-label="Filter by category">
+          <option value="all">All Categories</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th data-i18n="col_date">Date</th>
+              <th data-i18n="col_desc">Description</th>
+              <th data-i18n="col_category">Category</th>
+              <th data-i18n="col_pattern">Pattern</th>
+              <th class="text-right" data-i18n="col_amount">Amount</th>
+              <th class="text-right" data-i18n="col_actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerTableBody"></tbody>
+        </table>
+      </div>
+
+      <div id="emptyLedgerState" class="empty-state hidden">
+        <p data-i18n="empty_ledger">No entries match your filters. Add an income or expense above, or click "Load Sample Data".</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Sanchaya Smart — Seasonal Income &amp; Expense Planner</p>
+      <p>Designed for rural Indian households</p>
+    </div>
+  </footer>
+
+  <script src="planner-logic.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
