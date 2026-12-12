@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What-if Emergency Simulator — Sanchaya Smart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">Sanchaya Smart</div>
+        <div>
+          <h1>What-if Emergency Simulator</h1>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="status-banner">
+      <div>
+        <strong>What-if Emergency Simulator:</strong> Enter savings, income &amp; expenses, choose an emergency scenario, and test budget adjustments.
+      </div>
+      <span id="modeBadge" class="pill pill-blue">Checking API...</span>
+    </div>
+
+    <section id="viewSimulator">
+      <div class="layout-grid">
+        <!-- LEFT COLUMN: INPUTS & SCENARIO BUILDER -->
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">1. Savings, Income &amp; Expense Inputs</h2>
+                <p class="card-subtitle">Choose a sample profile or enter your own numbers</p>
+              </div>
+            </div>
+
+            <div id="profileChips" class="preset-row"></div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="liquidSavings">Liquid / Emergency Savings (₹)</label>
+                <input type="number" id="liquidSavings" min="0" step="500" />
+              </div>
+              <div class="field">
+                <label for="goalJarSavings">Goal Savings Jar Balance (₹)</label>
+                <input type="number" id="goalJarSavings" min="0" step="500" />
+              </div>
+              <div class="field full">
+                <label class="checkbox-row">
+                  <input type="checkbox" id="includeGoalJar" />
+                  <span>Include Goal Savings Jar in starting emergency buffer</span>
+                </label>
+              </div>
+              <div class="field">
+                <label for="monthlyRegularIncome">Monthly Regular Income (₹)</label>
+                <input type="number" id="monthlyRegularIncome" min="0" step="500" />
+              </div>
+              <div class="field">
+                <label for="annualSeasonalIncome">Annual Seasonal / Harvest Income (₹)</label>
+                <input type="number" id="annualSeasonalIncome" min="0" step="1000" />
+              </div>
+              <div class="field">
+                <label for="monthlyEssentialExpenses">Monthly Essential Expenses (₹)</label>
+                <input type="number" id="monthlyEssentialExpenses" min="0" step="500" />
+              </div>
+              <div class="field">
+                <label for="monthlyDiscretionaryExpenses">Monthly Discretionary Expenses (₹)</label>
+                <input type="number" id="monthlyDiscretionaryExpenses" min="0" step="500" />
+              </div>
+              <div class="field full">
+                <label for="monthlyGoalContribution">Monthly Goal Jar Contribution (₹)</label>
+                <input type="number" id="monthlyGoalContribution" min="0" step="250" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">2. Emergency Scenario Builder</h2>
+                <p class="card-subtitle">Pick a preset or enable one or more emergencies</p>
+              </div>
+            </div>
+
+            <div id="presetChips" class="preset-row"></div>
+
+            <div class="form-grid" style="margin-bottom:12px;">
+              <div class="field full">
+                <label for="horizonMonths">Simulation Horizon (Months)</label>
+                <input type="number" id="horizonMonths" min="1" max="24" value="6" />
+              </div>
+            </div>
+
+            <!-- Crop Failure -->
+            <div id="cropSection" class="scenario-section">
+              <label class="scenario-toggle">
+                <span>Crop Failure / Yield Loss</span>
+                <input type="checkbox" id="cropEnabled" />
+              </label>
+              <div id="cropFields" class="scenario-fields form-grid">
+                <div class="field">
+                  <label for="cropLossPct">Seasonal Income Loss (%)</label>
+                  <input type="number" id="cropLossPct" min="0" max="100" />
+                </div>
+                <div class="field">
+                  <label for="cropMonths">Affected Months</label>
+                  <input type="number" id="cropMonths" min="0" max="24" />
+                </div>
+                <div class="field">
+                  <label for="cropRecoveryCost">Re-sowing / Recovery Cost (₹)</label>
+                  <input type="number" id="cropRecoveryCost" min="0" step="500" />
+                </div>
+                <div class="field">
+                  <label for="cropInsurance">Crop Insurance / Relief (₹)</label>
+                  <input type="number" id="cropInsurance" min="0" step="500" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Medical Emergency -->
+            <div id="medSection" class="scenario-section">
+              <label class="scenario-toggle">
+                <span>Medical Emergency</span>
+                <input type="checkbox" id="medEnabled" />
+              </label>
+              <div id="medFields" class="scenario-fields form-grid">
+                <div class="field">
+                  <label for="medCost">Hospital / Treatment Cost (₹)</label>
+                  <input type="number" id="medCost" min="0" step="500" />
+                </div>
+                <div class="field">
+                  <label for="medInsurance">Insurance / Relief Coverage (₹)</label>
+                  <input type="number" id="medInsurance" min="0" step="500" />
+                </div>
+                <div class="field">
+                  <label for="medFollowUp">Monthly Follow-up Cost (₹)</label>
+                  <input type="number" id="medFollowUp" min="0" step="250" />
+                </div>
+                <div class="field">
+                  <label for="medMonths">Recovery Months</label>
+                  <input type="number" id="medMonths" min="0" max="24" />
+                </div>
+                <div class="field full">
+                  <label for="medIncomeDrop">Income Drop During Recovery (%)</label>
+                  <input type="number" id="medIncomeDrop" min="0" max="100" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Unexpected Expenses -->
+            <div id="unexpSection" class="scenario-section">
+              <label class="scenario-toggle">
+                <span>Unexpected Expense</span>
+                <input type="checkbox" id="unexpEnabled" />
+              </label>
+              <div id="unexpFields" class="scenario-fields form-grid">
+                <div class="field full">
+                  <label for="unexpLabel">Expense Description</label>
+                  <input type="text" id="unexpLabel" placeholder="e.g. Borewell pump repair, livestock loss" />
+                </div>
+                <div class="field">
+                  <label for="unexpOneTime">Immediate One-Time Cost (₹)</label>
+                  <input type="number" id="unexpOneTime" min="0" step="500" />
+                </div>
+                <div class="field">
+                  <label for="unexpRecurring">Extra Monthly Cost (₹)</label>
+                  <input type="number" id="unexpRecurring" min="0" step="250" />
+                </div>
+                <div class="field full">
+                  <label for="unexpMonths">Recurring Duration (Months)</label>
+                  <input type="number" id="unexpMonths" min="0" max="24" />
+                </div>
+              </div>
+            </div>
+
+            <div class="actions-row">
+              <button type="button" id="btnRunSim" class="btn btn-primary">Recalculate Shortfall</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: RESULTS, CHARTS & BUDGET ADJUSTMENTS -->
+        <div>
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Peak Financial Shortfall</div>
+              <div id="kpiShortfall" class="kpi-value">₹0</div>
+              <div id="kpiShortfallNote" class="kpi-note">—</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Emergency Runway</div>
+              <div id="kpiRunway" class="kpi-value">0 mos</div>
+              <div id="kpiRunwayNote" class="kpi-note">—</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Total Crisis Impact</div>
+              <div id="kpiImpact" class="kpi-value">₹0</div>
+              <div id="kpiImpactNote" class="kpi-note">—</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Risk &amp; Recovery</div>
+              <div id="kpiRisk" class="kpi-value">—</div>
+              <div id="kpiRecoveryNote" class="kpi-note">—</div>
+            </div>
+          </div>
+
+          <div class="charts-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Savings &amp; Shortfall Projection</h2>
+                  <p class="card-subtitle">Baseline vs Emergency Shock vs Budget Adjustments</p>
+                </div>
+              </div>
+              <div id="cashflowChart" class="chart-box"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Buffer vs Crisis Cost</h2>
+                  <p class="card-subtitle">Savings compared to total shock</p>
+                </div>
+              </div>
+              <div id="breakdownChart" class="chart-box"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Suggested Budget Adjustments (What-if Toggles)</h2>
+                <p class="card-subtitle">Check adjustments to test how much shortfall they eliminate</p>
+              </div>
+            </div>
+            <div id="adjustmentsList" class="adjustment-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Month-by-Month Cashflow Breakdown</h2>
+                <p class="card-subtitle">Shows active trajectory (including selected budget adjustments)</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Month</th>
+                    <th class="num">Income</th>
+                    <th class="num">Expenses</th>
+                    <th class="num">Crisis Cost</th>
+                    <th class="num">Net Cashflow</th>
+                    <th class="num">Closing Balance</th>
+                    <th class="num">Shortfall</th>
+                  </tr>
+                </thead>
+                <tbody id="timelineTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Side-by-Side Scenario Stress Comparison</h2>
+                <p class="card-subtitle">Evaluates your current household finances across all 4 emergency presets</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Scenario</th>
+                    <th class="num">Income Lost</th>
+                    <th class="num">Extra Cost</th>
+                    <th class="num">Peak Shortfall</th>
+                    <th class="num">Runway</th>
+                    <th>Risk</th>
+                  </tr>
+                </thead>
+                <tbody id="comparisonTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Saved Simulation Runs</h2>
+                <p class="card-subtitle">Save scenarios to compare or reload later</p>
+              </div>
+              <div class="actions-row">
+                <input type="text" id="saveLabel" placeholder="Scenario label (e.g. Kharif Plan B)" style="padding:7px 10px;border:1px solid var(--border);border-radius:8px;" />
+                <button type="button" id="btnSaveSim" class="btn btn-primary">Save Run</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Label</th>
+                    <th class="num">Buffer</th>
+                    <th class="num">Total Impact</th>
+                    <th class="num">Peak Shortfall</th>
+                    <th>Risk</th>
+                    <th class="num">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/simulatorEngine.js" defer></script>
+  <script src="js/charts.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
