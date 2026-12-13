@@ -1,0 +1,567 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Term Explanation — Sanchaya Smart</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-green': '#176B50',
+        'on-primary-green': '#FFFFFF',
+        'primary-hover': '#00513B',
+        'deep-forest': '#173A32',
+        'warm-cream': '#F7F6EF',
+        'soft-sage': '#DDEBDD',
+        'light-sage': '#E8EFE8',
+        'white': '#FFFFFF',
+        'muted-text': '#3F4944',
+        'outline': '#BEC9C2',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Kannada:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-warm-cream text-deep-forest font-body antialiased">
+  <div class="min-h-[884px] w-full flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="w-full max-w-md md:max-w-2xl mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Contextual Top Bar: Back to Category + Language Toggle -->
+      <header class="flex items-center justify-between gap-gutter-md">
+        <a id="back-category-link" href="finance_explained_category.html?cat=savings&amp;lang=en" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Category" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-light-sage text-deep-forest border border-outline hover:bg-soft-sage transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-green shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+
+        <div class="inline-flex items-center p-gutter-xs rounded-full bg-light-sage border border-outline shrink-0" role="group" aria-label="Language selection">
+          <button type="button" id="lang-btn-en" onclick="setLanguage('en')" class="min-h-[36px] px-gutter-md rounded-full font-label text-label-lg bg-primary-green text-on-primary-green transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">EN</span>
+          </button>
+          <button type="button" id="lang-btn-kn" onclick="setLanguage('kn')" class="min-h-[36px] px-gutter-md rounded-full font-label text-label-lg text-deep-forest hover:bg-soft-sage transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">ಕನ್ನಡ</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Term Title & Audio Button -->
+      <section class="flex flex-col items-start gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span id="term-category-badge" class="inline-flex items-center self-start px-gutter-md py-gutter-xs rounded-full bg-soft-sage text-primary-green font-label text-label-sm" data-design-text-token="label-sm">Savings</span>
+          <h1 id="term-title" class="font-headline text-headline-lg text-deep-forest text-balance" data-design-text-token="headline-lg">Savings Account</h1>
+        </div>
+
+        <!-- Prominent Audio Button -->
+        <!-- COMPONENT: button-with-icon -->
+        <button id="audio-play-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="toggleAudio()" class="inline-flex items-center justify-center gap-gutter-sm min-h-[48px] px-gutter-lg py-gutter-sm rounded-full bg-primary-green text-on-primary-green hover:bg-primary-hover transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-green">
+          <span id="audio-icon" class="material-symbols-outlined text-[22px]" aria-hidden="true">volume_up</span>
+          <span id="audio-label" class="font-label text-label-lg" data-design-text-token="label-lg">Listen in English</span>
+        </button>
+      </section>
+
+      <!-- Explanation Cards -->
+      <main class="flex flex-col gap-gutter-md">
+
+        <!-- 1. Simple Meaning -->
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-white border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-sage text-primary-green shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lightbulb</span>
+            </span>
+            <h2 id="heading-meaning" class="font-headline text-headline-sm text-deep-forest" data-design-text-token="headline-sm">Simple Meaning</h2>
+          </header>
+          <div>
+            <p id="text-meaning" class="font-body text-body-lg text-deep-forest text-pretty max-w-prose" data-design-text-token="body-lg">
+              A Savings Account is a safe place at a bank or post office where you keep your extra money. The bank protects your cash and adds a small reward called interest every few months.
+            </p>
+          </div>
+        </article>
+
+        <!-- 2. Relatable Indian Example -->
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-white border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-sage text-primary-green shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+            </span>
+            <h2 id="heading-example" class="font-headline text-headline-sm text-deep-forest" data-design-text-token="headline-sm">Indian Example</h2>
+          </header>
+          <div>
+            <p id="text-example" class="font-body text-body-lg text-deep-forest text-pretty max-w-prose" data-design-text-token="body-lg">
+              Lakshmi sells milk to her village dairy cooperative and earns ₹8,000 a month. Instead of hiding ₹2,000 in a steel box at home, she deposits it in her bank savings account. After a year, her money is safe and has grown with bank interest.
+            </p>
+          </div>
+        </article>
+
+        <!-- 3. Key Takeaway -->
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-soft-sage border border-outline rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <header class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary-green text-on-primary-green shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+            </span>
+            <h2 id="heading-takeaway" class="font-headline text-headline-sm text-deep-forest" data-design-text-token="headline-sm">Key Takeaway</h2>
+          </header>
+          <div>
+            <p id="text-takeaway" class="font-body text-body-lg text-deep-forest text-pretty max-w-prose" data-design-text-token="body-lg">
+              Keep your savings in a bank or post office account so your money stays safe from theft and earns extra interest.
+            </p>
+          </div>
+        </article>
+
+      </main>
+
+      <!-- Next Term Footer Action -->
+      <footer class="pt-gutter-xs flex items-center justify-between gap-gutter-md">
+        <a id="browse-more-link" href="finance_explained_category.html?cat=savings&amp;lang=en" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-md py-gutter-sm rounded-full bg-light-sage text-deep-forest border border-outline hover:bg-soft-sage transition-colors duration-state-change ease-state-change w-full">
+          <span id="browse-more-label" class="font-label text-label-lg" data-design-text-token="label-lg">Explore More Terms in Savings</span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </footer>
+
+    </div>
+  </div>
+
+  <script>
+    const TERMS = {
+      "savings-account": {
+        cat: "savings",
+        source: {
+          name: "Reserve Bank of India — FAME (Fourth Edition)",
+          url: "https://www.rbi.org.in/FinancialEducation/fame.aspx"
+        },
+        en: {
+          category: "Savings",
+          title: "Savings Account",
+          meaning: "A Savings Account is a safe place at a bank or post office where you keep your extra money. The bank protects your cash and adds a small reward called interest every few months.",
+          example: "Lakshmi sells milk to her village dairy cooperative and earns ₹8,000 a month. Instead of hiding ₹2,000 in a steel box at home, she deposits it in her bank savings account. After a year, her money is safe and has grown with bank interest.",
+          takeaway: "Keep your savings in a bank or post office account so your money stays safe from theft and earns extra interest."
+        },
+        kn: {
+          category: "ಉಳಿತಾಯ",
+          title: "ಉಳಿತಾಯ ಖಾತೆ (Savings Account)",
+          meaning: "ಉಳಿತಾಯ ಖಾತೆ ಎಂದರೆ ನಿಮ್ಮ ಹೆಚ್ಚುವರಿ ಹಣವನ್ನು ಬ್ಯಾಂಕ್ ಅಥವಾ ಅಂಚೆ ಕಚೇರಿಯಲ್ಲಿ ಸುರಕ್ಷಿತವಾಗಿ ಇಡುವ ಸ್ಥಳ. ಬ್ಯಾಂಕ್ ನಿಮ್ಮ ಹಣವನ್ನು ರಕ್ಷಿಸುತ್ತದೆ ಮತ್ತು ಪ್ರತಿ ಕೆಲವು ತಿಂಗಳಿಗೊಮ್ಮೆ ಬಡ್ಡಿ ಎಂಬ ಸಣ್ಣ ಪ್ರತಿಫಲವನ್ನು ನೀಡುತ್ತದೆ.",
+          example: "ಲಕ್ಷ್ಮಿ ತಮ್ಮ ಹಳ್ಳಿಯ ಹಾಲಿನ ಡೈರಿಗೆ ಹಾಲು ಮಾರಿ ತಿಂಗಳಿಗೆ ₹8,000 ಸಂಪಾದಿಸುತ್ತಾರೆ. ಮನೆಯಲ್ಲಿ ಡಬ್ಬಿಯಲ್ಲಿ ₹2,000 ಇಡುವ ಬದಲು, ಅವರು ತಮ್ಮ ಬ್ಯಾಂಕ್ ಉಳಿತಾಯ ಖಾತೆಯಲ್ಲಿ ಜಮಾ ಮಾಡುತ್ತಾರೆ. ಒಂದು ವರ್ಷದ ನಂತರ ಅವರ ಹಣ ಸುರಕ್ಷಿತವಾಗಿರುತ್ತದೆ ಮತ್ತು ಬಡ್ಡಿಯೊಂದಿಗೆ ಬೆಳೆದಿರುತ್ತದೆ.",
+          takeaway: "ನಿಮ್ಮ ಹಣ ಕಳ್ಳತನದಿಂದ ಸುರಕ್ಷಿತವಾಗಿರಲು ಮತ್ತು ಹೆಚ್ಚುವರಿ ಬಡ್ಡಿ ಗಳಿಸಲು ಬ್ಯಾಂಕ್ ಅಥವಾ ಅಂಚೆ ಕಚೇರಿ ಖಾತೆಯಲ್ಲಿ ಉಳಿತಾಯ ಮಾಡಿ."
+        }
+      },
+      "upi": {
+        cat: "banking",
+        source: {
+          name: "Reserve Bank of India — FAME (Fourth Edition) & NPCI",
+          url: "https://www.npci.org.in"
+        },
+        en: {
+          category: "Banking",
+          title: "UPI Payment",
+          meaning: "UPI lets you send or receive money directly from your bank account using your mobile phone, anytime of the day, without needing cash.",
+          example: "Ramesh buys ₹350 worth of seeds at the local agri-shop. He scans the shop's QR code with his phone, enters his secret UPI PIN, and the money reaches the shopkeeper's bank account in seconds.",
+          takeaway: "Never share your UPI PIN with anyone—you only need to enter your PIN when sending money, never when receiving it."
+        },
+        kn: {
+          category: "ಬ್ಯಾಂಕಿಂಗ್",
+          title: "UPI ಪಾವತಿ",
+          meaning: "UPI ಮೂಲಕ ನೀವು ನಗದು ಇಲ್ಲದೆಯೇ ನಿಮ್ಮ ಮೊಬೈಲ್ ಫೋನ್ ಬಳಸಿ ಯಾವುದೇ ಸಮಯದಲ್ಲಿ ಬ್ಯಾಂಕ್ ಖಾತೆಯಿಂದ ನೇರವಾಗಿ ಹಣ ಕಳುಹಿಸಬಹುದು ಅಥವಾ ಪಡೆಯಬಹುದು.",
+          example: "ರಮೇಶ್ ತಮ್ಮ ಊರಿನ ಕೃಷಿ ಅಂಗಡಿಯಲ್ಲಿ ₹350 ಮೌಲ್ಯದ ಬೀಜಗಳನ್ನು ಖರೀದಿಸುತ್ತಾರೆ. ಫೋನ್‌ನಿಂದ QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ತಮ್ಮ ರಹಸ್ಯ UPI ಪಿನ್ ಹಾಕಿದ ತಕ್ಷಣ ಅಂಗಡಿಯವರ ಖಾತೆಗೆ ಹಣ ತಲುಪುತ್ತದೆ.",
+          takeaway: "ನಿಮ್ಮ UPI ಪಿನ್ ಅನ್ನು ಯಾರಿಗೂ ಹೇಳಬೇಡಿ—ಹಣ ಕಳುಹಿಸುವಾಗ ಮಾತ್ರ ಪಿನ್ ಬೇಕು, ಹಣ ಪಡೆಯುವಾಗ ಪಿನ್ ಅಗತ್ಯವಿಲ್ಲ."
+        }
+      },
+      "kcc": {
+        cat: "loans",
+        source: {
+          name: "Reserve Bank of India — Modified Interest Subvention Scheme & FAME (Fourth Edition)",
+          url: "https://www.rbi.org.in/FinancialEducation/fame.aspx"
+        },
+        en: {
+          category: "Loans",
+          title: "Kisan Credit Card (KCC)",
+          meaning: "A Kisan Credit Card is a government-supported bank loan facility that gives farmers timely credit for crop cultivation and allied farm needs at a subsidized interest rate.",
+          example: "Before the Kharif sowing season, Basavaraj uses his KCC to borrow ₹25,000 for paddy seeds and fertilizer at 7% yearly interest. Because he repays on time within a year, he receives a 3% prompt-repayment incentive, making his effective interest rate 4%.",
+          takeaway: "Repay your KCC short-term loan (up to ₹3 lakh) on time within one year to get the 3% prompt-repayment benefit and pay an effective 4% annual interest."
+        },
+        kn: {
+          category: "ಸಾಲಗಳು",
+          title: "ಕಿಸಾನ್ ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್ (KCC)",
+          meaning: "ಕಿಸಾನ್ ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್ ರೈತರಿಗೆ ಬೆಳೆ ಸಾಗುವಳಿ ಮತ್ತು ಕೃಷಿ ಸಂಬಂಧಿತ ಅಗತ್ಯಗಳಿಗಾಗಿ ರಿಯಾಯಿತಿ ಬಡ್ಡಿ ದರದಲ್ಲಿ ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ ಸಾಲ ನೀಡುವ ಸರ್ಕಾರದ ಬೆಂಬಲಿತ ಬ್ಯಾಂಕ್ ಸೌಲಭ್ಯವಾಗಿದೆ.",
+          example: "ಮುಂಗಾರು ಬಿತ್ತನೆಗೆ ಮುನ್ನ ಬಸವರಾಜ್ ತಮ್ಮ KCC ಕಾರ್ಡ್ ಬಳಸಿ 7% ವಾರ್ಷಿಕ ಬಡ್ಡಿ ದರದಲ್ಲಿ ₹25,000 ಸಾಲ ಪಡೆಯುತ್ತಾರೆ. ಒಂದು ವರ್ಷದೊಳಗೆ ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ ಮರುಪಾವತಿ ಮಾಡುವುದರಿಂದ ಅವರಿಗೆ 3% ಪ್ರೋತ್ಸಾಹಧನ ಸಿಕ್ಕು ಪರಿಣಾಮಕಾರಿ ಬಡ್ಡಿ 4% ಆಗುತ್ತದೆ.",
+          takeaway: "₹3 ಲಕ್ಷದವರೆಗಿನ ಅಲ್ಪಾವಧಿ KCC ಸಾಲವನ್ನು ಒಂದು ವರ್ಷದೊಳಗೆ ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ ಮರುಪಾವತಿಸಿದರೆ 3% ರಿಯಾಯಿತಿ ಸಿಕ್ಕು ವಾರ್ಷಿಕ 4% ಬಡ್ಡಿ ದರದ ಲಾಭ ಪಡೆಯಬಹುದು."
+        }
+      },
+      "emi": {
+        cat: "loans",
+        source: {
+          name: "Reserve Bank of India — FAME (Fourth Edition)",
+          url: "https://www.rbi.org.in/FinancialEducation/fame.aspx"
+        },
+        en: {
+          category: "Loans",
+          title: "EMI (Monthly Installment)",
+          meaning: "EMI stands for Equated Monthly Installment. It is the regular monthly payment—covering both loan principal and interest—that you pay to the bank until your loan is completely paid off.",
+          example: "Manjunath takes a ₹30,000 loan for a water pump-set. His bank sets an EMI of ₹2,700 per month for 12 months so he can plan his farm budget easily.",
+          takeaway: "Always check if the monthly EMI fits comfortably within your regular family income before taking a loan."
+        },
+        kn: {
+          category: "ಸಾಲಗಳು",
+          title: "EMI (ಸಮಾನ ಮಾಸಿಕ ಕಂತು)",
+          meaning: "EMI ಎಂದರೆ ಸಾಲವನ್ನು ಪೂರ್ಣವಾಗಿ ತೀರಿಸುವವರೆಗೆ ಅಸಲು ಮತ್ತು ಬಡ್ಡಿ ಎರಡನ್ನೂ ಒಳಗೊಂಡಂತೆ ನೀವು ಪ್ರತಿ ತಿಂಗಳು ಬ್ಯಾಂಕ್‌ಗೆ ಪಾವತಿಸುವ ನಿಯಮಿತ ಮಾಸಿಕ ಮೊತ್ತ.",
+          example: "ಮಂಜುನಾಥ್ ನೀರಿನ ಪಂಪ್‌ಸೆಟ್‌ಗಾಗಿ ₹30,000 ಸಾಲ ಪಡೆಯುತ್ತಾರೆ. ಬ್ಯಾಂಕ್ 12 ತಿಂಗಳಿಗೆ ಪ್ರತಿ ತಿಂಗಳು ₹2,700 EMI ನಿಗದಿಪಡಿಸುತ್ತದೆ.",
+          takeaway: "ಸಾಲ ಪಡೆಯುವ ಮೊದಲು ಮಾಸಿಕ EMI ನಿಮ್ಮ ಕುಟುಂಬದ ಆದಾಯಕ್ಕೆ ಹೊಂದಿಕೊಳ್ಳುತ್ತದೆಯೇ ಎಂದು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ."
+        }
+      },
+      "pmfby": {
+        cat: "insurance",
+        source: {
+          name: "Pradhan Mantri Fasal Bima Yojana (Govt. of India) & IRDAI",
+          url: "https://pmfby.gov.in"
+        },
+        en: {
+          category: "Insurance",
+          title: "Crop Insurance (PMFBY)",
+          meaning: "Pradhan Mantri Fasal Bima Yojana (PMFBY) protects farmers against crop loss from natural calamities, pests, or diseases, with farmer premiums capped at 2% for Kharif, 1.5% for Rabi, and 5% for commercial or horticultural crops.",
+          example: "Savita pays a small ₹450 premium for her 2-acre Kharif groundnut crop. When unseasonal rain ruins half the harvest, the insurance company sends compensation straight to her bank account.",
+          takeaway: "Insure your crops before the seasonal deadline—governments subsidize most of the premium so a small farmer contribution protects your harvest."
+        },
+        kn: {
+          category: "ವಿಮೆ",
+          title: "ಬೆಳೆ ವಿಮೆ (PMFBY)",
+          meaning: "ಪ್ರಧಾನ ಮಂತ್ರಿ ಫಸಲ್ ಬಿಮಾ ಯೋಜನೆ (PMFBY) ನೈಸರ್ಗಿಕ ವಿಕೋಪ, ಕೀಟ ಅಥವಾ ರೋಗಗಳಿಂದ ಬೆಳೆ ಹಾನಿಯಾದಾಗ ರೈತರನ್ನು ರಕ್ಷಿಸುತ್ತದೆ. ರೈತರ ವಿಮಾ ಕಂತು ಮುಂಗಾರು ಬೆಳೆಗೆ ಗರಿಷ್ಠ 2%, ಹಿಂಗಾರು ಬೆಳೆಗೆ 1.5% ಮತ್ತು ವಾಣಿಜ್ಯ ಅಥವಾ ತೋಟಗಾರಿಕಾ ಬೆಳೆಗೆ 5% ಕ್ಕೆ ಸೀಮಿತವಾಗಿದೆ.",
+          example: "ಸವಿತಾ ತಮ್ಮ 2 ಎಕರೆ ಮುಂಗಾರು ಶೇಂಗಾ ಬೆಳೆಗೆ ₹450 ವಿಮಾ ಕಂತು ಕಟ್ಟುತ್ತಾರೆ. ಅಕಾಲಿಕ ಮಳೆಯಿಂದ ಬೆಳೆ ಹಾಳಾದಾಗ ವಿಮಾ ಹಣ ನೇರವಾಗಿ ಅವರ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಬರುತ್ತದೆ.",
+          takeaway: "ಕೊನೆಯ ದಿನಾಂಕದೊಳಗೆ ಬೆಳೆ ವಿಮೆ ಮಾಡಿಸಿ—ಸರ್ಕಾರವು ಹೆಚ್ಚಿನ ಕಂತನ್ನು ಭರಿಸುವುದರಿಂದ ಸಣ್ಣ ಕಂತಿನಿಂದಲೇ ನಿಮ್ಮ ಬೆಳೆಯನ್ನು ರಕ್ಷಿಸಬಹುದು."
+        }
+      },
+      "kyc": {
+        cat: "banking",
+        source: {
+          name: "Reserve Bank of India — FAME (Fourth Edition) & KYC Guidelines",
+          url: "https://www.rbi.org.in/FinancialEducation/fame.aspx"
+        },
+        en: {
+          category: "Banking",
+          title: "KYC (Know Your Customer)",
+          meaning: "KYC is an identity and address check done by banks using official documents—such as Aadhaar, Voter ID, Driving Licence, Passport, or NREGA job card—when opening an account and updated periodically (Re-KYC).",
+          example: "When Asha opens a new bank account in her town, she shows her Aadhaar card to complete KYC. Later, when her bank reminds her for periodic Re-KYC, she submits a simple self-declaration so her account stays active.",
+          takeaway: "Complete your KYC and periodic Re-KYC on time with officially valid documents, and never share your OTP or Aadhaar details with unknown callers."
+        },
+        kn: {
+          category: "ಬ್ಯಾಂಕಿಂಗ್",
+          title: "KYC (ಗ್ರಾಹಕರ ಗುರುತು)",
+          meaning: "KYC ಎಂದರೆ ಖಾತೆ ತೆರೆಯುವಾಗ ಆಧಾರ್, ಮತದಾರರ ಗುರುತಿನ ಚೀಟಿ, ಚಾಲನಾ ಪರವಾನಗಿ, ಪಾಸ್‌ಪೋರ್ಟ್ ಅಥವಾ ನರೇಗಾ ಜಾಬ್ ಕಾರ್ಡ್‌ನಂತಹ ಅಧಿಕೃತ ದಾಖಲೆಗಳ ಮೂಲಕ ಬ್ಯಾಂಕ್ ಮಾಡುವ ಗುರುತು ಮತ್ತು ವಿಳಾಸ ಪರಿಶೀಲನೆ; ಇದನ್ನು ನಿಯತಕಾಲಿಕವಾಗಿ (Re-KYC) ನವೀಕರಿಸಲಾಗುತ್ತದೆ.",
+          example: "ಆಶಾ ತಮ್ಮ ಊರಿನ ಬ್ಯಾಂಕ್‌ನಲ್ಲಿ ಹೊಸ ಖಾತೆ ತೆರೆಯುವಾಗ ಆಧಾರ್ ಕಾರ್ಡ್ ನೀಡಿ KYC ಪೂರ್ಣಗೊಳಿಸುತ್ತಾರೆ. ನಂತರ ಬ್ಯಾಂಕ್ Re-KYC ಕೇಳಿದಾಗ ಸರಳ ಸ್ವಯಂ-ಘೋಷಣೆ ನೀಡಿ ಖಾತೆಯನ್ನು ಸಕ್ರಿಯವಾಗಿರಿಸಿಕೊಳ್ಳುತ್ತಾರೆ.",
+          takeaway: "ಅಧಿಕೃತ ದಾಖಲೆಗಳೊಂದಿಗೆ ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ KYC ಮತ್ತು ನಿಯತಕಾಲಿಕ Re-KYC ಪೂರ್ಣಗೊಳಿಸಿ; ಅಪರಿಚಿತರಿಗೆ OTP ಅಥವಾ ಆಧಾರ್ ವಿವರಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಬೇಡಿ."
+        }
+      },
+      "passbook": {
+        cat: "banking",
+        source: {
+          name: "Reserve Bank of India — FAME (Fourth Edition)",
+          url: "https://www.rbi.org.in/FinancialEducation/fame.aspx"
+        },
+        en: {
+          category: "Banking",
+          title: "Bank Passbook",
+          meaning: "A Bank Passbook is a small printed booklet given by your bank that records every deposit, withdrawal, and interest added to your account.",
+          example: "After receiving his crop subsidy, Mahesh visits the bank branch and prints his passbook. He immediately sees the ₹2,000 credit date and his updated balance.",
+          takeaway: "Update your passbook regularly at your bank or kiosk so you always know your exact balance and spot any wrong entries early."
+        },
+        kn: {
+          category: "ಬ್ಯಾಂಕಿಂಗ್",
+          title: "ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್",
+          meaning: "ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್ ಎಂದರೆ ನಿಮ್ಮ ಖಾತೆಗೆ ಜಮಾ ಆದ ಹಣ, ತೆಗೆದ ಹಣ ಮತ್ತು ಬಡ್ಡಿಯ ಪ್ರತಿ ದಾಖಲೆಯನ್ನು ತೋರಿಸುವ ಬ್ಯಾಂಕ್ ನೀಡುವ ಪುಟ್ಟ ಪುಸ್ತಕ.",
+          example: "ಬೆಳೆ ಸಹಾಯಧನ ಬಂದ ನಂತರ ಮಹೇಶ್ ಬ್ಯಾಂಕ್ ಶಾಖೆಗೆ ಹೋಗಿ ಪಾಸ್‌ಬುಕ್ ಪ್ರಿಂಟ್ ಮಾಡಿಸುತ್ತಾರೆ. ಅದರಲ್ಲಿ ₹2,000 ಜಮಾ ಆದ ದಿನಾಂಕ ಮತ್ತು ಹೊಸ ಬ್ಯಾಲೆನ್ಸ್ ತಕ್ಷಣ ಕಾಣಿಸುತ್ತದೆ.",
+          takeaway: "ನಿಮ್ಮ ನಿಖರ ಬ್ಯಾಲೆನ್ಸ್ ತಿಳಿಯಲು ಮತ್ತು ತಪ್ಪು ವ್ಯವಹಾರಗಳನ್ನು ಬೇಗ ಪತ್ತೆಹಚ್ಚಲು ನಿಯಮಿತವಾಗಿ ಪಾಸ್‌ಬುಕ್ ಅಪ್‌ಡೇಟ್ ಮಾಡಿಸಿ."
+        }
+      },
+      "fd": {
+        cat: "savings",
+        source: {
+          name: "Reserve Bank of India — FAME (Fourth Edition)",
+          url: "https://www.rbi.org.in/FinancialEducation/fame.aspx"
+        },
+        en: {
+          category: "Savings",
+          title: "Fixed Deposit (FD)",
+          meaning: "A Fixed Deposit lets you put a lump sum of money in the bank for a fixed period—like 1 to 5 years—to earn a higher fixed interest rate than a regular savings account.",
+          example: "After selling his harvest, Prakash keeps ₹50,000 in a 2-year Fixed Deposit at his bank. Because the money stays deposited for the full 2 years, he earns higher fixed interest when it matures.",
+          takeaway: "Use a Fixed Deposit for money you do not need right away so it stays safe and earns higher fixed interest than a savings account."
+        },
+        kn: {
+          category: "ಉಳಿತಾಯ",
+          title: "ಸ್ಥಿರ ಠೇವಣಿ (FD)",
+          meaning: "ಸ್ಥಿರ ಠೇವಣಿ (FD) ಎಂದರೆ ಸಾಮಾನ್ಯ ಉಳಿತಾಯ ಖಾತೆಗಿಂತ ಹೆಚ್ಚಿನ ನಿಗದಿತ ಬಡ್ಡಿ ಪಡೆಯಲು 1 ರಿಂದ 5 ವರ್ಷಗಳಂತಹ ನಿಗದಿತ ಅವಧಿಗೆ ಒಂದೇ ಬಾರಿಗೆ ದೊಡ್ಡ ಮೊತ್ತವನ್ನು ಬ್ಯಾಂಕ್‌ನಲ್ಲಿ ಇಡುವುದು.",
+          example: "ಕೊಯ್ಲು ಮಾರಾಟದ ನಂತರ ಪ್ರಕಾಶ್ ₹50,000 ಹಣವನ್ನು 2 ವರ್ಷಗಳ FD ಯಲ್ಲಿ ಇಡುತ್ತಾರೆ. ಪೂರ್ಣ 2 ವರ್ಷ ಹಣ ಬ್ಯಾಂಕ್‌ನಲ್ಲಿರುವುದರಿಂದ ಅವರಿಗೆ ಹೆಚ್ಚಿನ ನಿಗದಿತ ಬಡ್ಡಿ ಸಿಗುತ್ತದೆ.",
+          takeaway: "ತಕ್ಷಣ ಅಗತ್ಯವಿಲ್ಲದ ಹಣವನ್ನು FD ಯಲ್ಲಿ ಇಟ್ಟರೆ ಅದು ಸುರಕ್ಷಿತವಾಗಿರುತ್ತದೆ ಮತ್ತು ಉಳಿತಾಯ ಖಾತೆಗಿಂತ ಹೆಚ್ಚಿನ ನಿಗದಿತ ಬಡ್ಡಿ ಗಳಿಸುತ್ತದೆ."
+        }
+      },
+      "rd": {
+        cat: "savings",
+        source: {
+          name: "Reserve Bank of India — FAME (Fourth Edition)",
+          url: "https://www.rbi.org.in/FinancialEducation/fame.aspx"
+        },
+        en: {
+          category: "Savings",
+          title: "Recurring Deposit (RD)",
+          meaning: "A Recurring Deposit helps you save a small fixed amount every month for a chosen period and get the total savings back with interest.",
+          example: "Kavita puts ₹500 every month into a 1-year bank RD from her tailoring income. At the end of the year, she receives ₹6,000 plus extra interest for school fees.",
+          takeaway: "Start an RD with even a small monthly amount to build a disciplined savings habit for future family goals."
+        },
+        kn: {
+          category: "ಉಳಿತಾಯ",
+          title: "ಆವರ್ತಕ ಠೇವಣಿ (RD)",
+          meaning: "ಆವರ್ತಕ ಠೇವಣಿ (RD) ಎಂದರೆ ಆಯ್ಕೆ ಮಾಡಿದ ಅವಧಿಯವರೆಗೆ ಪ್ರತಿ ತಿಂಗಳು ಸಣ್ಣ ನಿಗದಿತ ಮೊತ್ತವನ್ನು ಉಳಿಸಿ, ಕೊನೆಯಲ್ಲಿ ಬಡ್ಡಿಯೊಂದಿಗೆ ಒಟ್ಟು ಹಣವನ್ನು ಪಡೆಯುವ ಯೋಜನೆ.",
+          example: "ಕವಿತಾ ತಮ್ಮ ಟೈಲರಿಂಗ್ ಆದಾಯದಿಂದ ಪ್ರತಿ ತಿಂಗಳು ₹500 ಬ್ಯಾಂಕ್‌ನ 1 ವರ್ಷದ RD ಯಲ್ಲಿ ಕಟ್ಟುತ್ತಾರೆ. ವರ್ಷದ ಕೊನೆಯಲ್ಲಿ ಮಕ್ಕಳ ಶಾಲಾ ಶುಲ್ಕಕ್ಕಾಗಿ ₹6,000 ಜೊತೆಗೆ ಬಡ್ಡಿ ಪಡೆಯುತ್ತಾರೆ.",
+          takeaway: "ಭವಿಷ್ಯದ ಕುಟುಂಬದ ಗುರಿಗಳಿಗಾಗಿ ನಿಯಮಿತ ಉಳಿತಾಯ ಅಭ್ಯಾಸ ಬೆಳೆಸಿಕೊಳ್ಳಲು ಸಣ್ಣ ಮಾಸಿಕ ಮೊತ್ತದಿಂದಲೇ RD ಆರಂಭಿಸಿ."
+        }
+      },
+      "interest": {
+        cat: "loans",
+        source: {
+          name: "Reserve Bank of India — FAME (Fourth Edition)",
+          url: "https://www.rbi.org.in/FinancialEducation/fame.aspx"
+        },
+        en: {
+          category: "Loans",
+          title: "Interest Rate",
+          meaning: "Interest Rate is the percentage fee charged on borrowed money—or the reward percentage paid to you when you keep savings in a bank.",
+          example: "Shankar compares two ₹20,000 loans: a bank loan at 9% yearly interest costs much less extra money than a private loan at 24% yearly interest.",
+          takeaway: "Always ask for the yearly interest rate before borrowing, and choose low-interest bank loans over costly informal lenders."
+        },
+        kn: {
+          category: "ಸಾಲಗಳು",
+          title: "ಬಡ್ಡಿ ದರ",
+          meaning: "ಬಡ್ಡಿ ದರ ಎಂದರೆ ನೀವು ಪಡೆದ ಸಾಲದ ಮೇಲೆ ವಿಧಿಸುವ ಶೇಕಡಾವಾರು ಶುಲ್ಕ—ಅಥವಾ ಬ್ಯಾಂಕ್‌ನಲ್ಲಿ ಉಳಿತಾಯ ಇಟ್ಟಾಗ ನಿಮಗೆ ಸಿಗುವ ಶೇಕಡಾವಾರು ಪ್ರತಿಫಲ.",
+          example: "ಶಂಕರ್ ₹20,000 ಸಾಲಕ್ಕಾಗಿ ಎರಡು ಆಯ್ಕೆಗಳನ್ನು ಹೋಲಿಸುತ್ತಾರೆ: ವರ್ಷಕ್ಕೆ 9% ಬಡ್ಡಿಯ ಬ್ಯಾಂಕ್ ಸಾಲವು ವರ್ಷಕ್ಕೆ 24% ಬಡ್ಡಿಯ ಖಾಸಗಿ ಸಾಲಕ್ಕಿಂತ ತುಂಬಾ ಕಡಿಮೆ ವೆಚ್ಚದಾಯಕವಾಗಿದೆ.",
+          takeaway: "ಸಾಲ ಪಡೆಯುವ ಮೊದಲು ಯಾವಾಗಲೂ ವಾರ್ಷಿಕ ಬಡ್ಡಿ ದರವನ್ನು ಕೇಳಿ ತಿಳಿಯಿರಿ ಮತ್ತು ಹೆಚ್ಚಿನ ಬಡ್ಡಿಯ ಖಾಸಗಿ ಸಾಲಕ್ಕಿಂತ ಕಡಿಮೆ ಬಡ್ಡಿಯ ಬ್ಯಾಂಕ್ ಸಾಲವನ್ನು ಆಯ್ಕೆ ಮಾಡಿ."
+        }
+      },
+      "life-insurance": {
+        cat: "insurance",
+        source: {
+          name: "JanSuraksha — PMJJBY (Ministry of Finance, Govt. of India) & IRDAI",
+          url: "https://www.jansuraksha.gov.in"
+        },
+        en: {
+          category: "Insurance",
+          title: "Life Insurance (PMJJBY)",
+          meaning: "Life Insurance gives financial protection to your family by paying a fixed support amount if the insured person passes away.",
+          example: "Raju, aged 35, enrolls in Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY) through his bank savings account (open to ages 18–50) by paying ₹436 a year for ₹2 lakh life cover for his family.",
+          takeaway: "Account holders aged 18–50 can join government-backed life insurance like PMJJBY at ₹436 per year to protect their family from sudden financial hardship."
+        },
+        kn: {
+          category: "ವಿಮೆ",
+          title: "ಜೀವ ವಿಮೆ (PMJJBY)",
+          meaning: "ಜೀವ ವಿಮೆ ಎಂದರೆ ವಿಮೆ ಮಾಡಿಸಿದ ವ್ಯಕ್ತಿ ಮೃತಪಟ್ಟಾಗ ಅವರ ಕುಟುಂಬಕ್ಕೆ ಆರ್ಥಿಕ ನೆರವಾಗಿ ನಿಗದಿತ ಮೊತ್ತವನ್ನು ನೀಡುವ ರಕ್ಷಣಾ ಯೋಜನೆ.",
+          example: "35 ವರ್ಷದ ರಾಜು ತಮ್ಮ ಬ್ಯಾಂಕ್ ಉಳಿತಾಯ ಖಾತೆಯ ಮೂಲಕ (18–50 ವಯೋಮಾನದವರಿಗೆ ಲಭ್ಯವಿರುವ) ಪ್ರಧಾನ ಮಂತ್ರಿ ಜೀವನ್ ಜ್ಯೋತಿ ಬಿಮಾ ಯೋಜನೆ (PMJJBY) ಗೆ ವರ್ಷಕ್ಕೆ ₹436 ಪಾವತಿಸಿ ₹2 ಲಕ್ಷದ ಜೀವ ವಿಮಾ ರಕ್ಷಣೆ ಪಡೆಯುತ್ತಾರೆ.",
+          takeaway: "18–50 ವರ್ಷ ವಯಸ್ಸಿನ ಖಾತೆದಾರರು ವರ್ಷಕ್ಕೆ ₹436 ಪಾವತಿಸಿ PMJJBY ನಂತಹ ಸರ್ಕಾರಿ ಜೀವ ವಿಮೆ ಪಡೆಯುವ ಮೂಲಕ ಕುಟುಂಬವನ್ನು ಆರ್ಥಿಕ ಸಂಕಷ್ಟದಿಂದ ರಕ್ಷಿಸಬಹುದು."
+        }
+      },
+      "jan-dhan": {
+        cat: "government",
+        source: {
+          name: "Pradhan Mantri Jan-Dhan Yojana (Govt. of India) & RBI NSFI 2025–30",
+          url: "https://www.pmjdy.gov.in"
+        },
+        en: {
+          category: "Government Finance",
+          title: "Jan Dhan Yojana",
+          meaning: "Pradhan Mantri Jan Dhan Yojana helps citizens without a bank account open a zero-balance Basic Savings Bank Deposit account with a RuPay debit card and access to government benefits.",
+          example: "Meena opens a Jan Dhan account at her local bank branch without needing any minimum balance. She uses her RuPay card to withdraw cash safely when needed.",
+          takeaway: "A Jan Dhan account lets you save money, use a RuPay debit card, and receive government benefits with zero minimum balance."
+        },
+        kn: {
+          category: "ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು",
+          title: "ಜನ್ ಧನ್ ಯೋಜನೆ",
+          meaning: "ಪ್ರಧಾನ ಮಂತ್ರಿ ಜನ್ ಧನ್ ಯೋಜನೆಯು ಬ್ಯಾಂಕ್ ಖಾತೆ ಇಲ್ಲದ ನಾಗರಿಕರಿಗೆ ಶೂನ್ಯ ಬ್ಯಾಲೆನ್ಸ್ ಮೂಲ ಉಳಿತಾಯ ಖಾತೆ, ರುಪೇ ಡೆಬಿಟ್ ಕಾರ್ಡ್ ಮತ್ತು ಸರ್ಕಾರಿ ಸೌಲಭ್ಯಗಳನ್ನು ಪಡೆಯಲು ನೆರವಾಗುತ್ತದೆ.",
+          example: "ಮೀನಾ ಯಾವುದೇ ಕನಿಷ್ಠ ಬ್ಯಾಲೆನ್ಸ್ ಅಗತ್ಯವಿಲ್ಲದೆ ತಮ್ಮ ಸ್ಥಳೀಯ ಬ್ಯಾಂಕ್ ಶಾಖೆಯಲ್ಲಿ ಜನ್ ಧನ್ ಖಾತೆ ತೆರೆಯುತ್ತಾರೆ. ಅಗತ್ಯವಿದ್ದಾಗ ರುಪೇ ಕಾರ್ಡ್ ಮೂಲಕ ಸುರಕ್ಷಿತವಾಗಿ ಹಣ ತೆಗೆಯುತ್ತಾರೆ.",
+          takeaway: "ಜನ್ ಧನ್ ಖಾತೆಯ ಮೂಲಕ ಶೂನ್ಯ ಬ್ಯಾಲೆನ್ಸ್‌ನಲ್ಲಿಯೂ ಹಣ ಉಳಿತಾಯ ಮಾಡಬಹುದು, ರುಪೇ ಡೆಬಿಟ್ ಕಾರ್ಡ್ ಬಳಸಬಹುದು ಮತ್ತು ಸರ್ಕಾರಿ ಸೌಲಭ್ಯಗಳನ್ನು ಪಡೆಯಬಹುದು."
+        }
+      },
+      "dbt": {
+        cat: "government",
+        source: {
+          name: "Direct Benefit Transfer Mission (Govt. of India) & RBI NSFI 2025–30",
+          url: "https://dbtbharat.gov.in"
+        },
+        en: {
+          category: "Government Finance",
+          title: "Direct Benefit Transfer (DBT)",
+          meaning: "Direct Benefit Transfer sends government subsidies, pensions, and scheme money straight into your Aadhaar-linked bank account without middlemen.",
+          example: "When LPG subsidy or PM-KISAN support is released, the full amount arrives directly in Suresh's bank account and he gets an SMS alert on his phone.",
+          takeaway: "Keep your Aadhaar linked to your active bank account so government DBT money reaches you directly and without delay."
+        },
+        kn: {
+          category: "ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು",
+          title: "ನೇರ ನಗದು ವರ್ಗಾವಣೆ (DBT)",
+          meaning: "ನೇರ ನಗದು ವರ್ಗಾವಣೆ (DBT) ಮೂಲಕ ಸರ್ಕಾರದ ಸಹಾಯಧನ, ಪಿಂಚಣಿ ಮತ್ತು ಯೋಜನೆಗಳ ಹಣವು ಮಧ್ಯವರ್ತಿಗಳಿಲ್ಲದೆ ನೇರವಾಗಿ ನಿಮ್ಮ ಆಧಾರ್ ಲಿಂಕ್ ಆದ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಬರುತ್ತದೆ.",
+          example: "ಅಡುಗೆ ಅನಿಲ ಸಹಾಯಧನ ಅಥವಾ ಪಿಎಂ-ಕಿಸಾನ್ ನೆರವು ಬಿಡುಗಡೆಯಾದಾಗ, ಪೂರ್ಣ ಮೊತ್ತ ನೇರವಾಗಿ ಸುರೇಶ್ ಅವರ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಜಮಾ ಆಗುತ್ತದೆ ಮತ್ತು ಫೋನ್‌ಗೆ SMS ಬರುತ್ತದೆ.",
+          takeaway: "ಸರ್ಕಾರದ DBT ಹಣ ವಿಳಂಬವಿಲ್ಲದೆ ನೇರವಾಗಿ ನಿಮಗೆ ತಲುಪಲು ನಿಮ್ಮ ಸಕ್ರಿಯ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಆಧಾರ್ ಲಿಂಕ್ ಆಗಿರುವುದನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ."
+        }
+      }
+    };
+
+    const UI_STRINGS = {
+      en: {
+        listen: "Listen in English",
+        stop: "Stop Audio",
+        meaning: "Simple Meaning",
+        example: "Indian Example",
+        takeaway: "Key Takeaway",
+        explorePrefix: "Explore More Terms in"
+      },
+      kn: {
+        listen: "ಕನ್ನಡದಲ್ಲಿ ಕೇಳಿ",
+        stop: "ಆಡಿಯೋ ನಿಲ್ಲಿಸಿ",
+        meaning: "ಸರಳ ಅರ್ಥ",
+        example: "ಭಾರತೀಯ ಉದಾಹರಣೆ",
+        takeaway: "ಮುಖ್ಯ ಸಾರಾಂಶ",
+        explorePrefix: "ಇನ್ನಷ್ಟು ಪದಗಳನ್ನು ನೋಡಿ:"
+      }
+    };
+
+    let currentTerm = 'savings-account';
+    let currentCat = 'savings';
+    let currentLang = 'en';
+    let isPlaying = false;
+
+    function render() {
+      const termObj = TERMS[currentTerm] || TERMS['savings-account'];
+      currentCat = termObj.cat;
+      const content = termObj[currentLang];
+      const ui = UI_STRINGS[currentLang];
+
+      document.getElementById('back-category-link').setAttribute('href', `finance_explained_category.html?cat=${currentCat}&lang=${currentLang}`);
+      document.getElementById('browse-more-link').setAttribute('href', `finance_explained_category.html?cat=${currentCat}&lang=${currentLang}`);
+      document.getElementById('term-category-badge').textContent = content.category;
+      document.getElementById('term-title').textContent = content.title;
+      document.getElementById('heading-meaning').textContent = ui.meaning;
+      document.getElementById('text-meaning').textContent = content.meaning;
+      document.getElementById('heading-example').textContent = ui.example;
+      document.getElementById('text-example').textContent = content.example;
+      document.getElementById('heading-takeaway').textContent = ui.takeaway;
+      document.getElementById('text-takeaway').textContent = content.takeaway;
+      document.getElementById('browse-more-label').textContent = `${ui.explorePrefix} ${content.category}`;
+
+      updateAudioButton();
+
+      const enBtn = document.getElementById('lang-btn-en');
+      const knBtn = document.getElementById('lang-btn-kn');
+      if (currentLang === 'en') {
+        enBtn.className = "min-h-[36px] px-gutter-md rounded-full font-label text-label-lg bg-primary-green text-on-primary-green transition-colors duration-state-change ease-state-change";
+        knBtn.className = "min-h-[36px] px-gutter-md rounded-full font-label text-label-lg text-deep-forest hover:bg-soft-sage transition-colors duration-state-change ease-state-change";
+      } else {
+        knBtn.className = "min-h-[36px] px-gutter-md rounded-full font-label text-label-lg bg-primary-green text-on-primary-green transition-colors duration-state-change ease-state-change";
+        enBtn.className = "min-h-[36px] px-gutter-md rounded-full font-label text-label-lg text-deep-forest hover:bg-soft-sage transition-colors duration-state-change ease-state-change";
+      }
+    }
+
+    function updateAudioButton() {
+      const ui = UI_STRINGS[currentLang];
+      document.getElementById('audio-icon').textContent = isPlaying ? 'stop_circle' : 'volume_up';
+      document.getElementById('audio-label').textContent = isPlaying ? ui.stop : ui.listen;
+    }
+
+    function stopAudio() {
+      isPlaying = false;
+      try {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      } catch (e) {}
+      updateAudioButton();
+    }
+
+    function toggleAudio() {
+      if (isPlaying) {
+        stopAudio();
+        return;
+      }
+      isPlaying = true;
+      updateAudioButton();
+      const termObj = TERMS[currentTerm] || TERMS['savings-account'];
+      const c = termObj[currentLang];
+      const fullText = `${c.title}. ${c.meaning} ${c.example} ${c.takeaway}`;
+      try {
+        if ('speechSynthesis' in window) {
+          const utter = new SpeechSynthesisUtterance(fullText);
+          utter.lang = currentLang === 'kn' ? 'kn-IN' : 'en-IN';
+          utter.rate = 0.92;
+          utter.onend = () => { isPlaying = false; updateAudioButton(); };
+          utter.onerror = () => { isPlaying = false; updateAudioButton(); };
+          window.speechSynthesis.speak(utter);
+        }
+      } catch (e) {}
+    }
+
+    function setLanguage(lang) {
+      stopAudio();
+      currentLang = lang === 'kn' ? 'kn' : 'en';
+      render();
+    }
+
+    (function init() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const term = params.get('term');
+        const lang = params.get('lang');
+        if (term && TERMS[term]) currentTerm = term;
+        if (lang === 'kn') currentLang = 'kn';
+      } catch (e) {}
+      render();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Category Terms — Sanchaya Smart</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-green': '#176B50',
+        'on-primary-green': '#FFFFFF',
+        'primary-hover': '#00513B',
+        'deep-forest': '#173A32',
+        'warm-cream': '#F7F6EF',
+        'soft-sage': '#DDEBDD',
+        'light-sage': '#E8EFE8',
+        'white': '#FFFFFF',
+        'muted-text': '#3F4944',
+        'outline': '#BEC9C2',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Kannada:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-warm-cream text-deep-forest font-body antialiased">
+  <div class="min-h-[884px] w-full flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="w-full max-w-md md:max-w-2xl mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Contextual Top Header: Back + Language Toggle -->
+      <header class="flex items-center justify-between gap-gutter-md">
+        <a id="back-home-link" href="finance_explained_home.html?lang=en" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Finance Explained Home" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full bg-light-sage text-deep-forest border border-outline hover:bg-soft-sage transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-green shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+
+        <div class="inline-flex items-center p-gutter-xs rounded-full bg-light-sage border border-outline shrink-0" role="group" aria-label="Language selection">
+          <button type="button" id="lang-btn-en" onclick="setLanguage('en')" class="min-h-[36px] px-gutter-md rounded-full font-label text-label-lg bg-primary-green text-on-primary-green transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">EN</span>
+          </button>
+          <button type="button" id="lang-btn-kn" onclick="setLanguage('kn')" class="min-h-[36px] px-gutter-md rounded-full font-label text-label-lg text-deep-forest hover:bg-soft-sage transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">ಕನ್ನಡ</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Category Title Banner -->
+      <section class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-primary-green" data-design-text-token="label-sm" id="category-eyebrow">Category</span>
+        <h1 class="font-headline text-headline-lg text-deep-forest text-balance" data-design-text-token="headline-lg" id="category-title">Banking</h1>
+        <p class="font-body text-body-md text-muted-text text-pretty" data-design-text-token="body-md" id="category-subtitle">Everyday bank services explained simply.</p>
+      </section>
+
+      <!-- 5-Category Switcher Pills -->
+      <nav aria-label="Financial categories" class="flex flex-wrap gap-gutter-sm" id="category-tabs">
+        <button type="button" onclick="selectCategory('banking')" data-cat="banking" class="cat-tab min-h-[40px] px-gutter-md py-gutter-xs rounded-full font-label text-label-lg bg-primary-green text-on-primary-green transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Banking</span>
+        </button>
+        <button type="button" onclick="selectCategory('savings')" data-cat="savings" class="cat-tab min-h-[40px] px-gutter-md py-gutter-xs rounded-full font-label text-label-lg bg-white text-deep-forest border border-outline hover:bg-light-sage transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Savings</span>
+        </button>
+        <button type="button" onclick="selectCategory('loans')" data-cat="loans" class="cat-tab min-h-[40px] px-gutter-md py-gutter-xs rounded-full font-label text-label-lg bg-white text-deep-forest border border-outline hover:bg-light-sage transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Loans</span>
+        </button>
+        <button type="button" onclick="selectCategory('insurance')" data-cat="insurance" class="cat-tab min-h-[40px] px-gutter-md py-gutter-xs rounded-full font-label text-label-lg bg-white text-deep-forest border border-outline hover:bg-light-sage transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Insurance</span>
+        </button>
+        <button type="button" onclick="selectCategory('government')" data-cat="government" class="cat-tab min-h-[40px] px-gutter-md py-gutter-xs rounded-full font-label text-label-lg bg-white text-deep-forest border border-outline hover:bg-light-sage transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Government Finance</span>
+        </button>
+      </nav>
+
+      <!-- List of Terms -->
+      <main class="flex flex-col gap-gutter-md" aria-label="Terms in this category">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-sm text-deep-forest" data-design-text-token="headline-sm" id="terms-list-heading">Terms to Learn</h2>
+          <span class="font-label text-label-sm text-muted-text" data-design-text-token="label-sm" id="terms-count">4 Terms</span>
+        </div>
+
+        <div id="terms-list" class="grid grid-cols-1 gap-gutter-md">
+          <!-- Term 1 -->
+          <a href="finance_explained_explanation.html?term=upi&amp;cat=banking&amp;lang=en" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-white border border-outline rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md hover:bg-light-sage transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-deep-forest" data-design-text-token="title-md">UPI Payment</h3>
+              <p class="font-body text-body-md text-muted-text" data-design-text-token="body-md">Send or receive money instantly using your phone.</p>
+            </div>
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-soft-sage text-primary-green shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+            </span>
+          </a>
+
+          <!-- Term 2 -->
+          <a href="finance_explained_explanation.html?term=kyc&amp;cat=banking&amp;lang=en" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-white border border-outline rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md hover:bg-light-sage transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-deep-forest" data-design-text-token="title-md">KYC (Know Your Customer)</h3>
+              <p class="font-body text-body-md text-muted-text" data-design-text-token="body-md">Simple ID check with Aadhaar or Voter ID to keep your account safe.</p>
+            </div>
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-soft-sage text-primary-green shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+            </span>
+          </a>
+
+          <!-- Term 3 -->
+          <a href="finance_explained_explanation.html?term=passbook&amp;cat=banking&amp;lang=en" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-white border border-outline rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md hover:bg-light-sage transition-colors duration-state-change ease-state-change">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-deep-forest" data-design-text-token="title-md">Bank Passbook</h3>
+              <p class="font-body text-body-md text-muted-text" data-design-text-token="body-md">Your printed diary showing every rupee put in or taken out.</p>
+            </div>
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-soft-sage text-primary-green shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+            </span>
+          </a>
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <script>
+    const CATEGORY_DATA = {
+      banking: {
+        en: {
+          title: "Banking",
+          subtitle: "Everyday bank services explained simply.",
+          terms: [
+            { id: "upi", title: "UPI Payment", hint: "Send or receive money instantly using your phone." },
+            { id: "kyc", title: "KYC (Know Your Customer)", hint: "Simple ID check with Aadhaar to keep your account safe." },
+            { id: "passbook", title: "Bank Passbook", hint: "Your printed diary showing every rupee put in or taken out." }
+          ]
+        },
+        kn: {
+          title: "ಬ್ಯಾಂಕಿಂಗ್",
+          subtitle: "ದೈನಂದಿನ ಬ್ಯಾಂಕ್ ಸೇವೆಗಳ ಸರಳ ವಿವರಣೆ.",
+          terms: [
+            { id: "upi", title: "UPI ಪಾವತಿ", hint: "ನಿಮ್ಮ ಫೋನ್ ಬಳಸಿ ತಕ್ಷಣ ಹಣ ಕಳುಹಿಸಿ ಅಥವಾ ಪಡೆಯಿರಿ." },
+            { id: "kyc", title: "KYC (ಗ್ರಾಹಕರ ಗುರುತು)", hint: "ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಸುರಕ್ಷಿತವಾಗಿಡಲು ಆಧಾರ್ ಪರಿಶೀಲನೆ." },
+            { id: "passbook", title: "ಬ್ಯಾಂಕ್ ಪಾಸ್‌ಬುಕ್", hint: "ಖಾತೆಗೆ ಬಂದ ಮತ್ತು ಹೋದ ಪ್ರತಿ ರೂಪಾಯಿಯ ದಾಖಲೆ ಪುಸ್ತಕ." }
+          ]
+        }
+      },
+      savings: {
+        en: {
+          title: "Savings",
+          subtitle: "Safe ways to grow your family's money.",
+          terms: [
+            { id: "savings-account", title: "Savings Account", hint: "Keep money safe in a bank and earn regular interest." },
+            { id: "fd", title: "Fixed Deposit (FD)", hint: "Keep a lump sum for a fixed time to earn higher interest." },
+            { id: "rd", title: "Recurring Deposit (RD)", hint: "Save a small fixed amount every month and build a fund." }
+          ]
+        },
+        kn: {
+          title: "ಉಳಿತಾಯ",
+          subtitle: "ನಿಮ್ಮ ಕುಟುಂಬದ ಹಣವನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಬೆಳೆಸುವ ಮಾರ್ಗಗಳು.",
+          terms: [
+            { id: "savings-account", title: "ಉಳಿತಾಯ ಖಾತೆ", hint: "ಬ್ಯಾಂಕ್‌ನಲ್ಲಿ ಹಣ ಸುರಕ್ಷಿತವಾಗಿಟ್ಟು ಬಡ್ಡಿ ಪಡೆಯಿರಿ." },
+            { id: "fd", title: "ಸ್ಥಿರ ಠೇವಣಿ (FD)", hint: "ಹೆಚ್ಚಿನ ಬಡ್ಡಿಗಾಗಿ ನಿಗದಿತ ಅವಧಿಗೆ ಹಣವನ್ನು ಇಡುವುದು." },
+            { id: "rd", title: "ಆವರ್ತಕ ಠೇವಣಿ (RD)", hint: "ಪ್ರತಿ ತಿಂಗಳು ಸಣ್ಣ ಮೊತ್ತವನ್ನು ಉಳಿಸಿ ದೊಡ್ಡ ನಿಧಿ ಕಟ್ಟಿ." }
+          ]
+        }
+      },
+      loans: {
+        en: {
+          title: "Loans",
+          subtitle: "Borrowing wisely for farming, business, and home.",
+          terms: [
+            { id: "kcc", title: "Kisan Credit Card (KCC)", hint: "Low-interest farm loan card for seeds, fertilizer, and tools." },
+            { id: "emi", title: "EMI (Monthly Installment)", hint: "Equal monthly payment to repay a loan step by step." },
+            { id: "interest", title: "Interest Rate", hint: "The extra fee paid on borrowed money over time." }
+          ]
+        },
+        kn: {
+          title: "ಸಾಲಗಳು",
+          subtitle: "ಕೃಷಿ, ವ್ಯಾಪಾರ ಮತ್ತು ಮನೆಗಾಗಿ ಜಾಣ್ಮೆಯಿಂದ ಸಾಲ ಪಡೆಯುವುದು.",
+          terms: [
+            { id: "kcc", title: "ಕಿಸಾನ್ ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್ (KCC)", hint: "ಬೀಜ ಮತ್ತು ಗೊಬ್ಬರಕ್ಕಾಗಿ ಕಡಿಮೆ ಬಡ್ಡಿಯ ಕೃಷಿ ಸಾಲ." },
+            { id: "emi", title: "EMI (ಮಾಸಿಕ ಕಂತು)", hint: "ಸಾಲವನ್ನು ಹಂತ ಹಂತವಾಗಿ ತೀರಿಸುವ ಸಮಾನ ಮಾಸಿಕ ಪಾವತಿ." },
+            { id: "interest", title: "ಬಡ್ಡಿ ದರ", hint: "ಪಡೆದ ಸಾಲದ ಮೇಲೆ ಪಾವತಿಸುವ ಹೆಚ್ಚುವರಿ ಶುಲ್ಕ." }
+          ]
+        }
+      },
+      insurance: {
+        en: {
+          title: "Insurance",
+          subtitle: "Protecting your crops, health, and family.",
+          terms: [
+            { id: "pmfby", title: "Crop Insurance (PMFBY)", hint: "Financial support if rain or drought damages your harvest." },
+            { id: "life-insurance", title: "Life Insurance (PMJJBY)", hint: "Low-cost yearly cover that supports your family in crisis." }
+          ]
+        },
+        kn: {
+          title: "ವಿಮೆ",
+          subtitle: "ನಿಮ್ಮ ಬೆಳೆ, ಆರೋಗ್ಯ ಮತ್ತು ಕುಟುಂಬದ ರಕ್ಷಣೆ.",
+          terms: [
+            { id: "pmfby", title: "ಬೆಳೆ ವಿಮೆ (PMFBY)", hint: "ಮಳೆ ಅಥವಾ ಬರದಿಂದ ಬೆಳೆ ಹಾನಿಯಾದಾಗ ಆರ್ಥಿಕ ನೆರವು." },
+            { id: "life-insurance", title: "ಜೀವ ವಿಮೆ (PMJJBY)", hint: "ಸಂಕಷ್ಟದ ಸಮಯದಲ್ಲಿ ಕುಟುಂಬಕ್ಕೆ ನೆರವಾಗುವ ಕಡಿಮೆ ವೆಚ್ಚದ ವಿಮೆ." }
+          ]
+        }
+      },
+      government: {
+        en: {
+          title: "Government Finance",
+          subtitle: "Helpful schemes and direct bank benefits.",
+          terms: [
+            { id: "jan-dhan", title: "Jan Dhan Yojana", hint: "Zero-balance bank account with RuPay card for unbanked citizens." },
+            { id: "dbt", title: "Direct Benefit Transfer (DBT)", hint: "Government subsidy money sent straight to your bank account." }
+          ]
+        },
+        kn: {
+          title: "ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು",
+          subtitle: "ಸಹಾಯಕ ಯೋಜನೆಗಳು ಮತ್ತು ನೇರ ಬ್ಯಾಂಕ್ ಸೌಲಭ್ಯಗಳು.",
+          terms: [
+            { id: "jan-dhan", title: "ಜನ್ ಧನ್ ಯೋಜನೆ", hint: "ಬ್ಯಾಂಕ್ ಖಾತೆ ಇಲ್ಲದವರಿಗೆ ಶೂನ್ಯ ಬ್ಯಾಲೆನ್ಸ್ ಬ್ಯಾಂಕ್ ಖಾತೆ." },
+            { id: "dbt", title: "ನೇರ ನಗದು ವರ್ಗಾವಣೆ (DBT)", hint: "ಸರ್ಕಾರದ ಸಹಾಯಧನ ನೇರವಾಗಿ ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಬರುತ್ತದೆ." }
+          ]
+        }
+      }
+    };
+
+    const TAB_LABELS = {
+      en: {
+        eyebrow: "Category",
+        listHeading: "Terms to Learn",
+        termsSuffix: "Terms",
+        tabs: { banking: "Banking", savings: "Savings", loans: "Loans", insurance: "Insurance", government: "Government Finance" }
+      },
+      kn: {
+        eyebrow: "ವಿಭಾಗ",
+        listHeading: "ಕಲಿಯಬೇಕಾದ ಪದಗಳು",
+        termsSuffix: "ಪದಗಳು",
+        tabs: { banking: "ಬ್ಯಾಂಕಿಂಗ್", savings: "ಉಳಿತಾಯ", loans: "ಸಾಲಗಳು", insurance: "ವಿಮೆ", government: "ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು" }
+      }
+    };
+
+    let currentCat = 'banking';
+    let currentLang = 'en';
+
+    function render() {
+      const catInfo = CATEGORY_DATA[currentCat][currentLang];
+      const ui = TAB_LABELS[currentLang];
+
+      document.getElementById('back-home-link').setAttribute('href', `finance_explained_home.html?lang=${currentLang}`);
+      document.getElementById('category-eyebrow').textContent = ui.eyebrow;
+      document.getElementById('category-title').textContent = catInfo.title;
+      document.getElementById('category-subtitle').textContent = catInfo.subtitle;
+      document.getElementById('terms-list-heading').textContent = ui.listHeading;
+      document.getElementById('terms-count').textContent = `${catInfo.terms.length} ${ui.termsSuffix}`;
+
+      const enBtn = document.getElementById('lang-btn-en');
+      const knBtn = document.getElementById('lang-btn-kn');
+      if (currentLang === 'en') {
+        enBtn.className = "min-h-[36px] px-gutter-md rounded-full font-label text-label-lg bg-primary-green text-on-primary-green transition-colors duration-state-change ease-state-change";
+        knBtn.className = "min-h-[36px] px-gutter-md rounded-full font-label text-label-lg text-deep-forest hover:bg-soft-sage transition-colors duration-state-change ease-state-change";
+      } else {
+        knBtn.className = "min-h-[36px] px-gutter-md rounded-full font-label text-label-lg bg-primary-green text-on-primary-green transition-colors duration-state-change ease-state-change";
+        enBtn.className = "min-h-[36px] px-gutter-md rounded-full font-label text-label-lg text-deep-forest hover:bg-soft-sage transition-colors duration-state-change ease-state-change";
+      }
+
+      document.querySelectorAll('.cat-tab').forEach(tab => {
+        const cat = tab.getAttribute('data-cat');
+        tab.querySelector('span').textContent = ui.tabs[cat];
+        if (cat === currentCat) {
+          tab.className = "cat-tab min-h-[40px] px-gutter-md py-gutter-xs rounded-full font-label text-label-lg bg-primary-green text-on-primary-green transition-colors duration-state-change ease-state-change";
+        } else {
+          tab.className = "cat-tab min-h-[40px] px-gutter-md py-gutter-xs rounded-full font-label text-label-lg bg-white text-deep-forest border border-outline hover:bg-light-sage transition-colors duration-state-change ease-state-change";
+        }
+      });
+
+      const listEl = document.getElementById('terms-list');
+      listEl.innerHTML = catInfo.terms.map(term => `
+        <a
+          href="finance_explained_explanation.html?term=${term.id}&cat=${currentCat}&lang=${currentLang}"
+          data-component-id="card-interactive"
+          data-component-type="card"
+          data-component-variant="interactive"
+          class="bg-white border border-outline rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md hover:bg-light-sage transition-colors duration-state-change ease-state-change"
+        >
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-md text-deep-forest" data-design-text-token="title-md">${term.title}</h3>
+            <p class="font-body text-body-md text-muted-text" data-design-text-token="body-md">${term.hint}</p>
+          </div>
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-soft-sage text-primary-green shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+          </span>
+        </a>
+      `).join('');
+    }
+
+    function selectCategory(cat) {
+      if (CATEGORY_DATA[cat]) {
+        currentCat = cat;
+        render();
+      }
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang === 'kn' ? 'kn' : 'en';
+      render();
+    }
+
+    (function init() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const cat = params.get('cat');
+        const lang = params.get('lang');
+        if (cat && CATEGORY_DATA[cat]) currentCat = cat;
+        if (lang === 'kn') currentLang = 'kn';
+      } catch (e) {}
+      render();
+    })();
+  </script>
+
+
+</body></html>

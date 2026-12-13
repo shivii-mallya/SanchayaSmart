@@ -1,0 +1,321 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finance Explained — Sanchaya Smart</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-green': '#176B50',
+        'on-primary-green': '#FFFFFF',
+        'primary-hover': '#00513B',
+        'deep-forest': '#173A32',
+        'warm-cream': '#F7F6EF',
+        'soft-sage': '#DDEBDD',
+        'light-sage': '#E8EFE8',
+        'white': '#FFFFFF',
+        'muted-text': '#3F4944',
+        'outline': '#BEC9C2',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '16px',
+        'section': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Kannada:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-warm-cream text-deep-forest font-body antialiased">
+  <div class="min-h-[884px] w-full flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="w-full max-w-md md:max-w-2xl mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Top Feature Header with Bilingual Language Selector -->
+      <header class="flex items-start justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-primary-green" data-design-text-token="label-sm" id="brand-subtitle">Sanchaya Smart</span>
+          <h1 class="font-headline text-headline-lg text-deep-forest text-balance" data-design-text-token="headline-lg" id="page-title">Finance Explained</h1>
+          <p class="font-body text-body-md text-muted-text text-pretty" data-design-text-token="body-md" id="page-subtitle">Simple money words for everyday life.</p>
+        </div>
+
+        <!-- English / Kannada Language Toggle -->
+        <div class="inline-flex items-center p-gutter-xs rounded-full bg-light-sage border border-outline shrink-0" role="group" aria-label="Language selection">
+          <button type="button" id="lang-btn-en" onclick="setLanguage('en')" class="min-h-[36px] px-gutter-md rounded-full font-label text-label-lg bg-primary-green text-on-primary-green transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">EN</span>
+          </button>
+          <button type="button" id="lang-btn-kn" onclick="setLanguage('kn')" class="min-h-[36px] px-gutter-md rounded-full font-label text-label-lg text-deep-forest hover:bg-soft-sage transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">ಕನ್ನಡ</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Popular Terms Section -->
+      <section class="flex flex-col gap-gutter-sm" aria-labelledby="popular-heading">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="popular-heading" class="font-headline text-headline-sm text-deep-forest" data-design-text-token="headline-sm">Popular Terms</h2>
+          <span class="font-label text-label-sm text-muted-text" data-design-text-token="label-sm" id="popular-hint">Tap to learn</span>
+        </div>
+
+        <div id="popular-terms-list" class="flex flex-wrap gap-gutter-sm">
+          <!-- Populated cleanly via inline script & initial static markup -->
+          <a href="finance_explained_explanation.html?term=savings-account&amp;cat=savings&amp;lang=en" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded-full bg-soft-sage text-deep-forest border border-outline hover:bg-light-sage transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-primary-green text-[18px]" aria-hidden="true">volume_up</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Savings Account</span>
+          </a>
+          <a href="finance_explained_explanation.html?term=upi&amp;cat=banking&amp;lang=en" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded-full bg-white text-deep-forest border border-outline hover:bg-light-sage transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-primary-green text-[18px]" aria-hidden="true">volume_up</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">UPI Payment</span>
+          </a>
+          <a href="finance_explained_explanation.html?term=kcc&amp;cat=loans&amp;lang=en" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded-full bg-white text-deep-forest border border-outline hover:bg-light-sage transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-primary-green text-[18px]" aria-hidden="true">volume_up</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Kisan Credit Card</span>
+          </a>
+          <a href="finance_explained_explanation.html?term=emi&amp;cat=loans&amp;lang=en" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded-full bg-white text-deep-forest border border-outline hover:bg-light-sage transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-primary-green text-[18px]" aria-hidden="true">volume_up</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">EMI</span>
+          </a>
+          <a href="finance_explained_explanation.html?term=pmfby&amp;cat=insurance&amp;lang=en" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded-full bg-white text-deep-forest border border-outline hover:bg-light-sage transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-primary-green text-[18px]" aria-hidden="true">volume_up</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Crop Insurance</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Financial Categories Section -->
+      <main class="flex flex-col gap-gutter-md" aria-labelledby="categories-heading">
+        <h2 id="categories-heading" class="font-headline text-headline-sm text-deep-forest" data-design-text-token="headline-sm">Financial Categories</h2>
+
+        <div id="categories-grid" class="grid grid-cols-1 gap-gutter-md items-stretch">
+          <!-- Banking -->
+          <!-- COMPONENT: card-interactive -->
+          <a href="finance_explained_category.html?cat=banking&amp;lang=en" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-cat="banking" class="cat-card bg-white border border-outline rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md h-full hover:bg-light-sage transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-green">
+            <div class="flex items-center gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-soft-sage text-primary-green shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">account_balance</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-deep-forest cat-title" data-design-text-token="title-md">Banking</h3>
+                <p class="font-body text-body-md text-muted-text cat-desc" data-design-text-token="body-md">Passbook, ATM, UPI &amp; KYC</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-primary-green text-[22px] shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <!-- Savings -->
+          <!-- COMPONENT: card-interactive -->
+          <a href="finance_explained_category.html?cat=savings&amp;lang=en" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-cat="savings" class="cat-card bg-white border border-outline rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md h-full hover:bg-light-sage transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-green">
+            <div class="flex items-center gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-soft-sage text-primary-green shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">savings</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-deep-forest cat-title" data-design-text-token="title-md">Savings</h3>
+                <p class="font-body text-body-md text-muted-text cat-desc" data-design-text-token="body-md">Savings Account, FD, RD &amp; Pigmy</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-primary-green text-[22px] shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <!-- Loans -->
+          <!-- COMPONENT: card-interactive -->
+          <a href="finance_explained_category.html?cat=loans&amp;lang=en" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-cat="loans" class="cat-card bg-white border border-outline rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md h-full hover:bg-light-sage transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-green">
+            <div class="flex items-center gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-soft-sage text-primary-green shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">payments</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-deep-forest cat-title" data-design-text-token="title-md">Loans</h3>
+                <p class="font-body text-body-md text-muted-text cat-desc" data-design-text-token="body-md">Crop Loan, KCC, EMI &amp; Interest</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-primary-green text-[22px] shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <!-- Insurance -->
+          <!-- COMPONENT: card-interactive -->
+          <a href="finance_explained_category.html?cat=insurance&amp;lang=en" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-cat="insurance" class="cat-card bg-white border border-outline rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md h-full hover:bg-light-sage transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-green">
+            <div class="flex items-center gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-soft-sage text-primary-green shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">verified_user</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-deep-forest cat-title" data-design-text-token="title-md">Insurance</h3>
+                <p class="font-body text-body-md text-muted-text cat-desc" data-design-text-token="body-md">Crop, Life &amp; Health Protection</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-primary-green text-[22px] shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <!-- Government Finance -->
+          <!-- COMPONENT: card-interactive -->
+          <a href="finance_explained_category.html?cat=government&amp;lang=en" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-cat="government" class="cat-card bg-white border border-outline rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md h-full hover:bg-light-sage transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-green">
+            <div class="flex items-center gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-soft-sage text-primary-green shrink-0">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">assured_workload</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-deep-forest cat-title" data-design-text-token="title-md">Government Finance</h3>
+                <p class="font-body text-body-md text-muted-text cat-desc" data-design-text-token="body-md">Jan Dhan, DBT &amp; Sukanya Samriddhi</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-primary-green text-[22px] shrink-0" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <script>
+    const HOME_DATA = {
+      en: {
+        brand: "Sanchaya Smart",
+        title: "Finance Explained",
+        subtitle: "Simple money words for everyday life.",
+        popularHeading: "Popular Terms",
+        popularHint: "Tap to learn",
+        categoriesHeading: "Financial Categories",
+        popular: [
+          { id: "savings-account", cat: "savings", label: "Savings Account", featured: true },
+          { id: "upi", cat: "banking", label: "UPI Payment", featured: false },
+          { id: "kcc", cat: "loans", label: "Kisan Credit Card", featured: false },
+          { id: "emi", cat: "loans", label: "EMI", featured: false },
+          { id: "pmfby", cat: "insurance", label: "Crop Insurance", featured: false }
+        ],
+        categories: {
+          banking: { title: "Banking", desc: "Passbook, ATM, UPI & KYC" },
+          savings: { title: "Savings", desc: "Savings Account, FD, RD & Pigmy" },
+          loans: { title: "Loans", desc: "Crop Loan, KCC, EMI & Interest" },
+          insurance: { title: "Insurance", desc: "Crop, Life & Health Protection" },
+          government: { title: "Government Finance", desc: "Jan Dhan, DBT & Sukanya Samriddhi" }
+        }
+      },
+      kn: {
+        brand: "ಸಂಚಯ ಸ್ಮಾರ್ಟ್",
+        title: "ಹಣಕಾಸು ವಿವರಣೆ",
+        subtitle: "ದೈನಂದಿನ ಜೀವನಕ್ಕಾಗಿ ಸರಳ ಹಣಕಾಸು ಪದಗಳು.",
+        popularHeading: "ಜನಪ್ರಿಯ ಪದಗಳು",
+        popularHint: "ತಿಳಿಯಲು ಒತ್ತಿ",
+        categoriesHeading: "ಹಣಕಾಸು ವಿಭಾಗಗಳು",
+        popular: [
+          { id: "savings-account", cat: "savings", label: "ಉಳಿತಾಯ ಖಾತೆ", featured: true },
+          { id: "upi", cat: "banking", label: "UPI ಪಾವತಿ", featured: false },
+          { id: "kcc", cat: "loans", label: "ಕಿಸಾನ್ ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್", featured: false },
+          { id: "emi", cat: "loans", label: "EMI (ಮಾಸಿಕ ಕಂತು)", featured: false },
+          { id: "pmfby", cat: "insurance", label: "ಬೆಳೆ ವಿಮೆ", featured: false }
+        ],
+        categories: {
+          banking: { title: "ಬ್ಯಾಂಕಿಂಗ್", desc: "ಪಾಸ್‌ಬುಕ್, ATM, UPI ಮತ್ತು KYC" },
+          savings: { title: "ಉಳಿತಾಯ", desc: "ಉಳಿತಾಯ ಖಾತೆ, FD, RD ಮತ್ತು ಪಿಗ್ಮಿ" },
+          loans: { title: "ಸಾಲಗಳು", desc: "ಬೆಳೆ ಸಾಲ, KCC, EMI ಮತ್ತು ಬಡ್ಡಿ" },
+          insurance: { title: "ವಿಮೆ", desc: "ಬೆಳೆ, ಜೀವ ಮತ್ತು ಆರೋಗ್ಯ ರಕ್ಷಣೆ" },
+          government: { title: "ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು", desc: "ಜನ್ ಧನ್, DBT ಮತ್ತು ಸುಕನ್ಯಾ ಸಮೃದ್ಧಿ" }
+        }
+      }
+    };
+
+    let currentLang = 'en';
+
+    function setLanguage(lang) {
+      currentLang = lang === 'kn' ? 'kn' : 'en';
+      const d = HOME_DATA[currentLang];
+
+      document.getElementById('brand-subtitle').textContent = d.brand;
+      document.getElementById('page-title').textContent = d.title;
+      document.getElementById('page-subtitle').textContent = d.subtitle;
+      document.getElementById('popular-heading').textContent = d.popularHeading;
+      document.getElementById('popular-hint').textContent = d.popularHint;
+      document.getElementById('categories-heading').textContent = d.categoriesHeading;
+
+      const enBtn = document.getElementById('lang-btn-en');
+      const knBtn = document.getElementById('lang-btn-kn');
+      if (currentLang === 'en') {
+        enBtn.className = "min-h-[36px] px-gutter-md rounded-full font-label text-label-lg bg-primary-green text-on-primary-green transition-colors duration-state-change ease-state-change";
+        knBtn.className = "min-h-[36px] px-gutter-md rounded-full font-label text-label-lg text-deep-forest hover:bg-soft-sage transition-colors duration-state-change ease-state-change";
+      } else {
+        knBtn.className = "min-h-[36px] px-gutter-md rounded-full font-label text-label-lg bg-primary-green text-on-primary-green transition-colors duration-state-change ease-state-change";
+        enBtn.className = "min-h-[36px] px-gutter-md rounded-full font-label text-label-lg text-deep-forest hover:bg-soft-sage transition-colors duration-state-change ease-state-change";
+      }
+
+      const popContainer = document.getElementById('popular-terms-list');
+      popContainer.innerHTML = d.popular.map(item => `
+        <a href="finance_explained_explanation.html?term=${item.id}&cat=${item.cat}&lang=${currentLang}" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded-full ${item.featured ? 'bg-soft-sage' : 'bg-white'} text-deep-forest border border-outline hover:bg-light-sage transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-primary-green text-[18px]" aria-hidden="true">volume_up</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">${item.label}</span>
+        </a>
+      `).join('');
+
+      document.querySelectorAll('.cat-card').forEach(card => {
+        const cat = card.getAttribute('data-cat');
+        const info = d.categories[cat];
+        if (info) {
+          card.querySelector('.cat-title').textContent = info.title;
+          card.querySelector('.cat-desc').textContent = info.desc;
+          card.setAttribute('href', `finance_explained_category.html?cat=${cat}&lang=${currentLang}`);
+        }
+      });
+    }
+
+    (function init() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const lang = params.get('lang');
+        if (lang === 'kn') setLanguage('kn');
+      } catch (e) {}
+    })();
+  </script>
+
+
+</body></html>
