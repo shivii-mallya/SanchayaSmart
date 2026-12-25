@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What-if Emergency Simulator | Sanchaya Smart</title>
+  <meta name="description" content="Simulate crop failure, medical emergencies, and unexpected rural household expenses to plan savings buffers and budget adjustments." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="emergency_simulator.css" />
+</head>
+<body>
+  <!-- Header Banner (isolated — does NOT alter shared app navigation) -->
+  <header class="page-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="M9 12l2 2 4-4" />
+          </svg>
+        </div>
+        <div>
+          <p class="eyebrow">Sanchaya Smart · Rural Financial Resilience</p>
+          <h1>What-if Emergency Simulator</h1>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <span id="connection-badge" class="mode-badge mode-local" role="status" aria-live="polite" title="Automatically connects to /api/emergency-simulator when the Flask server is running">
+          <span class="mode-dot" aria-hidden="true"></span>
+          
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Intro Strip -->
+    <section class="intro-banner" aria-label="About this tool">
+      <p>
+        Test how a sudden <strong>crop failure</strong>, <strong>medical bill</strong>, or <strong>unexpected expense</strong>
+        affects your household savings. All amounts are calculated in Indian Rupees (₹) with clear recovery steps.
+      </p>
+    </section>
+
+    <!-- Main 2-column responsive layout -->
+    <div class="simulator-grid">
+      <!-- LEFT COLUMN: Inputs & Controls -->
+      <div class="left-column">
+        <section class="card" aria-labelledby="scenario-heading">
+          <div class="card-header">
+            <div>
+              <h2 id="scenario-heading">1. Choose an Emergency Scenario</h2>
+              <p class="card-subtitle">Pick a scenario type or load a realistic quick preset below.</p>
+            </div>
+          </div>
+
+          <!-- Scenario Type Selector Cards -->
+          <div class="scenario-tabs" role="radiogroup" aria-label="Emergency scenario type">
+            <button type="button" class="scenario-card active" data-scenario="crop_failure" role="radio" aria-checked="true">
+              <span class="scenario-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22V12" />
+                  <path d="M12 12C12 7 7 3 2 3c0 5 4 9 10 9z" />
+                  <path d="M12 12c0-5 5-9 10-9 0 5-4 9-10 9z" />
+                  <path d="M8 22h8" />
+                </svg>
+              </span>
+              <span class="scenario-title">Crop Failure</span>
+              <span class="scenario-desc">Drought, flood or pest income loss</span>
+            </button>
+
+            <button type="button" class="scenario-card" data-scenario="medical_emergency" role="radio" aria-checked="false">
+              <span class="scenario-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                  <path d="M12 7v6" />
+                  <path d="M9 10h6" />
+                </svg>
+              </span>
+              <span class="scenario-title">Medical Emergency</span>
+              <span class="scenario-desc">Hospitalization & recovery break</span>
+            </button>
+
+            <button type="button" class="scenario-card" data-scenario="unexpected_expense" role="radio" aria-checked="false">
+              <span class="scenario-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                  <path d="M12 9v4" />
+                  <path d="M12 17h.01" />
+                </svg>
+              </span>
+              <span class="scenario-title">Unexpected Expense</span>
+              <span class="scenario-desc">Livestock, roof or pump repair</span>
+            </button>
+
+            <button type="button" class="scenario-card" data-scenario="custom" role="radio" aria-checked="false">
+              <span class="scenario-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                </svg>
+              </span>
+              <span class="scenario-title">Custom Scenario</span>
+              <span class="scenario-desc">Combine cost & income shock</span>
+            </button>
+          </div>
+
+          <!-- Quick Preset Pills -->
+          <div class="preset-block">
+            <p class="preset-label">Quick presets:</p>
+            <div id="preset-container" class="preset-pills" aria-label="Quick scenario presets"></div>
+          </div>
+        </section>
+
+        <!-- Input Form Card -->
+        <section class="card" aria-labelledby="inputs-heading">
+          <div class="card-header">
+            <div>
+              <h2 id="inputs-heading">2. Household Finances & Scenario Details</h2>
+              <p class="card-subtitle">Enter approximate monthly figures. All inputs must be 0 or higher.</p>
+            </div>
+          </div>
+
+          <form id="simulator-form" novalidate>
+            <!-- Core Household Snapshot -->
+            <div class="form-section-title">Household Financial Snapshot</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="savings">Current Household Savings</label>
+                <div class="input-wrapper">
+                  <span class="input-prefix" aria-hidden="true">₹</span>
+                  <input type="number" id="savings" name="savings" min="0" step="100" value="30000" required inputmode="decimal" />
+                </div>
+                <small class="field-hint">Cash, bank balance & accessible emergency jar</small>
+                <span class="error-msg" id="err-savings" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="monthly_income">Monthly Household Income</label>
+                <div class="input-wrapper">
+                  <span class="input-prefix" aria-hidden="true">₹</span>
+                  <input type="number" id="monthly_income" name="monthly_income" min="0" step="100" value="20000" required inputmode="decimal" />
+                </div>
+                <small class="field-hint">Average income from farm, wages, dairy, etc.</small>
+                <span class="error-msg" id="err-monthly_income" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="essential_expenses">Monthly Essential Expenses</label>
+                <div class="input-wrapper">
+                  <span class="input-prefix" aria-hidden="true">₹</span>
+                  <input type="number" id="essential_expenses" name="essential_expenses" min="0" step="100" value="12000" required inputmode="decimal" />
+                </div>
+                <small class="field-hint">Food, seeds, rent, utilities, school fees, EMIs</small>
+                <span class="error-msg" id="err-essential_expenses" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="flexible_expenses">Monthly Flexible Expenses</label>
+                <div class="input-wrapper">
+                  <span class="input-prefix" aria-hidden="true">₹</span>
+                  <input type="number" id="flexible_expenses" name="flexible_expenses" min="0" step="100" value="4000" required inputmode="decimal" />
+                </div>
+                <small class="field-hint">Festivals, travel, shopping & discretionary spends</small>
+                <span class="error-msg" id="err-flexible_expenses" role="alert"></span>
+              </div>
+            </div>
+
+            <!-- Live Baseline Preview -->
+            <div class="baseline-strip" id="baseline-strip">
+              <div>
+                <span class="baseline-label">Total Monthly Expenses</span>
+                <strong id="preview-total-expenses">₹16,000</strong>
+              </div>
+              <div>
+                <span class="baseline-label">Normal Monthly Surplus</span>
+                <strong id="preview-monthly-surplus" class="text-green">₹4,000</strong>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Dynamic Scenario Parameters -->
+            <div class="form-section-title" id="scenario-params-heading">Crop Failure Parameters</div>
+
+            <!-- Crop Failure Fields -->
+            <div class="scenario-fields" data-fields="crop_failure">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="cf_income_loss_pct">Income Lost (%)</label>
+                  <div class="input-wrapper">
+                    <input type="number" id="cf_income_loss_pct" name="income_loss_pct" min="0" max="100" step="5" value="75" required inputmode="decimal" />
+                    <span class="input-suffix" aria-hidden="true">%</span>
+                  </div>
+                  <small class="field-hint">Share of monthly income wiped out (0–100%)</small>
+                  <span class="error-msg" id="err-income_loss_pct" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="cf_duration_months">Duration (Months)</label>
+                  <div class="input-wrapper">
+                    <input type="number" id="cf_duration_months" name="duration_months" min="0.5" max="36" step="0.5" value="4" required inputmode="decimal" />
+                    <span class="input-suffix" aria-hidden="true">mo</span>
+                  </div>
+                  <small class="field-hint">Months until next harvest or recovery</small>
+                  <span class="error-msg" id="err-duration_months" role="alert"></span>
+                </div>
+
+                <div class="form-group form-group-full">
+                  <label for="cf_recovery_payout">Expected Recovery / Insurance Payout</label>
+                  <div class="input-wrapper">
+                    <span class="input-prefix" aria-hidden="true">₹</span>
+                    <input type="number" id="cf_recovery_payout" name="recovery_payout" min="0" step="500" value="8000" inputmode="decimal" />
+                  </div>
+                  <small class="field-hint">PMFBY crop insurance claim, subsidy, or relief aid (enter 0 if none)</small>
+                  <span class="error-msg" id="err-recovery_payout" role="alert"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Medical Emergency Fields -->
+            <div class="scenario-fields hidden" data-fields="medical_emergency">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="med_treatment_cost">Estimated Treatment Cost</label>
+                  <div class="input-wrapper">
+                    <span class="input-prefix" aria-hidden="true">₹</span>
+                    <input type="number" id="med_treatment_cost" name="treatment_cost" min="0" step="500" value="60000" required inputmode="decimal" />
+                  </div>
+                  <small class="field-hint">Hospital bills, medicines, tests & travel</small>
+                  <span class="error-msg" id="err-treatment_cost" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="med_income_loss_months">Income Lost During Recovery</label>
+                  <div class="input-wrapper">
+                    <input type="number" id="med_income_loss_months" name="income_loss_months" min="0" max="36" step="0.5" value="1.5" inputmode="decimal" />
+                    <span class="input-suffix" aria-hidden="true">mo</span>
+                  </div>
+                  <small class="field-hint">Months unable to earn full income (0 if none)</small>
+                  <span class="error-msg" id="err-income_loss_months" role="alert"></span>
+                </div>
+
+                <div class="form-group form-group-full">
+                  <label for="med_health_cover">Existing Health Cover / Aid</label>
+                  <div class="input-wrapper">
+                    <span class="input-prefix" aria-hidden="true">₹</span>
+                    <input type="number" id="med_health_cover" name="health_cover" min="0" step="500" value="20000" inputmode="decimal" />
+                  </div>
+                  <small class="field-hint">Ayushman Bharat, insurance, or community support</small>
+                  <span class="error-msg" id="err-health_cover" role="alert"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Unexpected Expense Fields -->
+            <div class="scenario-fields hidden" data-fields="unexpected_expense">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="ue_one_time_cost">One-Time Emergency Cost</label>
+                  <div class="input-wrapper">
+                    <span class="input-prefix" aria-hidden="true">₹</span>
+                    <input type="number" id="ue_one_time_cost" name="one_time_cost" min="0" step="500" value="18000" required inputmode="decimal" />
+                  </div>
+                  <small class="field-hint">Replacement or urgent repair amount</small>
+                  <span class="error-msg" id="err-one_time_cost" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="ue_urgency_level">Urgency Level</label>
+                  <select id="ue_urgency_level" name="urgency_level">
+                    <option value="critical">Critical — Urgent today (savings only)</option>
+                    <option value="high" selected>High — Needed immediately (savings only)</option>
+                    <option value="medium">Medium — Manage over 1 month</option>
+                    <option value="low">Low — Spread over 2 months</option>
+                  </select>
+                  <small class="field-hint">Affects whether monthly surplus helps cushion the cost</small>
+                  <span class="error-msg" id="err-urgency_level" role="alert"></span>
+                </div>
+
+                <div class="form-group form-group-full">
+                  <label for="ue_category">Expense Category (Optional)</label>
+                  <select id="ue_category" name="expense_category">
+                    <option value="Livestock Loss">Livestock Loss</option>
+                    <option value="House / Roof Repair">House / Roof Repair</option>
+                    <option value="Irrigation / Pump Repair">Irrigation / Pump Repair</option>
+                    <option value="Farm Equipment Breakdown">Farm Equipment Breakdown</option>
+                    <option value="Vehicle Repair">Vehicle Repair</option>
+                    <option value="Family Obligation">Family Obligation</option>
+                    <option value="Other Unexpected Cost">Other Unexpected Cost</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Custom Scenario Fields -->
+            <div class="scenario-fields hidden" data-fields="custom">
+              <div class="form-grid">
+                <div class="form-group form-group-full">
+                  <label for="cust_scenario_name">Custom Scenario Name</label>
+                  <input type="text" id="cust_scenario_name" name="scenario_name" maxlength="100" placeholder="e.g., Flood + Borewell Repair" />
+                  <span class="error-msg" id="err-scenario_name" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="cust_one_time_cost">One-Time Cost (Optional)</label>
+                  <div class="input-wrapper">
+                    <span class="input-prefix" aria-hidden="true">₹</span>
+                    <input type="number" id="cust_one_time_cost" name="cust_one_time_cost" min="0" step="500" value="15000" inputmode="decimal" />
+                  </div>
+                  <span class="error-msg" id="err-cust_one_time_cost" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="cust_income_loss_pct">Income Lost (%)</label>
+                  <div class="input-wrapper">
+                    <input type="number" id="cust_income_loss_pct" name="cust_income_loss_pct" min="0" max="100" step="5" value="40" inputmode="decimal" />
+                    <span class="input-suffix" aria-hidden="true">%</span>
+                  </div>
+                  <span class="error-msg" id="err-cust_income_loss_pct" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="cust_duration_months">Duration (Months)</label>
+                  <div class="input-wrapper">
+                    <input type="number" id="cust_duration_months" name="cust_duration_months" min="0" max="36" step="0.5" value="2" inputmode="decimal" />
+                    <span class="input-suffix" aria-hidden="true">mo</span>
+                  </div>
+                  <span class="error-msg" id="err-cust_duration_months" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="cust_recovery_payout">Expected Aid / Payout</label>
+                  <div class="input-wrapper">
+                    <span class="input-prefix" aria-hidden="true">₹</span>
+                    <input type="number" id="cust_recovery_payout" name="cust_recovery_payout" min="0" step="500" value="5000" inputmode="decimal" />
+                  </div>
+                  <span class="error-msg" id="err-cust_recovery_payout" role="alert"></span>
+                </div>
+
+                <div class="form-group form-group-full">
+                  <label for="cust_urgency_level">Urgency (used if Duration is 0)</label>
+                  <select id="cust_urgency_level" name="cust_urgency_level">
+                    <option value="critical">Critical — Urgent today</option>
+                    <option value="high" selected>High — Immediate</option>
+                    <option value="medium">Medium — 1 month cushion</option>
+                    <option value="low">Low — 2 months cushion</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Optional Save Details -->
+            <div class="divider"></div>
+            <div class="form-grid">
+              <div class="form-group form-group-full">
+                <label for="sim_label">Simulation Label (Optional)</label>
+                <input type="text" id="sim_label" name="sim_label" maxlength="100" placeholder="e.g., Kharif 2026 Drought Plan" />
+              </div>
+              <div class="form-group form-group-full">
+                <label for="sim_notes">Notes (Optional)</label>
+                <textarea id="sim_notes" name="sim_notes" rows="2" maxlength="500" placeholder="Add context, insurance policy note, or follow-up reminder..."></textarea>
+              </div>
+            </div>
+
+            <!-- General Form Error -->
+            <div id="form-error-banner" class="alert-banner alert-danger hidden" role="alert"></div>
+
+            <!-- Action Buttons -->
+            <div class="form-actions">
+              <button type="submit" id="btn-simulate" class="btn btn-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="5 3 19 12 5 21 5 3" />
+                </svg>
+                Run Simulation
+              </button>
+              <button type="button" id="btn-save-sim" class="btn btn-secondary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                  <polyline points="17 21 17 13 7 13 7 21" />
+                  <polyline points="7 3 7 8 15 8" />
+                </svg>
+                Save to History
+              </button>
+              <button type="button" id="btn-reset" class="btn btn-ghost">Reset</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: Results, Chart & Suggestions -->
+      <div class="right-column">
+        <!-- Outcome Summary Hero -->
+        <section class="card outcome-card" id="outcome-section" aria-live="polite">
+          <div id="outcome-badge-bar" class="outcome-status status-manageable">
+            <div class="outcome-status-left">
+              <span id="status-pill" class="status-pill">Manageable Shortfall</span>
+              <span id="status-scenario-meta" class="status-meta">Crop Failure · 4 months</span>
+            </div>
+            <span id="coverage-pill" class="coverage-pill">88% covered</span>
+          </div>
+
+          <div class="outcome-hero">
+            <p class="outcome-label" id="net-outcome-label">Net Financial Shortfall</p>
+            <p class="outcome-amount" id="net-outcome-amount">-₹6,000</p>
+            <p class="outcome-summary" id="status-summary-text">
+              Run a simulation to inspect your emergency cushion and shortfall.
+            </p>
+          </div>
+
+          <!-- 4 Key Metric Tiles -->
+          <div class="kpi-grid">
+            <div class="kpi-tile">
+              <span class="kpi-label">Total Emergency Impact</span>
+              <strong class="kpi-value" id="kpi-total-impact">₹52,000</strong>
+              <span class="kpi-note" id="kpi-impact-note">After ₹8,000 aid/cover</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">Available Buffer</span>
+              <strong class="kpi-value" id="kpi-available-buffer">₹46,000</strong>
+              <span class="kpi-note" id="kpi-buffer-note">Savings + period surplus</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">Survival Runway</span>
+              <strong class="kpi-value" id="kpi-runway">2.5 months</strong>
+              <span class="kpi-note" id="kpi-runway-note">Current savings ÷ essentials</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">After-Event Savings</span>
+              <strong class="kpi-value" id="kpi-after-savings">₹0</strong>
+              <span class="kpi-note" id="kpi-after-note">0.0 months essential cover</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Visual Breakdown Card (Pure HTML/CSS/SVG — works 100% offline) -->
+        <section class="card" aria-labelledby="visual-heading">
+          <div class="card-header">
+            <div>
+              <h2 id="visual-heading">Before vs. After Financial Breakdown</h2>
+              <p class="card-subtitle" id="period-explanation-text">Comparing your available cushion against the emergency cost.</p>
+            </div>
+          </div>
+
+          <!-- Coverage Progress Bar -->
+          <div class="coverage-meter-block">
+            <div class="coverage-meter-header">
+              <span>Emergency Cost Coverage</span>
+              <strong id="coverage-ratio-text">88.5%</strong>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="88" id="coverage-progressbar">
+              <div class="progress-fill" id="coverage-progress-fill" style="width: 88.5%"></div>
+            </div>
+          </div>
+
+          <!-- Horizontal Bar Comparison -->
+          <div class="bar-chart" id="bar-chart">
+            <div class="bar-row">
+              <div class="bar-label-row">
+                <span>Savings Before Event</span>
+                <strong id="chart-before-val">₹30,000</strong>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-sage" id="chart-before-bar" style="width: 58%"></div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-label-row">
+                <span>Available Buffer (Savings + Period Surplus)</span>
+                <strong id="chart-buffer-val">₹46,000</strong>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-green" id="chart-buffer-bar" style="width: 88%"></div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-label-row">
+                <span>Net Emergency Impact (After Aid)</span>
+                <strong id="chart-impact-val">₹52,000</strong>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-amber" id="chart-impact-bar" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <div class="bar-row" id="chart-deficit-row">
+              <div class="bar-label-row">
+                <span>Ongoing Baseline Deficit (Period)</span>
+                <strong id="chart-deficit-val">₹0</strong>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-red" id="chart-deficit-bar" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-label-row">
+                <span id="chart-after-label">Savings Remaining / Shortfall After Event</span>
+                <strong id="chart-after-val">-₹6,000</strong>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill bar-red" id="chart-after-bar" style="width: 12%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clear Equation Summary -->
+          <div class="equation-box" id="equation-box" aria-label="Calculation formula summary">
+            <div class="eq-item">
+              <span class="eq-label">Buffer</span>
+              <strong id="eq-buffer">₹46,000</strong>
+            </div>
+            <span class="eq-op">−</span>
+            <div class="eq-item">
+              <span class="eq-label" id="eq-needed-label">Net Impact</span>
+              <strong id="eq-impact">₹52,000</strong>
+            </div>
+            <span class="eq-op">=</span>
+            <div class="eq-item">
+              <span class="eq-label">Balance</span>
+              <strong id="eq-balance" class="text-red">-₹6,000</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- Prioritized Actionable Budget Adjustments -->
+        <section class="card" aria-labelledby="suggestions-heading">
+          <div class="card-header">
+            <div>
+              <h2 id="suggestions-heading">Actionable Budget Adjustments</h2>
+              <p class="card-subtitle">Prioritized steps to protect your household and rebuild stability.</p>
+            </div>
+          </div>
+          <div id="suggestions-list" class="suggestions-list"></div>
+
+          <!-- Team Integration Callout -->
+          <div class="cross-feature-note">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+            <p>
+              <strong>Plan ahead:</strong> Use the monthly target above inside <strong>Goal Savings Jar</strong> (Member 2)
+              and verify lean-harvest cash flows in <strong>Seasonal Income &amp; Expense Planner</strong> (Member 3).
+            </p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Full-Width Simulation History Card -->
+    <section class="card history-section" aria-labelledby="history-heading">
+      <div class="card-header history-header">
+        <div>
+          <h2 id="history-heading">Saved Simulation History</h2>
+          <p class="card-subtitle">Reload past scenarios to compare resilience plans or update notes.</p>
+        </div>
+        <div class="history-controls">
+          <label for="history-filter" class="sr-only">Filter by scenario</label>
+          <select id="history-filter" class="compact-select">
+            <option value="all">All Scenarios</option>
+            <option value="crop_failure">Crop Failure</option>
+            <option value="medical_emergency">Medical Emergency</option>
+            <option value="unexpected_expense">Unexpected Expense</option>
+            <option value="custom">Custom Scenario</option>
+          </select>
+          <button type="button" id="btn-seed-samples" class="btn btn-ghost btn-sm" title="Restore sample rural household scenarios in local mode">
+            Load Samples
+          </button>
+        </div>
+      </div>
+
+      <div id="history-toast" class="alert-banner alert-info hidden" role="status" aria-live="polite"></div>
+
+      <div id="history-list" class="history-list"></div>
+      <div id="history-empty" class="empty-state hidden">
+        <p>No saved simulations yet. Run a scenario and click <strong>Save to History</strong> to keep it for comparison.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <div class="container">
+      <p>Sanchaya Smart · Member 4 Module: What-if Emergency Simulator (Vanilla HTML/CSS/JS + Flask Blueprint Ready)</p>
+    </div>
+  </footer>
+
+  <!-- Edit Notes / Label Modal -->
+  <div id="edit-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="edit-modal-title">Update Simulation Details</h3>
+        <button type="button" class="modal-close" id="btn-modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="edit-modal-form">
+        <input type="hidden" id="edit-sim-id" />
+        <div class="form-group">
+          <label for="edit-sim-name">Scenario Label</label>
+          <input type="text" id="edit-sim-name" maxlength="100" required />
+        </div>
+        <div class="form-group">
+          <label for="edit-sim-notes">Notes</label>
+          <textarea id="edit-sim-notes" rows="3" maxlength="500"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="btn-modal-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="emergency_simulator.js"></script>
+</body>
+</html>
