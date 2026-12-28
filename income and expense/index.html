@@ -4,58 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Seasonal Income &amp; Expense Planner | Sanchaya Smart</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#176B50">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/sanchaya.css">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <a href="#main-content" class="skip-link">Skip to main content</a>
-
-  <!-- Header matching Sanchaya Smart Home_screen.html -->
-  <header class="site-header">
-    <nav class="nav-inner" aria-label="Primary Navigation">
-      <a href="../Home_screen.html" class="brand">
-        <span class="brand-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 3C8.5 3 6 5.5 6 8.5C6 10.2 6.8 11.7 8 12.6V14C8 15.1 8.9 16 10 16H14C15.1 16 16 15.1 16 14V12.6C17.2 11.7 18 10.2 18 8.5C18 5.5 15.5 3 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
-            <path d="M9 19H15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
-            <path d="M12 7V11M10 9H14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
-          </svg>
-        </span>
-        <span class="brand-text">Sanchaya Smart</span>
-      </a>
-
-      <div class="nav-links">
-        <a href="../Home_screen.html" data-i18n="nav_home">Home</a>
-        <a href="../Home_screen.html#features" data-i18n="nav_features">Our Features</a>
-        <a href="#seasonal-planner" class="nav-active" data-i18n="nav_planner">Seasonal Planner</a>
-      </div>
-
-      <div class="nav-actions">
-        <div class="lang-switch" role="group" aria-label="Language selector">
-          <button type="button" id="lang-en" class="lang-btn active" aria-pressed="true">English</button>
-          <button type="button" id="lang-kn" class="lang-btn" aria-pressed="false">ಕನ್ನಡ</button>
-        </div>
-      </div>
-
-      <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      </button>
-    </nav>
-
-    <div id="mobile-drawer" class="mobile-drawer hidden">
-      <a href="../Home_screen.html" data-i18n="nav_home">Home</a>
-      <a href="../Home_screen.html#features" data-i18n="nav_features">Our Features</a>
-      <a href="#seasonal-planner" data-i18n="nav_planner">Seasonal Planner</a>
-      <div class="mobile-lang-row">
-        <button type="button" id="lang-en-mobile" class="lang-btn active">English</button>
-        <button type="button" id="lang-kn-mobile" class="lang-btn">ಕನ್ನಡ</button>
-      </div>
-    </div>
-  </header>
+<body data-ss-page="planner">
+  <div id="ss-header-mount"></div>
 
   <main id="main-content" class="page-container">
     <!-- Top Intro & Period Toolbar -->
@@ -359,13 +316,9 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <p>Sanchaya Smart — Seasonal Income &amp; Expense Planner</p>
-      <p>Designed for rural Indian households</p>
-    </div>
-  </footer>
+  <div id="ss-footer-mount"></div>
 
+  <script src="/assets/js/sanchaya-shell.js"></script>
   <script src="planner-logic.js"></script>
   <script src="script.js"></script>
 </body>

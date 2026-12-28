@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sanchaya Smart — Financial Knowledge for Every Rural Household</title>
+  <meta name="description" content="Offline-friendly bilingual (English & Kannada) financial literacy app for rural Indian households: Scheme Finder, Spam Detector, Goal Savings Jar, What-if Emergency Simulator, Seasonal Income & Expense Planner, and Finance Explained.">
+  <meta name="theme-color" content="#176B50">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/sanchaya.css">
+  <style>
+    .hero-section {
+      padding: 44px 0 36px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .hero-title {
+      font-family: var(--ss-font-display);
+      font-size: clamp(1.95rem, 3.8vw, 2.85rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--ss-deep-forest);
+      margin: 0;
+    }
+    .hero-desc {
+      font-size: 1.08rem;
+      color: var(--ss-muted);
+      margin: 0;
+      max-width: 52ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 4px;
+    }
+    .hero-art-card {
+      background: var(--ss-light-sage);
+      border: 1px solid var(--ss-border);
+      border-radius: var(--ss-radius-xl);
+      padding: 14px;
+      box-shadow: var(--ss-shadow);
+    }
+    .hero-art-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--ss-radius-lg);
+    }
+
+    /* Live Snapshot Dashboard Strip */
+    .snapshot-section {
+      padding: 12px 0 32px;
+    }
+    .snapshot-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .snapshot-title {
+      font-family: var(--ss-font-display);
+      font-size: 1.2rem;
+      margin: 0;
+      color: var(--ss-deep-forest);
+    }
+    .snapshot-sub {
+      font-size: 0.85rem;
+      color: var(--ss-muted);
+    }
+    .snapshot-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .snap-card {
+      background: var(--ss-surface);
+      border: 1px solid var(--ss-border);
+      border-radius: var(--ss-radius-md);
+      padding: 18px;
+      box-shadow: var(--ss-shadow);
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 140ms ease, border-color 140ms ease;
+    }
+    .snap-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--ss-primary);
+    }
+    .snap-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ss-muted);
+    }
+    .snap-value {
+      font-family: var(--ss-font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--ss-primary);
+    }
+    .snap-meta {
+      font-size: 0.78rem;
+      color: var(--ss-muted);
+    }
+
+    /* Features Grid (5 cards, 6-col track matching Home_screen.html) */
+    .features-section {
+      padding: 28px 0 40px;
+    }
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .eyebrow {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ss-primary);
+    }
+    .section-title {
+      font-family: var(--ss-font-display);
+      font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+      line-height: 1.24;
+      color: var(--ss-deep-forest);
+      margin: 0;
+    }
+    .section-desc {
+      font-size: 0.98rem;
+      color: var(--ss-muted);
+      margin: 0;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .feat-card {
+      background: var(--ss-surface);
+      border: 1px solid var(--ss-border);
+      border-radius: var(--ss-radius-lg);
+      padding: 24px;
+      box-shadow: var(--ss-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: transform 150ms ease, box-shadow 150ms ease;
+    }
+    .feat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--ss-shadow-hover);
+    }
+    .feat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--ss-radius);
+      background: var(--ss-soft-sage);
+      color: var(--ss-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .feat-card h3 {
+      font-family: var(--ss-font-display);
+      font-size: 1.2rem;
+      color: var(--ss-deep-forest);
+      margin: 0 0 8px;
+    }
+    .feat-card p {
+      color: var(--ss-muted);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+    .feat-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Why Sanchaya Smart */
+    .why-section {
+      padding: 24px 0 40px;
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .why-card {
+      background: var(--ss-light-sage);
+      border: 1px solid var(--ss-border);
+      border-radius: var(--ss-radius-md);
+      padding: 20px;
+    }
+    .why-card h3 {
+      font-family: var(--ss-font-display);
+      font-size: 1rem;
+      margin: 0 0 6px;
+      color: var(--ss-deep-forest);
+    }
+    .why-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ss-muted);
+    }
+
+    /* CTA Banner */
+    .cta-section {
+      padding: 8px 0 56px;
+    }
+    .cta-banner {
+      background: var(--ss-soft-sage);
+      border: 1px solid var(--ss-border);
+      border-radius: var(--ss-radius-xl);
+      padding: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .cta-copy {
+      max-width: 620px;
+    }
+    .cta-copy h2 {
+      font-family: var(--ss-font-display);
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      margin: 0 0 8px;
+      color: var(--ss-deep-forest);
+    }
+    .cta-copy p {
+      margin: 0;
+      color: var(--ss-muted);
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .snapshot-grid, .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .hero-section {
+        padding: 24px 0 20px;
+      }
+      .snapshot-grid, .why-grid {
+        grid-template-columns: 1fr;
+      }
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      .cta-banner {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body data-ss-page="home">
+  <div id="ss-header-mount"></div>
+
+  <main id="main-content" style="flex:1;">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="ss-container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="ss-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#176B50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+              <span data-i18n="hero_pill">Built for Rural Indian Households</span>
+            </span>
+            <h1 class="hero-title" data-i18n="hero_title">Your Money. Your Future. Your Sanchaya.</h1>
+            <p class="hero-desc" data-i18n="hero_desc">Making financial knowledge simple and accessible for every rural household.</p>
+            <div class="hero-actions">
+              <a href="#features" class="ss-btn ss-btn-primary" data-i18n="hero_btn_primary">Get Started</a>
+              <a href="/SchemeFinder%20%26%20SpamDetector/index.html#schemes" class="ss-btn ss-btn-secondary" data-i18n="hero_btn_schemes">Find Schemes</a>
+              <button type="button" id="hero-install-btn" class="ss-btn ss-btn-soft" hidden data-i18n="hero_install">Install Offline App</button>
+            </div>
+          </div>
+
+          <div class="hero-art-card">
+            <img src="/assets/img/hero-rural-family.svg" alt="Warm illustration of a rural household planning savings with a clay savings jar and smartphone" width="640" height="480">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Household Snapshot Strip -->
+    <section class="snapshot-section" aria-labelledby="snapshot-heading">
+      <div class="ss-container">
+        <div class="snapshot-header">
+          <h2 id="snapshot-heading" class="snapshot-title" data-i18n="snap_title">Your Household Snapshot</h2>
+          <span id="snap-sync-status" class="snapshot-sub" data-i18n="snap_local">Saved safely on this device</span>
+        </div>
+        <div class="snapshot-grid">
+          <a href="/savings-jar/index.html" class="snap-card">
+            <span class="snap-label" data-i18n="snap_savings_label">Goal Savings Jar</span>
+            <strong id="snap-savings-val" class="snap-value ss-tabular">₹0</strong>
+            <span id="snap-savings-meta" class="snap-meta">0 active goals</span>
+          </a>
+          <a href="/income%20and%20expense/index.html" class="snap-card">
+            <span class="snap-label" data-i18n="snap_planner_label">Seasonal Cash Flow</span>
+            <strong id="snap-planner-val" class="snap-value ss-tabular">₹0</strong>
+            <span id="snap-planner-meta" class="snap-meta">0 entries recorded</span>
+          </a>
+          <a href="/What-if%20Simulator/frontend/emergency_simulator.html" class="snap-card">
+            <span class="snap-label" data-i18n="snap_sim_label">Emergency Readiness</span>
+            <strong id="snap-sim-val" class="snap-value ss-tabular">—</strong>
+            <span id="snap-sim-meta" class="snap-meta">Run a stress test</span>
+          </a>
+          <a href="/SchemeFinder%20%26%20SpamDetector/index.html#schemes" class="snap-card">
+            <span class="snap-label" data-i18n="snap_schemes_label">Saved Schemes &amp; Terms</span>
+            <strong id="snap-schemes-val" class="snap-value ss-tabular">0</strong>
+            <span id="snap-schemes-meta" class="snap-meta">0 terms learned</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Six Independent Modules -->
+    <section id="features" class="features-section">
+      <div class="ss-container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="features_eyebrow">Our Features</span>
+          <h2 class="section-title" data-i18n="features_title">Practical Tools for Everyday Financial Confidence</h2>
+          <p class="section-desc" data-i18n="features_subtitle">Six focused tools designed to work smoothly on any smartphone, helping your family save, plan, and stay protected.</p>
+        </div>
+
+        <div class="features-grid">
+          <!-- 1. Scheme Finder -->
+          <article class="feat-card">
+            <div>
+              <div class="feat-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 21h18M4 10h16M12 3l9 7H3zM6 10v8M10 10v8M14 10v8M18 10v8"/>
+                </svg>
+              </div>
+              <h3 data-i18n="feat1_title">Government Scheme Finder</h3>
+              <p data-i18n="feat1_desc">Discover schemes based on age, income and occupation.</p>
+            </div>
+            <div class="feat-actions">
+              <a href="/SchemeFinder%20%26%20SpamDetector/index.html#schemes" class="ss-btn ss-btn-soft">
+                <span data-i18n="btn_explore">Explore</span> →
+              </a>
+            </div>
+          </article>
+
+          <!-- 2. Spam & Fraud Detector -->
+          <article class="feat-card">
+            <div>
+              <div class="feat-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="M9 12l2 2 4-4"/>
+                </svg>
+              </div>
+              <h3 data-i18n="feat2_title">Spam &amp; Fraud Detector</h3>
+              <p data-i18n="feat2_desc">Identify suspicious messages, links and potential digital scams.</p>
+            </div>
+            <div class="feat-actions">
+              <a href="/SchemeFinder%20%26%20SpamDetector/index.html#scam" class="ss-btn ss-btn-soft">
+                <span data-i18n="btn_explore">Explore</span> →
+              </a>
+            </div>
+          </article>
+
+          <!-- 3. Goal Savings Jar -->
+          <article class="feat-card">
+            <div>
+              <div class="feat-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/>
+                  <circle cx="16" cy="11" r="1" fill="currentColor"/>
+                </svg>
+              </div>
+              <h3 data-i18n="feat3_title">Goal Savings Jar</h3>
+              <p data-i18n="feat3_desc">Set savings goals, record contributions and track progress.</p>
+            </div>
+            <div class="feat-actions">
+              <a href="/savings-jar/index.html" class="ss-btn ss-btn-soft">
+                <span data-i18n="btn_explore">Explore</span> →
+              </a>
+            </div>
+          </article>
+
+          <!-- 4. What-if Emergency Simulator -->
+          <article class="feat-card">
+            <div>
+              <div class="feat-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="M12 8v4M12 16h.01"/>
+                </svg>
+              </div>
+              <h3 data-i18n="feat4_title">What-if Emergency Simulator</h3>
+              <p data-i18n="feat4_desc">Stress-test crop failure, medical bills, and unexpected expenses to see shortfalls and recovery steps.</p>
+            </div>
+            <div class="feat-actions">
+              <a href="/What-if%20Simulator/frontend/emergency_simulator.html" class="ss-btn ss-btn-soft">
+                <span data-i18n="btn_explore">Explore</span> →
+              </a>
+            </div>
+          </article>
+
+          <!-- 5. Seasonal Income & Expense Planner -->
+          <article class="feat-card">
+            <div>
+              <div class="feat-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="2" width="16" height="20" rx="2"/>
+                  <path d="M8 14v4M12 10v8M16 7v11"/>
+                </svg>
+              </div>
+              <h3 data-i18n="feat5_planner_title">Seasonal Income &amp; Expense Planner</h3>
+              <p data-i18n="feat5_planner_desc">Track monthly income and spending, view expense categories, and plan harvest buffers for lean months.</p>
+            </div>
+            <div class="feat-actions">
+              <a href="/income%20and%20expense/index.html" class="ss-btn ss-btn-soft">
+                <span data-i18n="btn_explore">Explore</span> →
+              </a>
+            </div>
+          </article>
+
+          <!-- 6. Finance Explained -->
+          <article class="feat-card">
+            <div>
+              <div class="feat-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                </svg>
+              </div>
+              <h3 data-i18n="feat5_title">Finance Explained</h3>
+              <p data-i18n="feat5_desc">Learn about savings, loans, interest, insurance and banking through simple explanations with English and Kannada audio.</p>
+            </div>
+            <div class="feat-actions">
+              <a href="/Finance_explained/finance_explained_home.html" class="ss-btn ss-btn-soft">
+                <span data-i18n="btn_explore">Explore</span> →
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Sanchaya Smart -->
+    <section id="why-us" class="why-section">
+      <div class="ss-container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="why_eyebrow">Built With Purpose</span>
+          <h2 class="section-title" data-i18n="why_title">Why Sanchaya Smart?</h2>
+        </div>
+        <div class="why-grid">
+          <div class="why-card">
+            <h3 data-i18n="why1_title">Simple Financial Learning</h3>
+            <p data-i18n="why1_desc">Step-by-step lessons using everyday examples—no complex banking jargon.</p>
+          </div>
+          <div class="why-card">
+            <h3 data-i18n="why2_title">Rural-Friendly Design</h3>
+            <p data-i18n="why2_desc">Large tap targets, high-contrast text, and uncluttered mobile screens.</p>
+          </div>
+          <div class="why-card">
+            <h3 data-i18n="why3_title">English &amp; Kannada</h3>
+            <p data-i18n="why3_desc">Switch seamlessly between English and Kannada across every module.</p>
+          </div>
+          <div class="why-card">
+            <h3 data-i18n="why4_title">Offline-Ready PWA</h3>
+            <p data-i18n="why4_desc">Install to your phone and keep goals, planners, and lessons accessible offline.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-section">
+      <div class="ss-container">
+        <div class="cta-banner">
+          <div class="cta-copy">
+            <h2 data-i18n="cta_title">Take Your First Step Towards Financial Confidence</h2>
+            <p data-i18n="cta_desc">Start exploring schemes, protecting your family from digital scams, and building steady household savings today.</p>
+          </div>
+          <a href="/savings-jar/index.html" class="ss-btn ss-btn-primary" data-i18n="cta_btn">Open Savings Jar</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="ss-footer-mount"></div>
+
+  <script src="/assets/js/sanchaya-shell.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const COPY = {
+        en: {
+          hero_pill: 'Built for Rural Indian Households',
+          hero_title: 'Your Money. Your Future. Your Sanchaya.',
+          hero_desc: 'Making financial knowledge simple and accessible for every rural household.',
+          hero_btn_primary: 'Get Started',
+          hero_btn_schemes: 'Find Schemes',
+          hero_install: 'Install Offline App',
+          snap_title: 'Your Household Snapshot',
+          snap_local: 'Saved safely on this device',
+          snap_synced: 'Connected to local database',
+          snap_savings_label: 'Goal Savings Jar',
+          snap_planner_label: 'Seasonal Cash Flow',
+          snap_sim_label: 'Emergency Readiness',
+          snap_schemes_label: 'Saved Schemes',
+          features_eyebrow: 'Our Features',
+          features_title: 'Practical Tools for Everyday Financial Confidence',
+          features_subtitle: 'Six focused tools designed to work smoothly on any smartphone, helping your family save, plan, and stay protected.',
+          feat1_title: 'Government Scheme Finder',
+          feat1_desc: 'Discover schemes based on age, income and occupation.',
+          feat2_title: 'Spam & Fraud Detector',
+          feat2_desc: 'Identify suspicious messages, links and potential digital scams.',
+          feat3_title: 'Goal Savings Jar',
+          feat3_desc: 'Set savings goals, record contributions and track progress.',
+          feat4_title: 'What-if Emergency Simulator',
+          feat4_desc: 'Stress-test crop failure, medical bills, and unexpected expenses to see shortfalls and recovery steps.',
+          feat5_planner_title: 'Seasonal Income & Expense Planner',
+          feat5_planner_desc: 'Track monthly income and spending, view expense categories, and plan harvest buffers for lean months.',
+          feat5_title: 'Finance Explained',
+          feat5_desc: 'Learn about savings, loans, interest, insurance and banking through simple explanations with English and Kannada audio.',
+          btn_explore: 'Explore',
+          why_eyebrow: 'Built With Purpose',
+          why_title: 'Why Sanchaya Smart?',
+          why1_title: 'Simple Financial Learning',
+          why1_desc: 'Step-by-step lessons using everyday examples—no complex banking jargon.',
+          why2_title: 'Rural-Friendly Design',
+          why2_desc: 'Large tap targets, high-contrast text, and uncluttered mobile screens.',
+          why3_title: 'English & Kannada',
+          why3_desc: 'Switch seamlessly between English and Kannada across every module.',
+          why4_title: 'Offline-Ready PWA',
+          why4_desc: 'Install to your phone and keep goals, planners, and lessons accessible offline.',
+          cta_title: 'Take Your First Step Towards Financial Confidence',
+          cta_desc: 'Start exploring schemes, protecting your family from digital scams, and building steady household savings today.',
+          cta_btn: 'Open Savings Jar'
+        },
+        kn: {
+          hero_pill: 'ಗ್ರಾಮೀಣ ಭಾರತೀಯ ಕುಟುಂಬಗಳಿಗಾಗಿ',
+          hero_title: 'ನಿಮ್ಮ ಹಣ. ನಿಮ್ಮ ಭವಿಷ್ಯ. ನಿಮ್ಮ ಸಂಚಯ.',
+          hero_desc: 'ಪ್ರತಿ ಗ್ರಾಮೀಣ ಕುಟುಂಬಕ್ಕೂ ಹಣಕಾಸಿನ ಜ್ಞಾನವನ್ನು ಸರಳ ಮತ್ತು ಸುಲಭವಾಗಿ ತಲುಪಿಸುವುದು.',
+          hero_btn_primary: 'ಪ್ರಾರಂಭಿಸಿ',
+          hero_btn_schemes: 'ಯೋಜನೆ ಹುಡುಕಿ',
+          hero_install: 'ಆಫ್‌ಲೈನ್ ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್',
+          snap_title: 'ನಿಮ್ಮ ಕುಟುಂಬದ ಆರ್ಥಿಕ ಸಾರಾಂಶ',
+          snap_local: 'ಈ ಫೋನ್‌ನಲ್ಲಿ ಸುರಕ್ಷಿತವಾಗಿ ಉಳಿಸಲಾಗಿದೆ',
+          snap_synced: 'ಸರ್ವರ್ ಡೇಟಾಬೇಸ್‌ಗೆ ಸಂಪರ್ಕವಾಗಿದೆ',
+          snap_savings_label: 'ಗುರಿ ಉಳಿತಾಯ ಜಾರ್',
+          snap_planner_label: 'ಋತುಮಾನದ ನಗದು ಹರಿವು',
+          snap_sim_label: 'ತುರ್ತು ಸಿದ್ಧತೆ',
+          snap_schemes_label: 'ಉಳಿಸಿದ ಯೋಜನೆಗಳು',
+          features_eyebrow: 'ನಮ್ಮ ಸೇವೆಗಳು',
+          features_title: 'ದೈನಂದಿನ ಹಣಕಾಸು ಆತ್ಮವಿಶ್ವಾಸಕ್ಕಾಗಿ ಸರಳ ಸಾಧನಗಳು',
+          features_subtitle: 'ಯಾವುದೇ ಸ್ಮಾರ್ಟ್‌ಫೋನ್‌ನಲ್ಲಿ ಸುಲಭವಾಗಿ ಬಳಸಬಹುದಾದ ಆರು ಪ್ರಮುಖ ಸಾಧನಗಳು.',
+          feat1_title: 'ಸರ್ಕಾರಿ ಯೋಜನೆ ಹುಡುಕಾಟ',
+          feat1_desc: 'ವಯಸ್ಸು, ಆದಾಯ ಮತ್ತು ವೃತ್ತಿಗೆ ಅನುಗುಣವಾಗಿ ಸರ್ಕಾರಿ ಯೋಜನೆಗಳನ್ನು ತಿಳಿಯಿರಿ.',
+          feat2_title: 'ಸ್ಪ್ಯಾಮ್ ಮತ್ತು ವಂಚನೆ ಪತ್ತೆ',
+          feat2_desc: 'ಅನುಮಾನಾಸ್ಪದ ಸಂದೇಶಗಳು, ಲಿಂಕ್‌ಗಳು ಮತ್ತು ಡಿಜಿಟಲ್ ವಂಚನೆಗಳನ್ನು ಗುರುತಿಸಿ.',
+          feat3_title: 'ಗುರಿ ಉಳಿತಾಯ ಜಾರ್',
+          feat3_desc: 'ಉಳಿತಾಯದ ಗುರಿಗಳನ್ನು ನಿಗದಿಪಡಿಸಿ, ಹಣವನ್ನು ದಾಖಲಿಸಿ ಮತ್ತು ಪ್ರಗತಿಯನ್ನು ಗಮನಿಸಿ.',
+          feat4_title: 'ತುರ್ತು ಪರಿಸ್ಥಿತಿ ಸಿಮ್ಯುಲೇಟರ್',
+          feat4_desc: 'ಬೆಳೆ ಹಾನಿ, ವೈದ್ಯಕೀಯ ವೆಚ್ಚ ಮತ್ತು ಅನಿರೀಕ್ಷಿತ ಖರ್ಚುಗಳಿಂದಾಗುವ ಕೊರತೆ ಹಾಗೂ ಪರಿಹಾರ ಕ್ರಮಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.',
+          feat5_planner_title: 'ಋತುಮಾನದ ಆದಾಯ ಮತ್ತು ಖರ್ಚು ಯೋಜಕ',
+          feat5_planner_desc: 'ಮಾಸಿಕ ಆದಾಯ-ಖರ್ಚು ದಾಖಲಿಸಿ, ಖರ್ಚಿನ ವರ್ಗಗಳನ್ನು ನೋಡಿ ಮತ್ತು ಕಡಿಮೆ ಆದಾಯದ ತಿಂಗಳುಗಳಿಗೆ ಉಳಿತಾಯ ಯೋಜಿಸಿ.',
+          feat5_title: 'ಹಣಕಾಸು ಸರಳ ವಿವರಣೆ',
+          feat5_desc: 'ಉಳಿತಾಯ, ಸಾಲ, ಬಡ್ಡಿ, ವಿಮೆ ಮತ್ತು ಬ್ಯಾಂಕಿಂಗ್ ಬಗ್ಗೆ ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಕನ್ನಡ ಆಡಿಯೋದೊಂದಿಗೆ ಕಲಿಯಿರಿ.',
+          btn_explore: 'ವೀಕ್ಷಿಸಿ',
+          why_eyebrow: 'ನಮ್ಮ ವಿಶೇಷತೆ',
+          why_title: 'ಸಂಚಯ ಸ್ಮಾರ್ಟ್ ಏಕೆ?',
+          why1_title: 'ಸರಳ ಹಣಕಾಸು ಕಲಿಕೆ',
+          why1_desc: 'ದೈನಂದಿನ ಉದಾಹರಣೆಗಳೊಂದಿಗೆ ಹಂತ-ಹಂತದ ಸರಳ ಪಾಠಗಳು.',
+          why2_title: 'ಗ್ರಾಮೀಣ ಸ್ನೇಹಿ ವಿನ್ಯಾಸ',
+          why2_desc: 'ದೊಡ್ಡ ಬಟನ್‌ಗಳು ಮತ್ತು ಸ್ಪಷ್ಟ ಅಕ್ಷರಗಳೊಂದಿಗೆ ಸುಲಭ ಬಳಕೆ.',
+          why3_title: 'ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಕನ್ನಡ',
+          why3_desc: 'ಎಲ್ಲಾ ವಿಭಾಗಗಳಲ್ಲೂ ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಕನ್ನಡದಲ್ಲಿ ಸುಲಭವಾಗಿ ಓದಿ.',
+          why4_title: 'ಆಫ್‌ಲೈನ್ PWA ಆ್ಯಪ್',
+          why4_desc: 'ಫೋನ್‌ನಲ್ಲಿ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆಯೂ ಬಳಸಿ.',
+          cta_title: 'ಆರ್ಥಿಕ ಆತ್ಮವಿಶ್ವಾಸದತ್ತ ನಿಮ್ಮ ಮೊದಲ ಹೆಜ್ಜೆ ಇಡಿ',
+          cta_desc: 'ಇಂದೇ ಸರ್ಕಾರಿ ಯೋಜನೆಗಳನ್ನು ತಿಳಿಯಿರಿ, ವಂಚನೆಗಳಿಂದ ಸುರಕ್ಷಿತವಾಗಿರಿ ಮತ್ತು ಉಳಿತಾಯವನ್ನು ಪ್ರಾರಂಭಿಸಿ.',
+          cta_btn: 'ಉಳಿತಾಯ ಜಾರ್ ತೆರೆಯಿರಿ'
+        }
+      };
+
+      let backendHealth = null;
+
+      function applyLang(lang) {
+        const d = COPY[lang] || COPY.en;
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          const k = el.getAttribute('data-i18n');
+          if (d[k]) el.textContent = d[k];
+        });
+        renderSnapshot(lang);
+      }
+
+      function renderSnapshot(lang) {
+        const kn = lang === 'kn';
+        const fmt = window.SanchayaShell.formatINR;
+        const snap = window.SanchayaShell.getSnapshot();
+
+        document.getElementById('snap-savings-val').textContent = fmt(snap.totalSaved);
+        document.getElementById('snap-savings-meta').textContent = kn
+          ? snap.goalCount + ' ಗುರಿಗಳು · ' + snap.completedGoals + ' ಪೂರ್ಣ'
+          : snap.goalCount + ' goal' + (snap.goalCount === 1 ? '' : 's') + ' · ' + snap.completedGoals + ' completed';
+
+        const netText = (snap.plannerNet > 0 ? '+' : '') + fmt(snap.plannerNet);
+        document.getElementById('snap-planner-val').textContent = snap.plannerTxCount > 0 ? netText : '₹0';
+        document.getElementById('snap-planner-meta').textContent = kn
+          ? snap.plannerTxCount + ' ದಾಖಲೆಗಳು'
+          : snap.plannerTxCount + ' recorded entr' + (snap.plannerTxCount === 1 ? 'y' : 'ies');
+
+        if (snap.lastSimulation && snap.lastSimulation.results) {
+          const status = snap.lastSimulation.results.status;
+          const mapEn = { covered: 'Covered', manageable: 'Manageable', critical: 'Critical' };
+          const mapKn = { covered: 'ಸುರಕ್ಷಿತ', manageable: 'ನಿಭಾಯಿಸಬಹುದು', critical: 'ತೀವ್ರ ಕೊರತೆ' };
+          document.getElementById('snap-sim-val').textContent = (kn ? mapKn : mapEn)[status] || '—';
+          document.getElementById('snap-sim-meta').textContent = kn
+            ? snap.simulationCount + ' ಉಳಿಸಿದ ಸಿಮ್ಯುಲೇಶನ್‌ಗಳು'
+            : snap.simulationCount + ' saved scenario' + (snap.simulationCount === 1 ? '' : 's');
+        } else {
+          document.getElementById('snap-sim-val').textContent = '—';
+          document.getElementById('snap-sim-meta').textContent = kn ? 'ಒಮ್ಮೆ ಪರೀಕ್ಷಿಸಿ' : 'Run a stress test';
+        }
+
+        document.getElementById('snap-schemes-val').textContent = String(snap.savedSchemeCount);
+        document.getElementById('snap-schemes-meta').textContent = kn
+          ? snap.learnedTermCount + ' / 13 ಪದಗಳನ್ನು ಕಲಿತಿದ್ದೀರಿ'
+          : snap.learnedTermCount + ' / 13 terms learned';
+
+        const syncEl = document.getElementById('snap-sync-status');
+        if (syncEl) {
+          syncEl.textContent = backendHealth ? COPY[lang].snap_synced : COPY[lang].snap_local;
+        }
+      }
+
+      function checkHealth() {
+        fetch('/api/health').then(function (r) {
+          return r.ok ? r.json() : null;
+        }).then(function (data) {
+          backendHealth = data;
+          renderSnapshot(window.SanchayaShell.getLang());
+        }).catch(function () {
+          backendHealth = null;
+        });
+      }
+
+      window.addEventListener('sanchaya:langchange', function (e) {
+        applyLang(e.detail.lang);
+      });
+      window.addEventListener('sanchaya:online', checkHealth);
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        const btn = document.getElementById('hero-install-btn');
+        if (btn) {
+          btn.hidden = false;
+          btn.onclick = function () {
+            e.prompt();
+            btn.hidden = true;
+          };
+        }
+      });
+
+      document.addEventListener('DOMContentLoaded', function () {
+        applyLang(window.SanchayaShell.getLang());
+        checkHealth();
+      });
+    })();
+  </script>
+</body>
+</html>

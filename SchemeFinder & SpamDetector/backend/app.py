@@ -1,28 +1,19 @@
+"""
+Legacy backend entry point inside `SchemeFinder & SpamDetector/backend/`.
 
-from flask import Flask, jsonify
-from flask_cors import CORS
+Delegates directly to the unified root `app.py` so running either entry point
+exposes all Sanchaya Smart modules, APIs, and the PWA on a single server.
+"""
 
-app = Flask(__name__)
+from pathlib import Path
+import sys
 
-# Allow the frontend to communicate with the backend
-CORS(app)
+ROOT_DIR = Path(__file__).resolve().parents[2]
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 
-
-@app.route("/")
-def home():
-    return jsonify({
-        "message": "Welcome to Sanchaya Smart Backend!",
-        "status": "Running"
-    })
-
-
-@app.route("/api/health")
-def health_check():
-    return jsonify({
-        "status": "healthy",
-        "application": "Sanchaya Smart"
-    })
+from app import app  # noqa: E402, F401
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="127.0.0.1", port=5000, debug=False)

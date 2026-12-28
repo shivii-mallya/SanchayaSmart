@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Sanchaya Smart icon">
+  <rect width="512" height="512" rx="112" fill="#176B50"/>
+  <circle cx="256" cy="256" r="184" fill="#173A32" fill-opacity="0.35"/>
+  <path d="M256 106C191 106 144 152 144 210C144 244 160 274 184 292V326C184 348 202 366 224 366H288C310 366 328 348 328 326V292C352 274 368 244 368 210C368 152 321 106 256 106Z" fill="#F7F6EF" stroke="#DDEBDD" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M206 408H306" stroke="#F7F6EF" stroke-width="24" stroke-linecap="round"/>
+  <path d="M256 176V268M218 214H294" stroke="#176B50" stroke-width="26" stroke-linecap="round"/>
+  <circle cx="348" cy="148" r="32" fill="#DDEBDD"/>
+  <path d="M335 148L345 158L364 137" fill="none" stroke="#176B50" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

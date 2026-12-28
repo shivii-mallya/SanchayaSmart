@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offline — Sanchaya Smart</title>
+  <meta name="theme-color" content="#176B50">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/css/sanchaya.css">
+  <style>
+    .offline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+      text-align: left;
+    }
+    .offline-link-card {
+      background: var(--ss-light-sage);
+      border: 1px solid var(--ss-border);
+      border-radius: var(--ss-radius);
+      padding: 14px;
+      text-decoration: none;
+      color: var(--ss-deep-forest);
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .offline-link-card:hover {
+      background: var(--ss-soft-sage);
+    }
+  </style>
+</head>
+<body data-ss-page="home">
+  <div id="ss-header-mount"></div>
+  <main id="main-content" class="ss-container-narrow" style="padding:48px 20px;flex:1;">
+    <section class="ss-card" style="text-align:center;">
+      <div style="width:64px;height:64px;border-radius:50%;background:var(--ss-warn-bg);color:var(--ss-warn);display:inline-flex;align-items:center;justify-content:center;margin-bottom:14px;">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M1 1l22 22"/>
+          <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/>
+          <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/>
+          <path d="M10.71 5.05A16 16 0 0 1 22.58 9"/>
+          <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/>
+          <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+          <line x1="12" y1="20" x2="12.01" y2="20"/>
+        </svg>
+      </div>
+      <h1 style="font-family:var(--ss-font-display);margin:0 0 8px;">You are currently offline</h1>
+      <p style="color:var(--ss-muted);margin:0 0 6px;">ನೀವು ಪ್ರಸ್ತುತ ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿದ್ದೀರಿ. ಚಿಂತಿಸಬೇಡಿ — ನಿಮ್ಮ ಎಲ್ಲಾ ಉಳಿಸಿದ ಮಾಹಿತಿ ಸುರಕ್ಷಿತವಾಗಿದೆ.</p>
+      <p style="color:var(--ss-muted);font-size:0.92rem;margin:0;">All core Sanchaya Smart tools work offline using data saved on your device:</p>
+
+      <div class="offline-grid">
+        <a href="/index.html" class="offline-link-card">Dashboard <span>ಮುಖಪುಟ</span></a>
+        <a href="/SchemeFinder%20%26%20SpamDetector/index.html#schemes" class="offline-link-card">Scheme Finder <span>ಯೋಜನೆ ಹುಡುಕಾಟ</span></a>
+        <a href="/SchemeFinder%20%26%20SpamDetector/index.html#scam" class="offline-link-card">Spam Detector <span>ವಂಚನೆ ಪತ್ತೆ</span></a>
+        <a href="/savings-jar/index.html" class="offline-link-card">Goal Savings Jar <span>ಉಳಿತಾಯ ಜಾರ್</span></a>
+        <a href="/What-if%20Simulator/frontend/emergency_simulator.html" class="offline-link-card">What-if Simulator <span>ತುರ್ತು ಸಿಮ್ಯುಲೇಟರ್</span></a>
+        <a href="/income%20and%20expense/index.html" class="offline-link-card">Seasonal Planner <span>ಋತುಮಾನ ಯೋಜಕ</span></a>
+        <a href="/Finance_explained/finance_explained_home.html" class="offline-link-card">Finance Explained <span>ಹಣಕಾಸು ವಿವರಣೆ</span></a>
+      </div>
+
+      <button type="button" class="ss-btn ss-btn-primary" style="margin-top:22px;" onclick="window.location.reload()">Try Again / ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</button>
+    </section>
+  </main>
+  <div id="ss-footer-mount"></div>
+  <script src="/assets/js/sanchaya-shell.js"></script>
+</body>
+</html>

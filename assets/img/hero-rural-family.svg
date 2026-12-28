@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Illustration of a rural Indian household planning savings together with a smartphone">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DDEBDD"/>
+      <stop offset="100%" stop-color="#F7F6EF"/>
+    </linearGradient>
+    <linearGradient id="field1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#176B50" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#486457" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" rx="28" fill="url(#sky)"/>
+  <!-- Warm sun -->
+  <circle cx="515" cy="96" r="52" fill="#F6DFB0"/>
+  <circle cx="515" cy="96" r="36" fill="#F0C775"/>
+  <!-- Soft clouds -->
+  <g fill="#FFFFFF" opacity="0.88">
+    <ellipse cx="145" cy="88" rx="46" ry="18"/>
+    <ellipse cx="176" cy="78" rx="28" ry="16"/>
+    <ellipse cx="340" cy="68" rx="38" ry="14"/>
+  </g>
+  <!-- Distant hills & fields -->
+  <path d="M0 295 Q160 220 320 278 T640 250 L640 480 L0 480 Z" fill="#C9E0CC"/>
+  <path d="M0 325 Q200 280 400 322 T640 295 L640 480 L0 480 Z" fill="url(#field1)"/>
+  <path d="M0 370 Q180 336 360 365 T640 345 L640 480 L0 480 Z" fill="#176B50" fill-opacity="0.14"/>
+  <!-- Rural home -->
+  <g transform="translate(62,216)">
+    <rect x="18" y="54" width="128" height="84" rx="6" fill="#FFFFFF" stroke="#BEC9C2" stroke-width="2"/>
+    <path d="M2 58 L82 8 L162 58 Z" fill="#B85C38"/>
+    <path d="M8 58 L82 14 L156 58" fill="none" stroke="#85412D" stroke-width="3"/>
+    <rect x="64" y="88" width="36" height="50" rx="4" fill="#173A32"/>
+    <rect x="32" y="76" width="22" height="22" rx="3" fill="#DDEBDD" stroke="#486457" stroke-width="1.5"/>
+    <rect x="110" y="76" width="22" height="22" rx="3" fill="#DDEBDD" stroke="#486457" stroke-width="1.5"/>
+    <!-- Tree -->
+    <rect x="172" y="78" width="12" height="60" rx="4" fill="#6D4C3D"/>
+    <circle cx="178" cy="60" r="30" fill="#176B50"/>
+    <circle cx="158" cy="70" r="20" fill="#2A8566"/>
+    <circle cx="198" cy="68" r="18" fill="#173A32"/>
+  </g>
+  <!-- Terracotta Savings Jar -->
+  <g transform="translate(278,195)">
+    <ellipse cx="76" cy="212" rx="64" ry="12" fill="#173A32" fill-opacity="0.12"/>
+    <path d="M48 26 L104 26 L110 52 C138 68 144 96 134 146 C126 184 106 202 76 202 C46 202 26 184 18 146 C8 96 14 68 42 52 Z" fill="#B85C38" stroke="#85412D" stroke-width="4"/>
+    <rect x="44" y="18" width="64" height="16" rx="5" fill="#D68B5B" stroke="#85412D" stroke-width="3"/>
+    <path d="M24 114 Q76 132 128 114" fill="none" stroke="#F3D6A5" stroke-width="5"/>
+    <path d="M22 146 Q76 164 130 146" fill="none" stroke="#F3D6A5" stroke-width="5"/>
+    <!-- Rupee emblem -->
+    <circle cx="76" cy="96" r="22" fill="#F7F6EF" stroke="#85412D" stroke-width="2.5"/>
+    <text x="76" y="105" text-anchor="middle" font-family="Poppins, sans-serif" font-size="26" font-weight="700" fill="#176B50">₹</text>
+    <!-- Rising sprout from jar -->
+    <path d="M76 18 L76 -18" stroke="#176B50" stroke-width="5" stroke-linecap="round"/>
+    <path d="M76 -2 C54 -4 44 -20 44 -34 C60 -34 74 -20 76 -2 Z" fill="#176B50"/>
+    <path d="M76 -8 C98 -10 108 -26 108 -40 C92 -40 78 -26 76 -8 Z" fill="#2A8566"/>
+  </g>
+  <!-- Smartphone showing Sanchaya dashboard card -->
+  <g transform="translate(454,196)">
+    <rect x="0" y="0" width="128" height="222" rx="22" fill="#173A32"/>
+    <rect x="8" y="16" width="112" height="190" rx="14" fill="#F7F6EF"/>
+    <rect x="46" y="7" width="36" height="5" rx="2.5" fill="#486457"/>
+    <!-- App Header -->
+    <rect x="16" y="26" width="96" height="24" rx="7" fill="#176B50"/>
+    <text x="64" y="42" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">Sanchaya Smart</text>
+    <!-- App Metric Card -->
+    <rect x="16" y="58" width="96" height="44" rx="9" fill="#FFFFFF" stroke="#BEC9C2" stroke-width="1"/>
+    <text x="24" y="74" font-family="Inter, sans-serif" font-size="8" fill="#3F4944">Savings Goal</text>
+    <text x="24" y="88" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#176B50">₹25,000</text>
+    <rect x="24" y="93" width="80" height="5" rx="2.5" fill="#DDEBDD"/>
+    <rect x="24" y="93" width="58" height="5" rx="2.5" fill="#176B50"/>
+    <!-- Mini Chart Card -->
+    <rect x="16" y="110" width="96" height="48" rx="9" fill="#E8EFE8"/>
+    <rect x="26" y="138" width="10" height="14" rx="2" fill="#176B50"/>
+    <rect x="42" y="128" width="10" height="24" rx="2" fill="#176B50"/>
+    <rect x="58" y="134" width="10" height="18" rx="2" fill="#B85C38"/>
+    <rect x="74" y="120" width="10" height="32" rx="2" fill="#176B50"/>
+    <rect x="90" y="126" width="10" height="26" rx="2" fill="#2A8566"/>
+    <!-- Verified pill -->
+    <rect x="16" y="166" width="96" height="28" rx="14" fill="#DDEBDD" stroke="#176B50" stroke-width="1"/>
+    <circle cx="32" cy="180" r="8" fill="#176B50"/>
+    <path d="M28 180L31 183L36 177" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+    <text x="46" y="183" font-family="Inter, sans-serif" font-size="8.5" font-weight="600" fill="#173A32">Protected</text>
+  </g>
+  <!-- Floating coins -->
+  <g fill="#F0C775" stroke="#B8822A" stroke-width="2">
+    <circle cx="240" cy="188" r="14"/>
+    <circle cx="395" cy="166" r="12"/>
+    <circle cx="426" cy="212" r="10"/>
+  </g>
+  <g font-family="Poppins, sans-serif" font-weight="700" fill="#6B470D" text-anchor="middle">
+    <text x="240" y="193" font-size="13">₹</text>
+    <text x="395" y="170" font-size="11">₹</text>
+  </g>
+  <!-- Bottom foreground ribbon -->
+  <path d="M0 436 Q180 412 360 432 T640 424 L640 480 L0 480 Z" fill="#173A32" fill-opacity="0.1"/>
+</svg>

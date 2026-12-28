@@ -1,0 +1,308 @@
+/* ============================================================================
+ * Finance Explained — Self-contained Offline Styles (Sanchaya Smart Palette)
+ * ============================================================================ */
+
+.fe-page {
+  max-width: 780px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  flex: 1;
+}
+
+.fe-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.fe-heading-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fe-eyebrow {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ss-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.fe-title {
+  font-family: var(--ss-font-display);
+  font-size: clamp(1.65rem, 3.2vw, 2.2rem);
+  line-height: 1.2;
+  color: var(--ss-deep-forest);
+  margin: 0;
+}
+
+.fe-subtitle {
+  font-size: 0.98rem;
+  color: var(--ss-muted);
+  margin: 0;
+}
+
+.fe-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.fe-section-head h2 {
+  font-family: var(--ss-font-display);
+  font-size: 1.15rem;
+  color: var(--ss-deep-forest);
+  margin: 0;
+}
+
+.fe-hint {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ss-muted);
+}
+
+.fe-search {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--ss-border);
+  background: var(--ss-surface);
+  color: var(--ss-deep-forest);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.fe-search:focus {
+  outline: none;
+  border-color: var(--ss-primary);
+  box-shadow: 0 0 0 3px rgba(23, 107, 80, 0.14);
+}
+
+.fe-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fe-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 8px 15px;
+  border-radius: 9999px;
+  background: var(--ss-surface);
+  color: var(--ss-deep-forest);
+  border: 1px solid var(--ss-border);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.fe-chip:hover {
+  background: var(--ss-light-sage);
+}
+
+.fe-chip.featured {
+  background: var(--ss-soft-sage);
+}
+
+.fe-chip.active {
+  background: var(--ss-primary);
+  color: #FFFFFF;
+  border-color: var(--ss-primary);
+}
+
+.fe-chip svg {
+  width: 17px;
+  height: 17px;
+  color: var(--ss-primary);
+  flex-shrink: 0;
+}
+
+.fe-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fe-item-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: var(--ss-surface);
+  border: 1px solid var(--ss-border);
+  border-radius: 18px;
+  padding: 16px 18px;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--ss-shadow);
+  transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease;
+}
+
+.fe-item-card:hover {
+  background: var(--ss-light-sage);
+  border-color: var(--ss-primary);
+  transform: translateY(-1px);
+}
+
+.fe-item-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.fe-icon-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: var(--ss-soft-sage);
+  color: var(--ss-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.fe-item-title {
+  font-family: var(--ss-font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ss-deep-forest);
+  margin: 0 0 2px;
+}
+
+.fe-item-desc {
+  font-size: 0.9rem;
+  color: var(--ss-muted);
+  margin: 0;
+}
+
+.fe-chevron {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ss-light-sage);
+  color: var(--ss-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.fe-learned-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: var(--ss-safe-bg);
+  color: var(--ss-safe);
+  margin-left: 6px;
+}
+
+/* Explanation Cards */
+.fe-audio-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.fe-explain-card {
+  background: var(--ss-surface);
+  border: 1px solid var(--ss-border);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--ss-shadow);
+}
+
+.fe-explain-card.is-takeaway {
+  background: var(--ss-soft-sage);
+}
+
+.fe-explain-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fe-explain-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--ss-light-sage);
+  color: var(--ss-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.fe-explain-card.is-takeaway .fe-explain-icon {
+  background: var(--ss-primary);
+  color: #FFFFFF;
+}
+
+.fe-explain-head h2 {
+  font-family: var(--ss-font-display);
+  font-size: 1.08rem;
+  margin: 0;
+  color: var(--ss-deep-forest);
+}
+
+.fe-explain-card p {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ss-deep-forest);
+  margin: 0;
+}
+
+.fe-source-note {
+  font-size: 0.82rem;
+  color: var(--ss-muted);
+  background: var(--ss-light-sage);
+  border-radius: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--ss-border);
+}
+
+.fe-source-note a {
+  color: var(--ss-primary);
+  font-weight: 600;
+}
+
+.fe-progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: var(--ss-light-sage);
+  border: 1px solid var(--ss-border);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ss-deep-forest);
+}
+
+.fe-hidden {
+  display: none !important;
+}

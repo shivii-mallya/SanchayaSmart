@@ -1071,7 +1071,14 @@
     populateFilterCategories();
     populatePeriodDropdown();
     bindEvents();
-    applyLanguage('en');
+    const initialLang = (window.SanchayaShell && window.SanchayaShell.getLang()) || 'en';
+    applyLanguage(initialLang);
+    window.addEventListener('sanchaya:langchange', function (e) {
+      applyLanguage(e.detail.lang);
+    });
+    window.addEventListener('sanchaya:online', function () {
+      syncToServer();
+    });
     hydrateFromServer();
   }
 

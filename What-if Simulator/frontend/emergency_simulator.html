@@ -5,14 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>What-if Emergency Simulator | Sanchaya Smart</title>
   <meta name="description" content="Simulate crop failure, medical emergencies, and unexpected rural household expenses to plan savings buffers and budget adjustments." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#176B50" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg" />
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/assets/css/sanchaya.css" />
   <link rel="stylesheet" href="emergency_simulator.css" />
 </head>
-<body>
-  <!-- Header Banner (isolated — does NOT alter shared app navigation) -->
-  <header class="page-header">
+<body data-ss-page="simulator">
+  <div id="ss-header-mount"></div>
+
+  <!-- Module Intro Header -->
+  <section class="page-header" style="padding:20px 0;">
     <div class="container header-inner">
       <div class="brand-block">
         <div class="brand-icon" aria-hidden="true">
@@ -22,19 +26,19 @@
           </svg>
         </div>
         <div>
-          <p class="eyebrow">Sanchaya Smart · Rural Financial Resilience</p>
-          <h1>What-if Emergency Simulator</h1>
+          <p class="eyebrow" data-sim-i18n="eyebrow">Sanchaya Smart · Rural Financial Resilience</p>
+          <h1 data-sim-i18n="title">What-if Emergency Simulator</h1>
         </div>
       </div>
 
       <div class="header-meta">
         <span id="connection-badge" class="mode-badge mode-local" role="status" aria-live="polite" title="Automatically connects to /api/emergency-simulator when the Flask server is running">
           <span class="mode-dot" aria-hidden="true"></span>
-          
+          <span id="connection-text">Standalone Mode (Local)</span>
         </span>
       </div>
     </div>
-  </header>
+  </section>
 
   <main class="container main-content">
     <!-- Intro Strip -->
@@ -126,7 +130,7 @@
 
           <form id="simulator-form" novalidate>
             <!-- Core Household Snapshot -->
-            <div class="form-section-title">Household Financial Snapshot</div>
+            <div class="form-section-title" data-sim-i18n="snapshot_heading">Household Financial Snapshot</div>
             <div class="form-grid">
               <div class="form-group">
                 <label for="savings">Current Household Savings</label>
@@ -546,9 +550,11 @@
               <line x1="12" y1="8" x2="12.01" y2="8" />
             </svg>
             <p>
-              <strong>Plan ahead:</strong> Use the monthly target above inside <strong>Goal Savings Jar</strong> (Member 2)
-              and verify lean-harvest cash flows in <strong>Seasonal Income &amp; Expense Planner</strong> (Member 3).
+              <strong data-sim-i18n="plan_ahead">Plan ahead:</strong> <span data-sim-i18n="cross_note">Use the monthly target above inside Goal Savings Jar to build a dedicated emergency reserve.</span>
             </p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+            <a id="link-send-to-jar" href="/savings-jar/index.html" class="btn btn-secondary btn-sm" data-sim-i18n="btn_create_jar_goal">Create Emergency Goal in Savings Jar →</a>
           </div>
         </section>
       </div>
@@ -585,11 +591,7 @@
     </section>
   </main>
 
-  <footer class="page-footer">
-    <div class="container">
-      <p>Sanchaya Smart · Member 4 Module: What-if Emergency Simulator (Vanilla HTML/CSS/JS + Flask Blueprint Ready)</p>
-    </div>
-  </footer>
+  <div id="ss-footer-mount"></div>
 
   <!-- Edit Notes / Label Modal -->
   <div id="edit-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
@@ -616,6 +618,8 @@
     </div>
   </div>
 
+  <script src="/assets/js/sanchaya-shell.js"></script>
   <script src="emergency_simulator.js"></script>
+  <script src="sim-bridge.js"></script>
 </body>
 </html>

@@ -1,133 +1,158 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Savings Jar | Sanchaya Smart</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Goal Savings Jar — Sanchaya Smart</title>
+  <meta name="theme-color" content="#176B50">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/icon.svg">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/sanchaya.css">
+  <link rel="stylesheet" href="style.css">
 </head>
+<body data-ss-page="savings">
+  <div id="ss-header-mount"></div>
 
-<body>
+  <main id="main-content" class="jar-page">
+    <!-- Hero Heading & Animated Fill Jar -->
+    <section class="jar-hero">
+      <div class="jar-hero-copy">
+        <span class="ss-pill" id="sync-status-pill">Local Storage Ready</span>
+        <h1 data-i18n="title">My Goal Savings Jar</h1>
+        <p data-i18n="subtitle">Save little by little, achieve big dreams! Your goals survive refreshes and work offline.</p>
+      </div>
 
-<header class="site-header">
-    <a href="../Home_screen.html" class="brand">
-        Sanchaya Smart
-    </a>
-
-    <nav>
-        <a href="../Home_screen.html">Home</a>
-        <a href="../Home_screen.html#features">Our Features</a>
-    </nav>
-</header>
-
-<div class="container">
-
-    <h1>💰 My Savings Jar</h1>
-    <p>Save little by little, achieve big dreams!</p>
-
-    <!-- Savings Jar -->
-    <div class="jar">
-        <svg viewBox="0 0 140 160" width="130">
-            <path d="M48 15 L92 15 L96 35
-            C115 48 120 70 112 105
-            C105 135 90 145 70 145
-            C50 145 35 135 28 105
-            C20 70 25 48 44 35 Z"
-            fill="#B85C38" stroke="#85412D" stroke-width="3"/>
-
-            <path d="M45 15 L95 15 L95 27
-            L45 27 Z" fill="#D68B5B"
-            stroke="#85412D" stroke-width="2"/>
-
-            <path d="M31 75 Q70 90 109 75"
-            fill="none" stroke="#F3D6A5" stroke-width="4"/>
-
-            <path d="M29 100 Q70 115 111 100"
-            fill="none" stroke="#F3D6A5" stroke-width="4"/>
-
-            <path d="M45 48 Q70 60 95 48"
-            fill="none" stroke="#F3D6A5" stroke-width="3"/>
+      <div class="jar-visual" aria-label="Savings Jar fill level">
+        <svg viewBox="0 0 140 160" width="136" height="156" role="img" aria-label="Terracotta savings jar">
+          <defs>
+            <clipPath id="jar-clip">
+              <path d="M48 15 L92 15 L96 35 C115 48 120 70 112 105 C105 135 90 145 70 145 C50 145 35 135 28 105 C20 70 25 48 44 35 Z"/>
+            </clipPath>
+          </defs>
+          <!-- Jar base -->
+          <path d="M48 15 L92 15 L96 35 C115 48 120 70 112 105 C105 135 90 145 70 145 C50 145 35 135 28 105 C20 70 25 48 44 35 Z" fill="#F2E4D3" stroke="#85412D" stroke-width="3"/>
+          <!-- Dynamic fill level -->
+          <rect id="jar-fill-rect" x="0" y="145" width="140" height="0" fill="#176B50" fill-opacity="0.86" clip-path="url(#jar-clip)"/>
+          <!-- Terracotta decorative stripes -->
+          <path d="M31 75 Q70 90 109 75" fill="none" stroke="#B85C38" stroke-width="3.5" opacity="0.65"/>
+          <path d="M29 100 Q70 115 111 100" fill="none" stroke="#B85C38" stroke-width="3.5" opacity="0.65"/>
+          <!-- Jar Rim -->
+          <path d="M45 15 L95 15 L95 27 L45 27 Z" fill="#D68B5B" stroke="#85412D" stroke-width="2.5"/>
+          <!-- Progress percentage text -->
+          <text id="jar-pct-text" x="70" y="96" text-anchor="middle" font-family="Poppins, sans-serif" font-size="18" font-weight="700" fill="#173A32">0%</text>
         </svg>
-    </div>
+      </div>
+    </section>
 
-    <!-- Summary -->
-    <div class="summary">
+    <!-- Summary Cards -->
+    <section class="summary" aria-label="Savings Summary">
+      <div class="summary-card">
+        <span class="summary-label" data-i18n="total_savings">Total Savings</span>
+        <strong id="total" class="summary-val ss-tabular">₹0</strong>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label" data-i18n="total_goals">Total Goals</span>
+        <strong id="goalCount" class="summary-val ss-tabular">0</strong>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label" data-i18n="completed_goals">Completed Goals</span>
+        <strong id="completedGoals" class="summary-val ss-tabular">0</strong>
+      </div>
+    </section>
 
-        <div class="card">
-            <h3>Total Savings</h3>
-            <h2 id="total">₹0</h2>
-        </div>
+    <!-- Inline Form Message -->
+    <div id="jar-feedback" class="jar-feedback hidden" role="alert" aria-live="polite"></div>
 
-        <div class="card">
-            <h3>Total Goals</h3>
-            <h2 id="goalCount">0</h2>
-        </div>
+    <!-- Two-Column Actions -->
+    <div class="jar-grid">
+      <!-- Create Goal -->
+      <section class="jar-card">
+        <h2 data-i18n="create_heading">Create a Savings Goal</h2>
+        <form id="create-goal-form" novalidate>
+          <div class="field">
+            <label for="goalName" data-i18n="lbl_goal_name">Goal Name</label>
+            <input type="text" id="goalName" maxlength="80" placeholder="e.g., Emergency Fund or School Fees" required>
+          </div>
+          <div class="field">
+            <label for="goal" data-i18n="lbl_target">Target Amount (₹)</label>
+            <input type="number" id="goal" min="1" step="1" placeholder="e.g., 10000" required>
+          </div>
+          <div class="field">
+            <label for="goalDate" data-i18n="lbl_date">Target Date</label>
+            <input type="date" id="goalDate" required>
+          </div>
+          <button type="submit" class="jar-btn jar-btn-primary" data-i18n="btn_create_goal">Create Goal</button>
+        </form>
+      </section>
 
-        <div class="card">
-            <h3>Completed Goals</h3>
-            <h2 id="completedGoals">0</h2>
-        </div>
-
-    </div>
-
-    <!-- Create Goal -->
-    <div class="section">
-
-        <h2>🎯 Create a Savings Goal</h2>
-
-        <input type="text" id="goalName"
-        placeholder="Enter goal name">
-
-        <input type="number" id="goal"
-        placeholder="Enter target amount">
-
-        <label>Target Date</label>
-
-        <input type="date" id="goalDate">
-
-        <button onclick="setGoal()">Create Goal</button>
-
+      <!-- Add Contribution -->
+      <section class="jar-card">
+        <h2 data-i18n="add_heading">Add Savings Contribution</h2>
+        <form id="add-money-form" novalidate>
+          <div class="field">
+            <label for="goalSelect" data-i18n="lbl_select_goal">Select Savings Goal</label>
+            <select id="goalSelect" required>
+              <option value="">Select a savings goal</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="amount" data-i18n="lbl_amount">Amount to Save (₹)</label>
+            <input type="number" id="amount" min="1" step="1" placeholder="e.g., 500" required>
+          </div>
+          <div class="quick-amounts" aria-label="Quick amounts">
+            <button type="button" class="quick-chip" data-amt="100">+₹100</button>
+            <button type="button" class="quick-chip" data-amt="250">+₹250</button>
+            <button type="button" class="quick-chip" data-amt="500">+₹500</button>
+            <button type="button" class="quick-chip" data-amt="1000">+₹1,000</button>
+          </div>
+          <button type="submit" class="jar-btn jar-btn-primary" data-i18n="btn_add_money">Add Money</button>
+        </form>
+      </section>
     </div>
 
     <!-- My Goals -->
-    <div class="section">
-
-        <h2>My Savings Goals</h2>
-
-        <div id="goalsList">
-            <p>No savings goals yet. Create your first goal!</p>
-        </div>
-
-    </div>
-
-    <!-- Add Contribution -->
-    <div class="section">
-
-        <h2>💵 Add Savings</h2>
-
-        <select id="goalSelect">
-            <option value="">Select a savings goal</option>
-        </select>
-
-        <input type="number" id="amount"
-        placeholder="Enter amount to save">
-
-        <button onclick="addMoney()">Add Money</button>
-
-    </div>
+    <section class="jar-card">
+      <h2 data-i18n="my_goals_heading">My Savings Goals</h2>
+      <div id="goalsList" class="goals-grid"></div>
+    </section>
 
     <!-- Contribution History -->
-    <div class="section">
+    <section class="jar-card">
+      <h2 data-i18n="history_heading">Contribution History</h2>
+      <div id="history" class="history-list"></div>
+    </section>
+  </main>
 
-        <h2>📜 Contribution History</h2>
-
-        <div id="history">
-            <p>No contributions yet.</p>
+  <!-- Edit Goal Modal (replaces prompt()) -->
+  <div id="edit-goal-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="edit-goal-title">
+    <div class="modal-box">
+      <h3 id="edit-goal-title" data-i18n="edit_modal_title">Edit Savings Goal</h3>
+      <form id="edit-goal-form" novalidate>
+        <input type="hidden" id="edit-goal-id">
+        <div class="field">
+          <label for="edit-goal-name" data-i18n="lbl_goal_name">Goal Name</label>
+          <input type="text" id="edit-goal-name" maxlength="80" required>
         </div>
-
+        <div class="field">
+          <label for="edit-goal-target" data-i18n="lbl_target">Target Amount (₹)</label>
+          <input type="number" id="edit-goal-target" min="1" step="1" required>
+        </div>
+        <div class="field">
+          <label for="edit-goal-date" data-i18n="lbl_date">Target Date</label>
+          <input type="date" id="edit-goal-date" required>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancel-edit-modal" class="jar-btn jar-btn-secondary" data-i18n="btn_cancel">Cancel</button>
+          <button type="submit" class="jar-btn jar-btn-primary" data-i18n="btn_save">Save Changes</button>
+        </div>
+      </form>
     </div>
+  </div>
 
-</div>
+  <div id="ss-footer-mount"></div>
 
-<script src="script.js"></script>
-
+  <script src="/assets/js/sanchaya-shell.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

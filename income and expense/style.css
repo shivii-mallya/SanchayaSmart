@@ -28,7 +28,9 @@
   --alert-blue-text: #1E40AF;
 }
 
-* {
+.page-container *,
+.page-container *::before,
+.page-container *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
