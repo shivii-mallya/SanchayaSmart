@@ -1,0 +1,970 @@
+/* ---------- Base ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f9fc;
+    color: #172033;
+    line-height: 1.6;
+}
+
+/* ---------- Navigation ---------- */
+
+.navbar {
+    width: 100%;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    border-bottom: 1px solid #e6e9ef;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #172033;
+}
+
+.logo span {
+    color: #2563eb;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 28px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #4b5563;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.navbar a:hover {
+    color: #2563eb;
+}
+
+
+/* ---------- Hero ---------- */
+
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    padding: 80px 7%;
+    background: linear-gradient(135deg, #eef5ff 0%, #f8fbff 55%, #ffffff 100%);
+}
+
+.hero-content {
+    max-width: 760px;
+}
+
+.eyebrow {
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(44px, 6vw, 76px);
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 28px;
+}
+
+.hero h1 span {
+    display: block;
+    color: #2563eb;
+}
+
+.hero-description {
+    max-width: 650px;
+    font-size: 19px;
+    color: #5b6474;
+    margin-bottom: 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.primary-button,
+.secondary-button {
+    display: inline-block;
+    padding: 14px 24px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.primary-button {
+    background: #2563eb;
+    color: white;
+}
+
+.primary-button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.secondary-button {
+    background: white;
+    color: #2563eb;
+    border: 1px solid #cbd5e1;
+}
+
+.secondary-button:hover {
+    border-color: #2563eb;
+    transform: translateY(-2px);
+}
+
+
+/* ---------- Sections ---------- */
+
+.section {
+    padding: 100px 7%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section-heading {
+    max-width: 700px;
+    margin-bottom: 40px;
+}
+
+.section-heading h2 {
+    font-size: 42px;
+    line-height: 1.15;
+    margin-bottom: 15px;
+}
+
+.section-heading p:last-child {
+    color: #667085;
+    font-size: 17px;
+}
+
+
+/* ---------- Cards ---------- */
+
+.form-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    padding: 40px;
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.06);
+}
+
+
+/* ---------- Footer ---------- */
+
+footer {
+    text-align: center;
+    padding: 35px 20px;
+    background: #172033;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        padding: 16px 5%;
+    }
+
+    .navbar nav {
+        gap: 12px;
+    }
+
+    .navbar a {
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 600px;
+        padding: 60px 5%;
+    }
+
+    .hero h1 {
+        font-size: 46px;
+        letter-spacing: -1px;
+    }
+
+    .hero-description {
+        font-size: 17px;
+    }
+
+    .section {
+        padding: 70px 5%;
+    }
+
+    .section-heading h2 {
+        font-size: 34px;
+    }
+
+    .form-card {
+        padding: 25px;
+    }
+}
+/* ---------- App Views ---------- */
+
+.hidden {
+    display: none;
+}
+
+
+/* ---------- Navigation Buttons ---------- */
+
+.navbar .logo {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 12px;
+}
+
+.navbar nav button {
+    border: 1px solid #dbe5f5;
+    background: #f3f7ff;
+    cursor: pointer;
+    color: #2563eb;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 9px;
+    transition: 0.2s ease;
+}
+
+.navbar nav button:hover {
+    background: #2563eb;
+    color: white;
+    border-color: #2563eb;
+    transform: translateY(-1px);
+}
+
+/* ---------- Feature Cards ---------- */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.05);
+}
+
+.feature-number {
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: #667085;
+}
+
+
+/* ---------- Form Placeholder ---------- */
+
+.form-placeholder {
+    margin-top: 10px;
+    color: #667085;
+}
+
+
+/* ---------- Mobile Feature Cards ---------- */
+
+@media (max-width: 700px) {
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* ---------- Eligibility Form ---------- */
+
+.form-header {
+    margin-bottom: 30px;
+}
+
+.form-header h3 {
+    font-size: 25px;
+    margin-bottom: 6px;
+}
+
+.form-header p {
+    color: #667085;
+}
+
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #344054;
+}
+
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #d0d5dd;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #172033;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+
+.form-submit {
+    margin-top: 30px;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+
+.form-submit:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+
+@media (max-width: 700px) {
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* Scheme Results */
+
+.results-section {
+    margin-top: 40px;
+}
+
+.results-header {
+    margin-bottom: 20px;
+}
+
+.results-header h3 {
+    font-size: 26px;
+    margin-bottom: 6px;
+    color: #172033;
+}
+
+.results-header p {
+    color: #667085;
+    font-size: 15px;
+}
+
+#results-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.scheme-card {
+    background: #ffffff;
+    border: 1px solid #e4eaf3;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(23, 32, 51, 0.06);
+    transition: 0.2s ease;
+}
+
+.scheme-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(23, 32, 51, 0.10);
+}
+
+.scheme-card h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+    color: #172033;
+}
+
+.scheme-card p {
+    color: #667085;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.scheme-card strong {
+    color: #344054;
+}
+
+.scheme-card a {
+    display: inline-block;
+    margin-top: 8px;
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.scheme-card a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+    #results-container {
+        grid-template-columns: 1fr;
+    }
+}
+/* Why you qualify */
+
+.why-qualify {
+    margin: 18px 0;
+    padding: 14px 16px;
+    background: #f5f8ff;
+    border-radius: 10px;
+}
+
+.why-qualify strong {
+    display: block;
+    margin-bottom: 8px;
+    color: #344054;
+    font-size: 14px;
+}
+
+.why-qualify ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.why-qualify li {
+    color: #667085;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 4px;
+}
+
+/* Benefit Summary */
+
+.benefit-summary {
+    margin-top: 22px;
+    padding: 20px 24px;
+    background: linear-gradient(135deg, #f4f8ff, #eef5ff);
+    border: 1px solid #d6e5ff;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    box-shadow: 0 5px 18px rgba(37, 99, 235, 0.08);
+}
+
+/* Left side */
+.benefit-summary::before {
+    content: "₹";
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 50%;
+    background: #e1edff;
+    color: #2563eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    font-weight: 800;
+    box-shadow: inset 0 0 0 1px #d2e3ff;
+}
+
+.benefit-summary span {
+    flex: 1;
+    color: #344054;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+/* Amount */
+.benefit-summary strong {
+    padding: 11px 18px;
+    background: #e3efff;
+    border-radius: 12px;
+    color: #2563eb;
+    font-size: 24px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+
+    .benefit-summary {
+        flex-wrap: wrap;
+        padding: 18px;
+    }
+
+    .benefit-summary strong {
+        width: 100%;
+        text-align: center;
+    }
+}
+.benefit-summary.hidden {
+    display: none;
+}
+.verification-note {
+    margin: 16px 0;
+    padding: 12px 14px;
+    background: #fff8e7;
+    border: 1px solid #f3dfaa;
+    border-radius: 10px;
+    color: #6b5a2b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.verification-note strong {
+    color: #5a481c;
+}
+
+.scam-container {
+    max-width: 850px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.scam-header {
+    margin-bottom: 24px;
+}
+
+.scam-header h2 {
+    font-size: 32px;
+    color: #172033;
+    margin-bottom: 10px;
+}
+
+.scam-header p {
+    color: #667085;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+#scam-message {
+    width: 100%;
+    min-height: 200px;
+    padding: 16px;
+    border: 1px solid #d8e0ec;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #172033;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    resize: vertical;
+    box-sizing: border-box;
+    outline: none;
+}
+
+#scam-message:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+#check-scam-btn {
+    margin-top: 16px;
+}
+
+#scam-result {
+    margin-top: 24px;
+}
+footer {
+    text-align: center;
+}
+
+.scam-result {
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid #e4eaf3;
+    background: #ffffff;
+}
+
+.scam-result h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.scam-result p {
+    color: #667085;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 14px;
+}
+
+.scam-result ul {
+    margin: 0 0 18px 20px;
+    padding: 0;
+}
+
+.scam-result li {
+    color: #475467;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 7px;
+}
+
+.scam-result.danger {
+    background: #fff5f5;
+    border-color: #f3caca;
+}
+
+.scam-result.danger h3 {
+    color: #c62828;
+}
+
+.scam-result.warning {
+    background: #fff9ed;
+    border-color: #f1d79b;
+}
+
+.scam-result.warning h3 {
+    color: #b26a00;
+}
+
+.scam-result.safe {
+    background: #f1faf5;
+    border-color: #c6e7d2;
+}
+
+.scam-result.safe h3 {
+    color: #18794e;
+}
+
+.scam-advice {
+    margin-top: 18px;
+    padding: 14px 16px;
+    background: #ffffff;
+    border-radius: 10px;
+    border: 1px solid #e4eaf3;
+    color: #475467;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.scam-advice strong {
+    color: #344054;
+}
+
+#check-scam-btn {
+    margin-top: 16px;
+    padding: 13px 24px;
+    border: none;
+    border-radius: 10px;
+    background: #344054;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#check-scam-btn:hover {
+    background: #1f2937;
+    transform: translateY(-1px);
+}
+
+#check-scam-btn:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   SANCHAYA SMART — GREEN & CREAM THEME
+   ========================================= */
+
+:root {
+    --primary: #176B50;
+    --primary-dark: #12543F;
+    --deep-green: #173A32;
+    --sage: #DDEBDD;
+    --cream: #F7F6EF;
+    --text: #263B33;
+    --muted: #62736A;
+    --border: #DCE5DB;
+    --white: #FFFFFF;
+}
+
+/* Overall page */
+body {
+    background: var(--cream);
+    color: var(--text);
+}
+
+/* Navigation */
+.navbar {
+    background: var(--white);
+    border-bottom-color: var(--border);
+}
+
+.logo {
+    color: var(--deep-green);
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+/* Navigation buttons */
+.navbar nav button {
+    background: #F0F5EF;
+    border-color: var(--border);
+    color: var(--primary);
+}
+
+.navbar nav button:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+}
+
+/* Hero section */
+.hero {
+    background: linear-gradient(
+        135deg,
+        #E6F0E5 0%,
+        #F7F6EF 55%,
+        #FFFFFF 100%
+    );
+}
+
+.eyebrow {
+    color: var(--primary);
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero-description {
+    color: var(--muted);
+}
+
+/* Main buttons */
+.primary-button,
+.form-submit {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.primary-button:hover,
+.form-submit:hover {
+    background: var(--primary-dark);
+}
+
+.secondary-button {
+    background: var(--white);
+    color: var(--primary);
+    border-color: #C7D8C9;
+}
+
+.secondary-button:hover {
+    border-color: var(--primary);
+}
+
+/* Sections */
+.section-heading p:last-child {
+    color: var(--muted);
+}
+
+/* Feature cards */
+.feature-card,
+.form-card,
+.scheme-card {
+    background: var(--white);
+    border-color: var(--border);
+}
+
+.feature-card,
+.scheme-card {
+    box-shadow: 0 8px 24px rgba(23, 58, 50, 0.06);
+}
+
+.feature-number {
+    color: var(--primary);
+}
+
+.feature-card p,
+.form-header p,
+.results-header p,
+.scheme-card p {
+    color: var(--muted);
+}
+
+/* Forms */
+.form-group label {
+    color: var(--deep-green);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+#scam-message:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(23, 107, 80, 0.12);
+}
+
+/* Scheme results */
+.results-header h3,
+.scheme-card h3 {
+    color: var(--deep-green);
+}
+
+.scheme-card strong {
+    color: var(--text);
+}
+
+.scheme-card a {
+    color: var(--primary);
+}
+
+/* Why you qualify */
+.why-qualify {
+    background: #F0F5EF;
+}
+
+.why-qualify strong {
+    color: var(--deep-green);
+}
+
+/* Benefit summary */
+.benefit-summary {
+    background: linear-gradient(135deg, #EDF5EB, #F7F6EF);
+    border-color: #D2E3D1;
+    box-shadow: 0 5px 18px rgba(23, 107, 80, 0.07);
+}
+
+.benefit-summary::before {
+    background: var(--sage);
+    color: var(--primary);
+    box-shadow: inset 0 0 0 1px #C7DCC7;
+}
+
+.benefit-summary span {
+    color: var(--deep-green);
+}
+
+.benefit-summary strong {
+    background: var(--sage);
+    color: var(--primary);
+}
+
+/* Scam checker */
+.scam-header h2 {
+    color: var(--deep-green);
+}
+
+.scam-header p {
+    color: var(--muted);
+}
+
+#scam-message {
+    border-color: var(--border);
+}
+
+/* Check message button */
+#check-scam-btn {
+    background: var(--primary);
+    color: var(--white);
+}
+
+#check-scam-btn:hover {
+    background: var(--primary-dark);
+}
+
+/* Footer */
+footer {
+    background: var(--deep-green);
+    color: #E2EDE4;
+}
+
+/* Keep existing danger and warning alerts distinct.
+   Green is reserved for safe results. */
+.scam-result.safe {
+    background: #F0F8F2;
+    border-color: #C6E7D2;
+}
+
+.scam-result.safe h3 {
+    color: #18794E;
+}
+
+/* Keyboard accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #70A88C;
+    outline-offset: 3px;
+}
